@@ -38,6 +38,7 @@ const {
 } = require("../lib/anthropic-client");
 const {generateStructured} = require("../lib/ai-provider");
 const {summarizeEmailsOutputSchema} = require("../lib/validation/ai-schemas");
+const {recentWindowMessages} = require("../lib/recent-window");
 
 const DEFAULT_HOURS = 12;
 // Plafond hard pour ne pas exploser le contexte Sonnet. On lit jusqu'à 100
@@ -145,39 +146,41 @@ exports.summarizeRecentEmails = onRequest(
         .orderBy("ingestedAt", "desc")
         .limit(MAX_MESSAGES_FETCH)
         .get();
+      let docs = snap.docs.map((doc) => ({id: doc.id, ...doc.data()}));
 
-      let excludedTriaged = 0;
-      const messages = [];
-      snap.forEach((doc) => {
-        const d = doc.data();
-        // Sprint 21 PR2 : exclusion Node-side des mails déjà triés dans l'app
-        // (l'admin a déjà décidé quoi en faire, pas besoin de les revoir).
-        if (d.triaged_at) {
-          excludedTriaged += 1;
-          return;
-        }
-        if (messages.length >= MAX_MESSAGES_AI) return;
-        messages.push({
-          id: doc.id,
-          from: d.from || "",
-          subject: d.subject || "",
-          snippet: d.snippet || "",
-          threadId: d.threadId || doc.id,
-          summary1Line: d.analysis?.summary1Line || "",
-          category: d.analysis?.category || "unknown",
-          expectedAction: d.analysis?.expectedAction || "",
-        });
-      });
+      // MJC (retour de Carine, test C1) : rien de neuf sur la période →
+      // on résume les derniers e-mails reçus plutôt que de répondre « rien ».
+      let widened = false;
+      if (!recentWindowMessages(docs).length) {
+        const latest = await db.collection("messages").orderBy("receivedAt", "desc").limit(MAX_MESSAGES_FETCH).get();
+        docs = latest.docs.map((doc) => ({id: doc.id, ...doc.data()}));
+        widened = true;
+      }
+      const kept = recentWindowMessages(docs, {max: MAX_MESSAGES_AI});
+      const excludedTriaged = kept.excludedTriaged;
+      const excludedSales = kept.excludedSales;
+      const messages = kept.map((d) => ({
+        id: d.id,
+        from: d.from || "",
+        subject: d.subject || "",
+        snippet: d.snippet || "",
+        threadId: d.threadId || d.id,
+        summary1Line: d.analysis?.summary1Line || "",
+        category: d.analysis?.category || "unknown",
+        expectedAction: d.analysis?.expectedAction || "",
+      }));
 
       logger.info("summarizeRecentEmails: messages fetched", {
-        fetched: snap.size,
+        fetched: docs.length,
         kept: messages.length,
         excludedTriaged,
+        excludedSales,
+        widened,
       });
 
       if (messages.length === 0) {
         return res.status(200).json({
-          summary_text: `Aucun email INBOX non trié ces ${hours} dernières heures.`,
+          summary_text: "Aucun e-mail à résumer dans la boîte de réception.",
           items: [],
           meta: {
             hours,
@@ -189,7 +192,7 @@ exports.summarizeRecentEmails = onRequest(
       }
 
       const client = await getAnthropicClient();
-      const userMessage = buildUserMessage(messages, hours);
+      const userMessage = buildUserMessage(messages, hours, widened);
 
       const startTime = Date.now();
       // Interface neutre generateStructured (S67, A15) : budget + coût +
@@ -234,15 +237,19 @@ exports.summarizeRecentEmails = onRequest(
       });
 
       return res.status(200).json({
-        summary_text: payload.summary_text,
+        summary_text: widened ?
+          `Rien de nouveau ces ${hours} dernières heures. Voici les derniers e-mails reçus. ${payload.summary_text}` :
+          payload.summary_text,
         items: enrichedItems,
         meta: {
           hours,
           model: MODEL_SONNET,
           durationMs,
           messagesAnalysed: messages.length,
-          filters: {inbox: true, excludeTriaged: true},
+          filters: {inbox: true, excludeTriaged: true, excludeSales: true},
           excludedTriaged,
+          excludedSales,
+          widened,
         },
       });
     } catch (err) {
@@ -262,7 +269,7 @@ exports.summarizeRecentEmails = onRequest(
  * @param {object[]} messages
  * @param {number} hours
  */
-function buildUserMessage(messages, hours) {
+function buildUserMessage(messages, hours, widened = false) {
   const lines = messages.map((m, idx) => {
     const summary = m.summary1Line || m.snippet?.slice(0, 200) || "";
     return `[${idx + 1}] id=${m.id}
@@ -272,7 +279,8 @@ function buildUserMessage(messages, hours) {
   action attendue: ${m.expectedAction || "aucune"}
   résumé: ${summary}`;
   });
-  return `Emails ingérés ces ${hours} dernières heures (${messages.length} au total) :
+  const period = widened ? "Derniers e-mails reçus (rien de nouveau sur la période demandée)" : `Emails ingérés ces ${hours} dernières heures`;
+  return `${period} (${messages.length} au total) :
 
 ${lines.join("\n\n")}
 

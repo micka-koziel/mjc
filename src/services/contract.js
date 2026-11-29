@@ -28,6 +28,8 @@
  * @property {(id: string, patch: object) => Promise<void>} updateTodo
  * @property {(id: string) => Promise<void>} deleteTodo
  * @property {(p: {question: string, conversationId?: string, assistant?: object}) => Promise<{conversationId: string, text: string, actions?: {title: string, threadId: string|null, due: string|null, kind: 'repondre'|'ouvrir'|'tache'}[]}>} askAssistant
+ * @property {(p: {supplier: {name: string, email: string}, request: string}) => Promise<{subject: string, body: string, examples: number}>} draftSupplierOrder
+ * @property {(p: {supplier: {name: string, email: string}, subject: string, body: string}) => Promise<{ok: boolean, simulated?: boolean}>} sendSupplierOrder
  * @property {() => void} [resetDemo]          démo uniquement
  */
 
@@ -49,4 +51,6 @@ export const SERVICE_METHODS = Object.freeze([
   'updateTodo',
   'deleteTodo',
   'askAssistant',
+  'draftSupplierOrder',
+  'sendSupplierOrder',
 ]);

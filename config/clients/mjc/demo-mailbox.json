@@ -1,787 +1,1576 @@
 {
- "note": "Boîte de démonstration de Mon jardin chocolaté : e-mails FICTIFS (personnes, entreprises et adresses inventées, domaines .example). Seuls les noms d'Annie Do et Bastien Frappart (expéditeurs importants du questionnaire) sont réels ; le contenu de leurs messages est inventé.",
- "mailboxAddress": "carine@monjardinchocolate.example",
- "messages": [
-  {
-   "id": "m-annie-1",
-   "threadId": "t-annie",
-   "from": "Annie Do <annie.do@cse-atelier-lumen.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Coffrets de Noël du CSE",
-   "bodyText": "Bonjour Carine,\n\nComme l'an dernier, le CSE de l'Atelier Lumen souhaite offrir vos coffrets aux salariés pour Noël.\n\nNous partirions sur 85 coffrets \"Jardin d'hiver\" à 24 € TTC, livrés à notre siège (12 rue des Tanneurs, 75013 Paris).\n\nPouvez-vous me confirmer la disponibilité et le délai ?\n\nBelle journée,\nAnnie Do\nSecrétaire du CSE - Atelier Lumen",
-   "minutesAgo": 10080,
-   "labels": [
-    "INBOX"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-annie-2",
-   "threadId": "t-annie",
-   "from": "Carine <carine@monjardinchocolate.example>",
-   "to": [
-    "Annie Do <annie.do@cse-atelier-lumen.example>"
-   ],
-   "cc": [],
-   "subject": "Re: Coffrets de Noël du CSE",
-   "bodyText": "Bonjour Annie,\n\nMerci pour votre message, et pour votre fidélité !\n\nC'est noté pour 85 coffrets \"Jardin d'hiver\" à 24 € TTC, soit 2 040 € TTC.\n\nNous pouvons livrer la semaine du 8 décembre.\n\nJe vous envoie la facture d'acompte dès votre confirmation.\n\nCarine, votre chocolatière\n06 61 74 63 54\n\nMon jardin chocolaté",
-   "minutesAgo": 8820,
-   "labels": [
-    "SENT"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-annie-3",
-   "threadId": "t-annie",
-   "from": "Annie Do <annie.do@cse-atelier-lumen.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Re: Coffrets de Noël du CSE",
-   "bodyText": "Bonjour Carine,\n\nParfait, nous confirmons !\n\nDeux points :\n- nous avons 10 nouveaux arrivants, pouvons-nous passer à 95 coffrets ?\n- la livraison doit impérativement arriver avant le vendredi 12 décembre, jour de notre fête de fin d'année. Pouvez-vous nous donner une date précise ?\n\nMerci beaucoup,\nAnnie",
-   "minutesAgo": 35,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-bastien-1",
-   "threadId": "t-bastien",
-   "from": "Bastien Frappart <b.frappart@cabinet-frappart-associes.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Pièces comptables d'octobre",
-   "bodyText": "Bonjour Carine,\n\nPour clôturer octobre, il me manque encore les relevés bancaires du compte pro et les factures d'achat de cacao.\n\nMerci de les déposer sur l'espace partagé.\n\nBien à vous,\nBastien Frappart\nCabinet Frappart & Associés - Expertise comptable et paie",
-   "minutesAgo": 12960,
-   "labels": [
-    "INBOX"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-bastien-2",
-   "threadId": "t-bastien",
-   "from": "Carine <carine@monjardinchocolate.example>",
-   "to": [
-    "Bastien Frappart <b.frappart@cabinet-frappart-associes.example>"
-   ],
-   "cc": [],
-   "subject": "Re: Pièces comptables d'octobre",
-   "bodyText": "Bonjour Bastien,\n\nC'est déposé : relevés d'octobre et les 4 factures de cacao.\n\nBonne journée,\n\nCarine",
-   "minutesAgo": 11520,
-   "labels": [
-    "SENT"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-bastien-3",
-   "threadId": "t-bastien",
-   "from": "Bastien Frappart <b.frappart@cabinet-frappart-associes.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Paie de novembre : éléments variables",
-   "bodyText": "Bonjour Carine,\n\nJe prépare les bulletins de novembre. Merci de m'envoyer avant vendredi midi :\n- les heures supplémentaires de l'équipe (renfort de Noël inclus) ;\n- les dates d'arrivée des deux extras de décembre, pour leurs contrats ;\n- les éventuelles absences.\n\nSans ces éléments, les salaires ne pourront pas être versés le 30.\n\nBien à vous,\nBastien",
-   "minutesAgo": 120,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-cacao-1",
-   "threadId": "t-cacao",
-   "from": "Diego Salazar <d.salazar@andino-cacao-import.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Retard de livraison : couverture 70 % Équateur",
-   "bodyText": "Bonjour Madame,\n\nNous vous informons que le conteneur transportant votre commande de couverture noire 70 % Équateur (commande AC-5512, 120 kg) est retenu au port d'Anvers pour un contrôle documentaire.\n\nLa livraison prévue le 21 novembre est décalée au 1er décembre au plus tôt.\n\nNous pouvons vous proposer un dépannage de 40 kg depuis notre stock de Lyon, livrable sous 48 h, au même tarif.\n\nMerci de nous dire si cette solution vous convient.\n\nCordialement,\nDiego Salazar\nAndino Cacao Import",
-   "minutesAgo": 300,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-colis-1",
-   "threadId": "t-colis",
-   "from": "Hélène Garnier <helene.garnier@mailbox.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Colis reçu abîmé",
-   "bodyText": "Bonjour,\n\nJ'ai reçu ce matin ma commande n° 20481 (6 tablettes et un pot de pâte à tartiner).\n\nLe carton était écrasé : 4 tablettes sont cassées en morceaux et le pot a coulé dans le paquet.\n\nC'était un cadeau pour l'anniversaire de ma mère samedi. Que pouvez-vous faire ?\n\nHélène Garnier",
-   "minutesAgo": 70,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-mercier-1",
-   "threadId": "t-mercier",
-   "from": "Julien Mercier <julien.mercier@mailbox.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Où en est ma commande ?",
-   "bodyText": "Bonjour,\n\nJ'ai passé commande sur votre site il y a 8 jours (n° 20455, calendrier de l'Avent et ballotin de 24 chocolats) et je n'ai toujours rien reçu, ni numéro de suivi.\n\nLe calendrier doit être là avant le 1er décembre, sinon il ne sert plus à rien.\n\nMerci de me tenir informé.\nJulien Mercier",
-   "minutesAgo": 180,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-tb-1",
-   "threadId": "t-teambuilding",
-   "from": "Sophie Lambert <s.lambert@studio-orbe.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Atelier team building en janvier",
-   "bodyText": "Bonjour,\n\nNous sommes une agence de design de 12 personnes et nous cherchons une activité d'équipe pour janvier.\n\nVotre atelier de fabrication de tablettes nous tente beaucoup. Est-ce possible pour 12 personnes, un jeudi après-midi ? Quel serait le tarif ?\n\nMerci !\nSophie Lambert\nStudio Orbe",
-   "minutesAgo": 1560,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-ae-1",
-   "threadId": "t-atelier-enfant",
-   "from": "Nadia Kerroum <nadia.kerroum@mailbox.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Atelier enfants du samedi 29",
-   "bodyText": "Bonjour,\n\nJe souhaite inscrire mes deux enfants (7 et 10 ans) à l'atelier du samedi 29 novembre à 10 h.\n\nReste-t-il de la place ?\n\nNadia",
-   "minutesAgo": 4320,
-   "labels": [
-    "INBOX"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-ae-2",
-   "threadId": "t-atelier-enfant",
-   "from": "Carine <carine@monjardinchocolate.example>",
-   "to": [
-    "Nadia Kerroum <nadia.kerroum@mailbox.example>"
-   ],
-   "cc": [],
-   "subject": "Re: Atelier enfants du samedi 29",
-   "bodyText": "Bonjour Nadia,\n\nOui, il reste 3 places !\n\nJe réserve deux places pour vos enfants. Le tarif est de 35 € par enfant, réglable sur place.\n\nÀ samedi,\n\nCarine, votre chocolatière",
-   "minutesAgo": 4080,
-   "labels": [
-    "SENT"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-ae-3",
-   "threadId": "t-atelier-enfant",
-   "from": "Nadia Kerroum <nadia.kerroum@mailbox.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Re: Atelier enfants du samedi 29",
-   "bodyText": "Merci beaucoup !\n\nPetite question importante : mon fils est allergique aux fruits à coque. Est-ce que l'atelier peut se faire sans noisettes ni amandes, et y a-t-il un risque de traces ?\n\nNadia",
-   "minutesAgo": 240,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-helios-1",
-   "threadId": "t-helios",
-   "from": "Thomas Roussel <thomas.roussel@cse-groupe-helios.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Demande de devis : 150 ballotins + calendriers",
-   "bodyText": "Bonjour,\n\nLe CSE du Groupe Hélios souhaite un devis pour :\n- 150 ballotins de 12 chocolats ;\n- 40 calendriers de l'Avent.\n\nLivraison sur deux sites (Paris 15e et Montrouge), avant le 15 décembre.\n\nPouvez-vous également prévoir un petit mot personnalisé dans chaque ballotin ?\n\nCordialement,\nThomas Roussel\nTrésorier du CSE - Groupe Hélios",
-   "minutesAgo": 1740,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-carton-1",
-   "threadId": "t-cartonnerie",
-   "from": "Cartonnerie du Val <facturation@cartonnerie-du-val.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Facture F-2611 : boîtes kraft",
-   "bodyText": "Bonjour,\n\nVeuillez trouver ci-dessous le détail de la facture F-2611 :\n- 2 000 boîtes kraft 12 chocolats x 0,42 € = 840,00 € HT\n- 1 000 boîtes kraft tablette x 0,40 € = 400,00 € HT\nTotal : 1 240,00 € HT, soit 1 488,00 € TTC.\n\nÉchéance : 30 novembre.\n\nCordialement,\nService facturation\nCartonnerie du Val",
-   "minutesAgo": 2940,
-   "labels": [
-    "INBOX"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-rubans-1",
-   "threadId": "t-rubans",
-   "from": "Ninon Ferrand <ninon@papiers-de-ninon.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Rupture du ruban vert sauge",
-   "bodyText": "Bonjour Carine,\n\nMauvaise nouvelle : notre fournisseur ne peut plus livrer le ruban vert sauge avant mi-janvier.\n\nIl me reste 300 mètres, que je peux vous réserver. Sinon, je vous propose un vert olive très proche (échantillon en photo sur demande), disponible immédiatement en 2 000 mètres.\n\nDites-moi ce que vous préférez, je bloque le stock pour vous jusqu'à jeudi.\n\nNinon\nLes Papiers de Ninon",
-   "minutesAgo": 360,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-sucre-1",
-   "threadId": "t-sucre",
-   "from": "Sucrerie Alter Bio <commandes@sucrerie-alter-bio.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Confirmation de livraison : sucre de canne non raffiné",
-   "bodyText": "Bonjour,\n\nVotre commande SB-882 (200 kg de sucre de canne complet non raffiné, bio) sera livrée jeudi entre 8 h et 12 h.\n\nMerci de prévoir une personne pour la réception.\n\nL'équipe Sucrerie Alter Bio",
-   "minutesAgo": 3180,
-   "labels": [
-    "INBOX"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-ines-1",
-   "threadId": "t-ines",
-   "from": "Inès Belkacem <ines.belkacem@mailbox.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Candidature : renfort de Noël",
-   "bodyText": "Bonjour,\n\nTitulaire d'un CAP chocolatier-confiseur, je suis disponible du 1er au 31 décembre et je serais ravie de rejoindre votre équipe pour la période de Noël.\n\nJ'ai travaillé deux saisons en boutique et en laboratoire. Mon CV est disponible sur simple demande.\n\nBien cordialement,\nInès Belkacem",
-   "minutesAgo": 1920,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-lucas-1",
-   "threadId": "t-lucas",
-   "from": "Lucas Perrin <lucas.perrin@mailbox.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Recherche d'alternance CAP chocolatier",
-   "bodyText": "Bonjour,\n\nJe commence un CAP chocolatier-confiseur en alternance en janvier et je cherche une entreprise d'accueil à Paris.\n\nVotre démarche bio et vos ateliers me plaisent beaucoup. Accepteriez-vous de me rencontrer ?\n\nLucas Perrin",
-   "minutesAgo": 5760,
-   "labels": [
-    "INBOX"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-att-1",
-   "threadId": "t-attestation",
-   "from": "Espace professionnel <notifications@espace-pro.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Votre attestation de vigilance est disponible",
-   "bodyText": "Bonjour,\n\nVotre attestation de vigilance du mois de novembre est disponible dans votre espace professionnel, rubrique Documents.\n\nCe message est envoyé automatiquement, merci de ne pas y répondre.",
-   "minutesAgo": 4320,
-   "labels": [
-    "INBOX"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-news-1",
-   "threadId": "t-news-bio",
-   "from": "Bio Linéaires Hebdo <newsletter@bio-lineaires.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Les tendances bio des fêtes",
-   "bodyText": "Cette semaine : le chocolat bio progresse de 8 % en magasins spécialisés, focus sur les calendriers de l'Avent zéro plastique, et l'agenda des salons de décembre.\n\nPour vous désinscrire, cliquez ici.",
-   "minutesAgo": 1620,
-   "labels": [
-    "INBOX"
-   ],
-   "has_list_unsubscribe": true
-  },
-  {
-   "id": "m-news-2",
-   "threadId": "t-news-rca",
-   "from": "Rencontres du Chocolat Artisanal <infos@rencontres-chocolat.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Appel à exposants : édition de mars",
-   "bodyText": "Les inscriptions pour l'édition de mars sont ouvertes jusqu'au 15 décembre. Tarif artisan : 290 € HT le stand de 4 m².\n\nVous recevez ce message car vous avez exposé l'an dernier. Se désinscrire.",
-   "minutesAgo": 7200,
-   "labels": [
-    "INBOX"
-   ],
-   "has_list_unsubscribe": true
-  },
-  {
-   "id": "m-spam-1",
-   "threadId": "t-spam-douane",
-   "from": "Service Livraison <alerte@colis-suivi-express.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Votre colis est bloqué : frais de douane à régler",
-   "bodyText": "Votre colis n° FR8812 est en attente. Réglez 1,99 € de frais de douane sous 24 h en cliquant sur le lien suivant, sinon il sera renvoyé à l'expéditeur.",
-   "minutesAgo": 600,
-   "labels": [
-    "SPAM"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-spam-2",
-   "threadId": "t-spam-seo",
-   "from": "Pixelia Web <contact@pixelia-croissance.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Premier sur Google en 30 jours, garanti !",
-   "bodyText": "Bonjour,\n\nVotre site pourrait générer 3 fois plus de ventes. Notre méthode exclusive vous place premier sur Google en 30 jours, garanti ou remboursé.\n\nRéservez votre audit gratuit dès aujourd'hui !",
-   "minutesAgo": 3240,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-spam-3",
-   "threadId": "t-spam-gain",
-   "from": "Grand Jeu de Noël <gagnant@super-cadeaux-noel.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Félicitations, vous avez gagné un robot pâtissier !",
-   "bodyText": "Vous êtes notre grand gagnant ! Confirmez vos coordonnées bancaires pour recevoir votre lot sous 48 h.",
-   "minutesAgo": 1980,
-   "labels": [
-    "SPAM"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-presse-1",
-   "threadId": "t-presse",
-   "from": "Margaux Delmas <m.delmas@petit-gourmet-parisien.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Guide de Noël : interview et photos",
-   "bodyText": "Bonjour Carine,\n\nJe prépare le guide des chocolatiers de Noël du Petit Gourmet Parisien et j'aimerais vous y consacrer une demi-page.\n\nSeriez-vous disponible pour un échange téléphonique de 20 minutes cette semaine ? J'aurais aussi besoin de 2 photos en haute définition avant lundi.\n\nBien à vous,\nMargaux Delmas",
-   "minutesAgo": 1500,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-fab-1",
-   "threadId": "t-fabrique",
-   "from": "Paul Ménard <paul@la-fabrique-verte.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Réassort pour la boutique",
-   "bodyText": "Bonjour Carine,\n\nLes fêtes démarrent fort chez nous ! Je voudrais un réassort :\n- 40 tablettes (panaché noir jasmin, lait sarrasin, noir graines de courge) ;\n- 20 pâtes à tartiner ;\n- 15 calendriers de l'Avent.\n\nLivraison possible mardi ? Facturation habituelle à 30 jours.\n\nMerci !\nPaul\nLa Fabrique Verte - épicerie fine",
-   "minutesAgo": 420,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-marche-1",
-   "threadId": "t-marche",
-   "from": "Association Les Jardins du 14e <bureau@jardins-du-14.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Stand au marché de Noël du 13 décembre",
-   "bodyText": "Bonjour,\n\nL'association organise son marché de Noël solidaire le samedi 13 décembre, place de la Mairie du 14e.\n\nNous serions heureux de vous accueillir. Le stand est gratuit pour les artisans du quartier, en échange d'un lot pour la tombola.\n\nPouvez-vous nous répondre avant le 28 novembre ?\n\nLe bureau de l'association",
-   "minutesAgo": 3000,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-chloe-1",
-   "threadId": "t-chloe",
-   "from": "Chloé Martin <chloe.martin@mailbox.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Calendriers !",
-   "bodyText": "Coucou Carine,\n\nTu peux me mettre de côté 3 calendriers de l'Avent ? Je passe les chercher à la boutique samedi.\n\nBisous et bon courage pour le rush !\nChloé",
-   "minutesAgo": 20,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-collins-1",
-   "threadId": "t-collins",
-   "from": "Sarah Collins <s.collins@hotel-belvedere-paris.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Personalised chocolates for our guests",
-   "bodyText": "Dear Carine,\n\nWe are opening a boutique hotel in Paris in January and would love to welcome our guests with a box of 2 organic chocolates in each room.\n\nWe would need around 60 boxes per week, with our logo on the box if possible. Could you send us your prices and lead times?\n\nKind regards,\nSarah Collins\nGuest Experience Manager",
-   "minutesAgo": 540,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-coursier-1",
-   "threadId": "t-coursier",
-   "from": "Coursier Express - Service clients <service-clients@coursier-express.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Incident de livraison : adresse incomplète",
-   "bodyText": "Bonjour,\n\nNous n'avons pas pu livrer le colis CE-449103 (destinataire : M. Bruno Lefèvre, Lyon) : le numéro de bâtiment est manquant.\n\nLe colis est conservé 5 jours ouvrés dans notre agence. Merci de nous communiquer l'adresse complète en répondant à ce message.\n\nService clients Coursier Express",
-   "minutesAgo": 240,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-pot-1",
-   "threadId": "t-potager",
-   "from": "Antoine Vidal <antoine@restaurant-le-potager.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Mignardises pour le restaurant",
-   "bodyText": "Bonjour,\n\nNous cherchons des mignardises au chocolat pour accompagner nos cafés, environ 400 pièces par mois. Pourriez-vous nous faire une proposition ?\n\nAntoine Vidal\nRestaurant Le Potager",
-   "minutesAgo": 5760,
-   "labels": [
-    "INBOX"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-pot-2",
-   "threadId": "t-potager",
-   "from": "Carine <carine@monjardinchocolate.example>",
-   "to": [
-    "Antoine Vidal <antoine@restaurant-le-potager.example>"
-   ],
-   "cc": [],
-   "subject": "Re: Mignardises pour le restaurant",
-   "bodyText": "Bonjour Antoine,\n\nMerci pour votre message !\n\nJe vous propose nos mendiants aux graines et fleurs du jardin, à 0,45 € HT la pièce pour 400 pièces par mois, livrés chaque début de mois.\n\nJe peux vous déposer un échantillon cette semaine. Quel jour vous arrange ?\n\nCarine, votre chocolatière\n06 61 74 63 54",
-   "minutesAgo": 2880,
-   "labels": [
-    "SENT"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-hor-1",
-   "threadId": "t-horizon",
-   "from": "Carine <carine@monjardinchocolate.example>",
-   "to": [
-    "Claire Benoît <claire.benoit@cse-mutuelle-horizon.example>"
-   ],
-   "cc": [],
-   "subject": "Étiquettes personnalisées : BAT",
-   "bodyText": "Bonjour Claire,\n\nVous trouverez le BAT des étiquettes personnalisées pour vos 60 coffrets en pièce jointe.\n\nDès votre validation, nous lançons l'impression.\n\nCarine",
-   "minutesAgo": 17280,
-   "labels": [
-    "SENT"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-hor-2",
-   "threadId": "t-horizon",
-   "from": "Claire Benoît <claire.benoit@cse-mutuelle-horizon.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Re: Étiquettes personnalisées : BAT",
-   "bodyText": "Bonjour Carine,\n\nDésolée, je n'avais pas vu votre message. Je ne trouve pas la pièce jointe, pouvez-vous me renvoyer le BAT ?\n\nNous devons valider avant mercredi pour tenir notre calendrier.\n\nClaire",
-   "minutesAgo": 1560,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-photo-1",
-   "threadId": "t-photos",
-   "from": "Léa Fontaine Photographie <lea@leafontaine-photo.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Photos du shooting de Noël",
-   "bodyText": "Bonjour Carine,\n\nLes 24 photos retouchées du shooting de Noël sont prêtes, en haute définition et en format réseaux sociaux.\n\nJe vous envoie le lien de téléchargement dès réception du solde (180 €).\n\nBelle journée,\nLéa",
-   "minutesAgo": 7200,
-   "labels": [
-    "INBOX"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-ass-1",
-   "threadId": "t-assurance",
-   "from": "Mutuelle des Artisans - Contrats <contrats@mutuelle-artisans.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Renouvellement de votre contrat multirisque",
-   "bodyText": "Madame,\n\nVotre contrat multirisque professionnelle arrive à échéance le 31 décembre. Sans réponse de votre part, il sera reconduit aux mêmes conditions, avec une cotisation annuelle de 1 184 € TTC (+3,2 %).\n\nVotre conseiller reste à votre disposition pour revoir vos garanties.\n\nService Contrats",
-   "minutesAgo": 8640,
-   "labels": [
-    "INBOX"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-merci-1",
-   "threadId": "t-merci",
-   "from": "Jacques Morel <jacques.morel@mailbox.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Merci !",
-   "bodyText": "Bonjour,\n\nJe voulais simplement vous dire que les chocolats au jasmin ont fait sensation au mariage de ma fille samedi. Tout le monde voulait savoir d'où ils venaient !\n\nMerci pour votre travail.\nJacques",
-   "minutesAgo": 3120,
-   "labels": [
-    "INBOX"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-annie-4",
-   "threadId": "t-annie-enfants",
-   "from": "Annie Do <annie.do@cse-atelier-lumen.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Atelier chocolat pour les enfants des salariés ?",
-   "bodyText": "Bonjour Carine,\n\nAutre idée pour l'an prochain : nous aimerions organiser un atelier chocolat pour les enfants des salariés pendant les vacances de février. Une vingtaine d'enfants de 6 à 12 ans.\n\nEst-ce quelque chose que vous proposez ? Pas d'urgence, on en reparle après Noël.\n\nAnnie",
-   "minutesAgo": 4440,
-   "labels": [
-    "INBOX"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-tilia-1",
-   "threadId": "t-tilia",
-   "from": "Romain Giraud <romain.giraud@agence-tilia.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Calendriers de l'Avent pour nos clients",
-   "bodyText": "Bonjour,\n\nNous souhaitons offrir 25 calendriers de l'Avent à nos meilleurs clients. Pouvez-vous les livrer à notre agence (Paris 11e) avant le 28 novembre ?\n\nMerci de m'indiquer le prix unitaire et les frais de livraison.\n\nRomain Giraud\nAgence Tilia",
-   "minutesAgo": 1380,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-jasmin-1",
-   "threadId": "t-jasmin",
-   "from": "Jardins de Provence Bio <contact@jardins-provence-bio.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Fleurs de jasmin séchées : nouvelle récolte",
-   "bodyText": "Bonjour,\n\nLa nouvelle récolte de fleurs de jasmin séchées est disponible. Le prix passe à 92 € HT le kilo (contre 85 € l'an dernier) en raison d'une récolte plus faible.\n\nSouhaitez-vous que nous vous réservions vos 3 kg habituels ?\n\nL'équipe des Jardins de Provence Bio",
-   "minutesAgo": 1800,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-equipe-1",
-   "threadId": "t-equipe",
-   "from": "Carine <carine@monjardinchocolate.example>",
-   "to": [
-    "Équipe <equipe@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Planning de la semaine",
-   "bodyText": "Bonjour à tous,\n\nCette semaine, priorité aux coffrets CSE : 85 pour l'Atelier Lumen et 60 pour la Mutuelle Horizon.\n\nAtelier enfants samedi à 10 h : attention, un enfant allergique aux fruits à coque.\n\nMerci !\n\nCarine",
-   "minutesAgo": 2640,
-   "labels": [
-    "SENT"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-banque-1",
-   "threadId": "t-banque",
-   "from": "Conseiller professionnel <conseiller.pro@banque-cooperative.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Rendez-vous annuel",
-   "bodyText": "Bonjour Madame,\n\nJe vous propose notre point annuel pour faire le bilan de l'année et préparer vos projets (investissement en matériel, trésorerie de fin d'année).\n\nSeriez-vous disponible la semaine du 8 décembre ?\n\nVotre conseiller professionnel",
-   "minutesAgo": 5940,
-   "labels": [
-    "INBOX"
-   ],
-   "has_list_unsubscribe": false
-  },
-  {
-   "id": "m-lef-1",
-   "threadId": "t-lefevre",
-   "from": "Bruno Lefèvre <bruno.lefevre@mailbox.example>",
-   "to": [
-    "Carine <carine@monjardinchocolate.example>"
-   ],
-   "cc": [],
-   "subject": "Commande 20470 : suivi",
-   "bodyText": "Bonjour,\n\nLe suivi de ma commande indique \"incident de livraison\". Que se passe-t-il ? J'habite bien au 8 rue Vauban à Lyon, bâtiment C.\n\nBruno Lefèvre",
-   "minutesAgo": 210,
-   "labels": [
-    "INBOX",
-    "UNREAD"
-   ],
-   "has_list_unsubscribe": false
-  }
- ],
- "todos": [
-  {
-   "id": "todo-paie",
-   "text": "Envoyer les éléments de paie à Bastien",
-   "details": "Heures sup, arrivée des extras de décembre, absences. Avant vendredi midi.",
-   "todo_kind": "Ponctuel",
-   "dueInDays": 1,
-   "done": false,
-   "source_thread_id": "t-bastien",
-   "source_message_id": "m-bastien-3",
-   "source_subject": "Paie de novembre : éléments variables"
-  },
-  {
-   "id": "todo-cacao",
-   "text": "Répondre à Andino Cacao sur le dépannage de 40 kg",
-   "details": "",
-   "todo_kind": "Ponctuel",
-   "dueInDays": 0,
-   "done": false,
-   "source_thread_id": "t-cacao",
-   "source_message_id": "m-cacao-1",
-   "source_subject": "Retard de livraison : couverture 70 % Équateur"
-  },
-  {
-   "id": "todo-colis",
-   "text": "Préparer les colis de la semaine",
-   "details": "",
-   "todo_kind": "Récurrent",
-   "recurrence": "Hebdomadaire",
-   "anchorDaysAgo": 14
-  },
-  {
-   "id": "todo-tva",
-   "text": "Déclaration de TVA",
-   "details": "Sur l'espace professionnel des impôts.",
-   "todo_kind": "Récurrent",
-   "recurrence": "Mensuel",
-   "anchorDaysAgo": 40
-  },
-  {
-   "id": "todo-vitrine",
-   "text": "Installer la vitrine de Noël",
-   "details": "",
-   "todo_kind": "Ponctuel",
-   "dueInDays": -2,
-   "done": true
-  },
-  {
-   "id": "todo-inventaire",
-   "text": "Inventaire des boîtes kraft et des rubans",
-   "details": "",
-   "todo_kind": "Ponctuel",
-   "dueInDays": 4,
-   "done": false
-  }
- ]
+  "note": "Boîte de démonstration de Mon jardin chocolaté : e-mails FICTIFS (personnes, entreprises et adresses inventées, domaines .example). Seuls les noms d'Annie Do et Bastien Frappart (expéditeurs importants du questionnaire) sont réels ; le contenu de leurs messages est inventé. Exception : les messages dont l'id commence par « r- » sont de VRAIS e-mails transmis par Carine (notifications Sellsy de l'équipe commerciale du 25/11/2026, commandes envoyées à Vit-repro), chargés à sa demande pour les tests ; ils contiennent des données réelles de clients.",
+  "mailboxAddress": "carine@monjardinchocolate.example",
+  "messages": [
+    {
+      "id": "m-annie-1",
+      "threadId": "t-annie",
+      "from": "Annie Do <annie.do@cse-atelier-lumen.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Coffrets de Noël du CSE",
+      "bodyText": "Bonjour Carine,\n\nComme l'an dernier, le CSE de l'Atelier Lumen souhaite offrir vos coffrets aux salariés pour Noël.\n\nNous partirions sur 85 coffrets \"Jardin d'hiver\" à 24 € TTC, livrés à notre siège (12 rue des Tanneurs, 75013 Paris).\n\nPouvez-vous me confirmer la disponibilité et le délai ?\n\nBelle journée,\nAnnie Do\nSecrétaire du CSE - Atelier Lumen",
+      "minutesAgo": 10080,
+      "labels": [
+        "INBOX"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-annie-2",
+      "threadId": "t-annie",
+      "from": "Carine <carine@monjardinchocolate.example>",
+      "to": [
+        "Annie Do <annie.do@cse-atelier-lumen.example>"
+      ],
+      "cc": [],
+      "subject": "Re: Coffrets de Noël du CSE",
+      "bodyText": "Bonjour Annie,\n\nMerci pour votre message, et pour votre fidélité !\n\nC'est noté pour 85 coffrets \"Jardin d'hiver\" à 24 € TTC, soit 2 040 € TTC.\n\nNous pouvons livrer la semaine du 8 décembre.\n\nJe vous envoie la facture d'acompte dès votre confirmation.\n\nCarine, votre chocolatière\n06 61 74 63 54\n\nMon jardin chocolaté",
+      "minutesAgo": 8820,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-annie-3",
+      "threadId": "t-annie",
+      "from": "Annie Do <annie.do@cse-atelier-lumen.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Re: Coffrets de Noël du CSE",
+      "bodyText": "Bonjour Carine,\n\nParfait, nous confirmons !\n\nDeux points :\n- nous avons 10 nouveaux arrivants, pouvons-nous passer à 95 coffrets ?\n- la livraison doit impérativement arriver avant le vendredi 12 décembre, jour de notre fête de fin d'année. Pouvez-vous nous donner une date précise ?\n\nMerci beaucoup,\nAnnie",
+      "minutesAgo": 35,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-bastien-1",
+      "threadId": "t-bastien",
+      "from": "Bastien Frappart <b.frappart@cabinet-frappart-associes.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Pièces comptables d'octobre",
+      "bodyText": "Bonjour Carine,\n\nPour clôturer octobre, il me manque encore les relevés bancaires du compte pro et les factures d'achat de cacao.\n\nMerci de les déposer sur l'espace partagé.\n\nBien à vous,\nBastien Frappart\nCabinet Frappart & Associés - Expertise comptable et paie",
+      "minutesAgo": 12960,
+      "labels": [
+        "INBOX"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-bastien-2",
+      "threadId": "t-bastien",
+      "from": "Carine <carine@monjardinchocolate.example>",
+      "to": [
+        "Bastien Frappart <b.frappart@cabinet-frappart-associes.example>"
+      ],
+      "cc": [],
+      "subject": "Re: Pièces comptables d'octobre",
+      "bodyText": "Bonjour Bastien,\n\nC'est déposé : relevés d'octobre et les 4 factures de cacao.\n\nBonne journée,\n\nCarine",
+      "minutesAgo": 11520,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-bastien-3",
+      "threadId": "t-bastien",
+      "from": "Bastien Frappart <b.frappart@cabinet-frappart-associes.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Paie de novembre : éléments variables",
+      "bodyText": "Bonjour Carine,\n\nJe prépare les bulletins de novembre. Merci de m'envoyer avant vendredi midi :\n- les heures supplémentaires de l'équipe (renfort de Noël inclus) ;\n- les dates d'arrivée des deux extras de décembre, pour leurs contrats ;\n- les éventuelles absences.\n\nSans ces éléments, les salaires ne pourront pas être versés le 30.\n\nBien à vous,\nBastien",
+      "minutesAgo": 120,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-cacao-1",
+      "threadId": "t-cacao",
+      "from": "Diego Salazar <d.salazar@andino-cacao-import.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Retard de livraison : couverture 70 % Équateur",
+      "bodyText": "Bonjour Madame,\n\nNous vous informons que le conteneur transportant votre commande de couverture noire 70 % Équateur (commande AC-5512, 120 kg) est retenu au port d'Anvers pour un contrôle documentaire.\n\nLa livraison prévue le 21 novembre est décalée au 1er décembre au plus tôt.\n\nNous pouvons vous proposer un dépannage de 40 kg depuis notre stock de Lyon, livrable sous 48 h, au même tarif.\n\nMerci de nous dire si cette solution vous convient.\n\nCordialement,\nDiego Salazar\nAndino Cacao Import",
+      "minutesAgo": 300,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-colis-1",
+      "threadId": "t-colis",
+      "from": "Hélène Garnier <helene.garnier@mailbox.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Colis reçu abîmé",
+      "bodyText": "Bonjour,\n\nJ'ai reçu ce matin ma commande n° 20481 (6 tablettes et un pot de pâte à tartiner).\n\nLe carton était écrasé : 4 tablettes sont cassées en morceaux et le pot a coulé dans le paquet.\n\nC'était un cadeau pour l'anniversaire de ma mère samedi. Que pouvez-vous faire ?\n\nHélène Garnier",
+      "minutesAgo": 70,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-mercier-1",
+      "threadId": "t-mercier",
+      "from": "Julien Mercier <julien.mercier@mailbox.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Où en est ma commande ?",
+      "bodyText": "Bonjour,\n\nJ'ai passé commande sur votre site il y a 8 jours (n° 20455, calendrier de l'Avent et ballotin de 24 chocolats) et je n'ai toujours rien reçu, ni numéro de suivi.\n\nLe calendrier doit être là avant le 1er décembre, sinon il ne sert plus à rien.\n\nMerci de me tenir informé.\nJulien Mercier",
+      "minutesAgo": 180,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-tb-1",
+      "threadId": "t-teambuilding",
+      "from": "Sophie Lambert <s.lambert@studio-orbe.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Atelier team building en janvier",
+      "bodyText": "Bonjour,\n\nNous sommes une agence de design de 12 personnes et nous cherchons une activité d'équipe pour janvier.\n\nVotre atelier de fabrication de tablettes nous tente beaucoup. Est-ce possible pour 12 personnes, un jeudi après-midi ? Quel serait le tarif ?\n\nMerci !\nSophie Lambert\nStudio Orbe",
+      "minutesAgo": 1560,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-ae-1",
+      "threadId": "t-atelier-enfant",
+      "from": "Nadia Kerroum <nadia.kerroum@mailbox.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Atelier enfants du samedi 29",
+      "bodyText": "Bonjour,\n\nJe souhaite inscrire mes deux enfants (7 et 10 ans) à l'atelier du samedi 29 novembre à 10 h.\n\nReste-t-il de la place ?\n\nNadia",
+      "minutesAgo": 4320,
+      "labels": [
+        "INBOX"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-ae-2",
+      "threadId": "t-atelier-enfant",
+      "from": "Carine <carine@monjardinchocolate.example>",
+      "to": [
+        "Nadia Kerroum <nadia.kerroum@mailbox.example>"
+      ],
+      "cc": [],
+      "subject": "Re: Atelier enfants du samedi 29",
+      "bodyText": "Bonjour Nadia,\n\nOui, il reste 3 places !\n\nJe réserve deux places pour vos enfants. Le tarif est de 35 € par enfant, réglable sur place.\n\nÀ samedi,\n\nCarine, votre chocolatière",
+      "minutesAgo": 4080,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-ae-3",
+      "threadId": "t-atelier-enfant",
+      "from": "Nadia Kerroum <nadia.kerroum@mailbox.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Re: Atelier enfants du samedi 29",
+      "bodyText": "Merci beaucoup !\n\nPetite question importante : mon fils est allergique aux fruits à coque. Est-ce que l'atelier peut se faire sans noisettes ni amandes, et y a-t-il un risque de traces ?\n\nNadia",
+      "minutesAgo": 240,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-helios-1",
+      "threadId": "t-helios",
+      "from": "Thomas Roussel <thomas.roussel@cse-groupe-helios.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Demande de devis : 150 ballotins + calendriers",
+      "bodyText": "Bonjour,\n\nLe CSE du Groupe Hélios souhaite un devis pour :\n- 150 ballotins de 12 chocolats ;\n- 40 calendriers de l'Avent.\n\nLivraison sur deux sites (Paris 15e et Montrouge), avant le 15 décembre.\n\nPouvez-vous également prévoir un petit mot personnalisé dans chaque ballotin ?\n\nCordialement,\nThomas Roussel\nTrésorier du CSE - Groupe Hélios",
+      "minutesAgo": 1740,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-carton-1",
+      "threadId": "t-cartonnerie",
+      "from": "Cartonnerie du Val <facturation@cartonnerie-du-val.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Facture F-2611 : boîtes kraft",
+      "bodyText": "Bonjour,\n\nVeuillez trouver ci-dessous le détail de la facture F-2611 :\n- 2 000 boîtes kraft 12 chocolats x 0,42 € = 840,00 € HT\n- 1 000 boîtes kraft tablette x 0,40 € = 400,00 € HT\nTotal : 1 240,00 € HT, soit 1 488,00 € TTC.\n\nÉchéance : 30 novembre.\n\nCordialement,\nService facturation\nCartonnerie du Val",
+      "minutesAgo": 2940,
+      "labels": [
+        "INBOX"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-rubans-1",
+      "threadId": "t-rubans",
+      "from": "Ninon Ferrand <ninon@papiers-de-ninon.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Rupture du ruban vert sauge",
+      "bodyText": "Bonjour Carine,\n\nMauvaise nouvelle : notre fournisseur ne peut plus livrer le ruban vert sauge avant mi-janvier.\n\nIl me reste 300 mètres, que je peux vous réserver. Sinon, je vous propose un vert olive très proche (échantillon en photo sur demande), disponible immédiatement en 2 000 mètres.\n\nDites-moi ce que vous préférez, je bloque le stock pour vous jusqu'à jeudi.\n\nNinon\nLes Papiers de Ninon",
+      "minutesAgo": 360,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-sucre-1",
+      "threadId": "t-sucre",
+      "from": "Sucrerie Alter Bio <commandes@sucrerie-alter-bio.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Confirmation de livraison : sucre de canne non raffiné",
+      "bodyText": "Bonjour,\n\nVotre commande SB-882 (200 kg de sucre de canne complet non raffiné, bio) sera livrée jeudi entre 8 h et 12 h.\n\nMerci de prévoir une personne pour la réception.\n\nL'équipe Sucrerie Alter Bio",
+      "minutesAgo": 3180,
+      "labels": [
+        "INBOX"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-ines-1",
+      "threadId": "t-ines",
+      "from": "Inès Belkacem <ines.belkacem@mailbox.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Candidature : renfort de Noël",
+      "bodyText": "Bonjour,\n\nTitulaire d'un CAP chocolatier-confiseur, je suis disponible du 1er au 31 décembre et je serais ravie de rejoindre votre équipe pour la période de Noël.\n\nJ'ai travaillé deux saisons en boutique et en laboratoire. Mon CV est disponible sur simple demande.\n\nBien cordialement,\nInès Belkacem",
+      "minutesAgo": 1920,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-lucas-1",
+      "threadId": "t-lucas",
+      "from": "Lucas Perrin <lucas.perrin@mailbox.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Recherche d'alternance CAP chocolatier",
+      "bodyText": "Bonjour,\n\nJe commence un CAP chocolatier-confiseur en alternance en janvier et je cherche une entreprise d'accueil à Paris.\n\nVotre démarche bio et vos ateliers me plaisent beaucoup. Accepteriez-vous de me rencontrer ?\n\nLucas Perrin",
+      "minutesAgo": 5760,
+      "labels": [
+        "INBOX"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-att-1",
+      "threadId": "t-attestation",
+      "from": "Espace professionnel <notifications@espace-pro.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Votre attestation de vigilance est disponible",
+      "bodyText": "Bonjour,\n\nVotre attestation de vigilance du mois de novembre est disponible dans votre espace professionnel, rubrique Documents.\n\nCe message est envoyé automatiquement, merci de ne pas y répondre.",
+      "minutesAgo": 4320,
+      "labels": [
+        "INBOX"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-news-1",
+      "threadId": "t-news-bio",
+      "from": "Bio Linéaires Hebdo <newsletter@bio-lineaires.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Les tendances bio des fêtes",
+      "bodyText": "Cette semaine : le chocolat bio progresse de 8 % en magasins spécialisés, focus sur les calendriers de l'Avent zéro plastique, et l'agenda des salons de décembre.\n\nPour vous désinscrire, cliquez ici.",
+      "minutesAgo": 1620,
+      "labels": [
+        "INBOX"
+      ],
+      "has_list_unsubscribe": true
+    },
+    {
+      "id": "m-news-2",
+      "threadId": "t-news-rca",
+      "from": "Rencontres du Chocolat Artisanal <infos@rencontres-chocolat.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Appel à exposants : édition de mars",
+      "bodyText": "Les inscriptions pour l'édition de mars sont ouvertes jusqu'au 15 décembre. Tarif artisan : 290 € HT le stand de 4 m².\n\nVous recevez ce message car vous avez exposé l'an dernier. Se désinscrire.",
+      "minutesAgo": 7200,
+      "labels": [
+        "INBOX"
+      ],
+      "has_list_unsubscribe": true
+    },
+    {
+      "id": "m-spam-1",
+      "threadId": "t-spam-douane",
+      "from": "Service Livraison <alerte@colis-suivi-express.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Votre colis est bloqué : frais de douane à régler",
+      "bodyText": "Votre colis n° FR8812 est en attente. Réglez 1,99 € de frais de douane sous 24 h en cliquant sur le lien suivant, sinon il sera renvoyé à l'expéditeur.",
+      "minutesAgo": 600,
+      "labels": [
+        "SPAM"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-spam-2",
+      "threadId": "t-spam-seo",
+      "from": "Pixelia Web <contact@pixelia-croissance.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Premier sur Google en 30 jours, garanti !",
+      "bodyText": "Bonjour,\n\nVotre site pourrait générer 3 fois plus de ventes. Notre méthode exclusive vous place premier sur Google en 30 jours, garanti ou remboursé.\n\nRéservez votre audit gratuit dès aujourd'hui !",
+      "minutesAgo": 3240,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-spam-3",
+      "threadId": "t-spam-gain",
+      "from": "Grand Jeu de Noël <gagnant@super-cadeaux-noel.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Félicitations, vous avez gagné un robot pâtissier !",
+      "bodyText": "Vous êtes notre grand gagnant ! Confirmez vos coordonnées bancaires pour recevoir votre lot sous 48 h.",
+      "minutesAgo": 1980,
+      "labels": [
+        "SPAM"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-presse-1",
+      "threadId": "t-presse",
+      "from": "Margaux Delmas <m.delmas@petit-gourmet-parisien.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Guide de Noël : interview et photos",
+      "bodyText": "Bonjour Carine,\n\nJe prépare le guide des chocolatiers de Noël du Petit Gourmet Parisien et j'aimerais vous y consacrer une demi-page.\n\nSeriez-vous disponible pour un échange téléphonique de 20 minutes cette semaine ? J'aurais aussi besoin de 2 photos en haute définition avant lundi.\n\nBien à vous,\nMargaux Delmas",
+      "minutesAgo": 1500,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-fab-1",
+      "threadId": "t-fabrique",
+      "from": "Paul Ménard <paul@la-fabrique-verte.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Réassort pour la boutique",
+      "bodyText": "Bonjour Carine,\n\nLes fêtes démarrent fort chez nous ! Je voudrais un réassort :\n- 40 tablettes (panaché noir jasmin, lait sarrasin, noir graines de courge) ;\n- 20 pâtes à tartiner ;\n- 15 calendriers de l'Avent.\n\nLivraison possible mardi ? Facturation habituelle à 30 jours.\n\nMerci !\nPaul\nLa Fabrique Verte - épicerie fine",
+      "minutesAgo": 420,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-marche-1",
+      "threadId": "t-marche",
+      "from": "Association Les Jardins du 14e <bureau@jardins-du-14.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Stand au marché de Noël du 13 décembre",
+      "bodyText": "Bonjour,\n\nL'association organise son marché de Noël solidaire le samedi 13 décembre, place de la Mairie du 14e.\n\nNous serions heureux de vous accueillir. Le stand est gratuit pour les artisans du quartier, en échange d'un lot pour la tombola.\n\nPouvez-vous nous répondre avant le 28 novembre ?\n\nLe bureau de l'association",
+      "minutesAgo": 3000,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-chloe-1",
+      "threadId": "t-chloe",
+      "from": "Chloé Martin <chloe.martin@mailbox.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Calendriers !",
+      "bodyText": "Coucou Carine,\n\nTu peux me mettre de côté 3 calendriers de l'Avent ? Je passe les chercher à la boutique samedi.\n\nBisous et bon courage pour le rush !\nChloé",
+      "minutesAgo": 20,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-collins-1",
+      "threadId": "t-collins",
+      "from": "Sarah Collins <s.collins@hotel-belvedere-paris.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Personalised chocolates for our guests",
+      "bodyText": "Dear Carine,\n\nWe are opening a boutique hotel in Paris in January and would love to welcome our guests with a box of 2 organic chocolates in each room.\n\nWe would need around 60 boxes per week, with our logo on the box if possible. Could you send us your prices and lead times?\n\nKind regards,\nSarah Collins\nGuest Experience Manager",
+      "minutesAgo": 540,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-coursier-1",
+      "threadId": "t-coursier",
+      "from": "Coursier Express - Service clients <service-clients@coursier-express.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Incident de livraison : adresse incomplète",
+      "bodyText": "Bonjour,\n\nNous n'avons pas pu livrer le colis CE-449103 (destinataire : M. Bruno Lefèvre, Lyon) : le numéro de bâtiment est manquant.\n\nLe colis est conservé 5 jours ouvrés dans notre agence. Merci de nous communiquer l'adresse complète en répondant à ce message.\n\nService clients Coursier Express",
+      "minutesAgo": 240,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-pot-1",
+      "threadId": "t-potager",
+      "from": "Antoine Vidal <antoine@restaurant-le-potager.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Mignardises pour le restaurant",
+      "bodyText": "Bonjour,\n\nNous cherchons des mignardises au chocolat pour accompagner nos cafés, environ 400 pièces par mois. Pourriez-vous nous faire une proposition ?\n\nAntoine Vidal\nRestaurant Le Potager",
+      "minutesAgo": 5760,
+      "labels": [
+        "INBOX"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-pot-2",
+      "threadId": "t-potager",
+      "from": "Carine <carine@monjardinchocolate.example>",
+      "to": [
+        "Antoine Vidal <antoine@restaurant-le-potager.example>"
+      ],
+      "cc": [],
+      "subject": "Re: Mignardises pour le restaurant",
+      "bodyText": "Bonjour Antoine,\n\nMerci pour votre message !\n\nJe vous propose nos mendiants aux graines et fleurs du jardin, à 0,45 € HT la pièce pour 400 pièces par mois, livrés chaque début de mois.\n\nJe peux vous déposer un échantillon cette semaine. Quel jour vous arrange ?\n\nCarine, votre chocolatière\n06 61 74 63 54",
+      "minutesAgo": 2880,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-hor-1",
+      "threadId": "t-horizon",
+      "from": "Carine <carine@monjardinchocolate.example>",
+      "to": [
+        "Claire Benoît <claire.benoit@cse-mutuelle-horizon.example>"
+      ],
+      "cc": [],
+      "subject": "Étiquettes personnalisées : BAT",
+      "bodyText": "Bonjour Claire,\n\nVous trouverez le BAT des étiquettes personnalisées pour vos 60 coffrets en pièce jointe.\n\nDès votre validation, nous lançons l'impression.\n\nCarine",
+      "minutesAgo": 17280,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-hor-2",
+      "threadId": "t-horizon",
+      "from": "Claire Benoît <claire.benoit@cse-mutuelle-horizon.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Re: Étiquettes personnalisées : BAT",
+      "bodyText": "Bonjour Carine,\n\nDésolée, je n'avais pas vu votre message. Je ne trouve pas la pièce jointe, pouvez-vous me renvoyer le BAT ?\n\nNous devons valider avant mercredi pour tenir notre calendrier.\n\nClaire",
+      "minutesAgo": 1560,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-photo-1",
+      "threadId": "t-photos",
+      "from": "Léa Fontaine Photographie <lea@leafontaine-photo.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Photos du shooting de Noël",
+      "bodyText": "Bonjour Carine,\n\nLes 24 photos retouchées du shooting de Noël sont prêtes, en haute définition et en format réseaux sociaux.\n\nJe vous envoie le lien de téléchargement dès réception du solde (180 €).\n\nBelle journée,\nLéa",
+      "minutesAgo": 7200,
+      "labels": [
+        "INBOX"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-ass-1",
+      "threadId": "t-assurance",
+      "from": "Mutuelle des Artisans - Contrats <contrats@mutuelle-artisans.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Renouvellement de votre contrat multirisque",
+      "bodyText": "Madame,\n\nVotre contrat multirisque professionnelle arrive à échéance le 31 décembre. Sans réponse de votre part, il sera reconduit aux mêmes conditions, avec une cotisation annuelle de 1 184 € TTC (+3,2 %).\n\nVotre conseiller reste à votre disposition pour revoir vos garanties.\n\nService Contrats",
+      "minutesAgo": 8640,
+      "labels": [
+        "INBOX"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-merci-1",
+      "threadId": "t-merci",
+      "from": "Jacques Morel <jacques.morel@mailbox.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Merci !",
+      "bodyText": "Bonjour,\n\nJe voulais simplement vous dire que les chocolats au jasmin ont fait sensation au mariage de ma fille samedi. Tout le monde voulait savoir d'où ils venaient !\n\nMerci pour votre travail.\nJacques",
+      "minutesAgo": 3120,
+      "labels": [
+        "INBOX"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-annie-4",
+      "threadId": "t-annie-enfants",
+      "from": "Annie Do <annie.do@cse-atelier-lumen.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Atelier chocolat pour les enfants des salariés ?",
+      "bodyText": "Bonjour Carine,\n\nAutre idée pour l'an prochain : nous aimerions organiser un atelier chocolat pour les enfants des salariés pendant les vacances de février. Une vingtaine d'enfants de 6 à 12 ans.\n\nEst-ce quelque chose que vous proposez ? Pas d'urgence, on en reparle après Noël.\n\nAnnie",
+      "minutesAgo": 4440,
+      "labels": [
+        "INBOX"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-tilia-1",
+      "threadId": "t-tilia",
+      "from": "Romain Giraud <romain.giraud@agence-tilia.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Calendriers de l'Avent pour nos clients",
+      "bodyText": "Bonjour,\n\nNous souhaitons offrir 25 calendriers de l'Avent à nos meilleurs clients. Pouvez-vous les livrer à notre agence (Paris 11e) avant le 28 novembre ?\n\nMerci de m'indiquer le prix unitaire et les frais de livraison.\n\nRomain Giraud\nAgence Tilia",
+      "minutesAgo": 1380,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-jasmin-1",
+      "threadId": "t-jasmin",
+      "from": "Jardins de Provence Bio <contact@jardins-provence-bio.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Fleurs de jasmin séchées : nouvelle récolte",
+      "bodyText": "Bonjour,\n\nLa nouvelle récolte de fleurs de jasmin séchées est disponible. Le prix passe à 92 € HT le kilo (contre 85 € l'an dernier) en raison d'une récolte plus faible.\n\nSouhaitez-vous que nous vous réservions vos 3 kg habituels ?\n\nL'équipe des Jardins de Provence Bio",
+      "minutesAgo": 1800,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-equipe-1",
+      "threadId": "t-equipe",
+      "from": "Carine <carine@monjardinchocolate.example>",
+      "to": [
+        "Équipe <equipe@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Planning de la semaine",
+      "bodyText": "Bonjour à tous,\n\nCette semaine, priorité aux coffrets CSE : 85 pour l'Atelier Lumen et 60 pour la Mutuelle Horizon.\n\nAtelier enfants samedi à 10 h : attention, un enfant allergique aux fruits à coque.\n\nMerci !\n\nCarine",
+      "minutesAgo": 2640,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-banque-1",
+      "threadId": "t-banque",
+      "from": "Conseiller professionnel <conseiller.pro@banque-cooperative.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Rendez-vous annuel",
+      "bodyText": "Bonjour Madame,\n\nJe vous propose notre point annuel pour faire le bilan de l'année et préparer vos projets (investissement en matériel, trésorerie de fin d'année).\n\nSeriez-vous disponible la semaine du 8 décembre ?\n\nVotre conseiller professionnel",
+      "minutesAgo": 5940,
+      "labels": [
+        "INBOX"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "m-lef-1",
+      "threadId": "t-lefevre",
+      "from": "Bruno Lefèvre <bruno.lefevre@mailbox.example>",
+      "to": [
+        "Carine <carine@monjardinchocolate.example>"
+      ],
+      "cc": [],
+      "subject": "Commande 20470 : suivi",
+      "bodyText": "Bonjour,\n\nLe suivi de ma commande indique \"incident de livraison\". Que se passe-t-il ? J'habite bien au 8 rue Vauban à Lyon, bâtiment C.\n\nBruno Lefèvre",
+      "minutesAgo": 210,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false
+    },
+    {
+      "id": "r-sellsy-01",
+      "threadId": "r-sellsy-01",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] OPP-01439 pour le client Systra",
+      "bodyText": "Nouvel évènement: Opportunité\nLaura Passa a passé l'opportunité de Ouverte à En retard\nOpportunité : OPP-01439\nNom : Lots tombolos\nClient : Systra",
+      "minutesAgo": 1156,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-02",
+      "threadId": "r-sellsy-02",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] OPP-01494 pour le client ASSOCIATION DU JEU DE PAUME",
+      "bodyText": "Nouvel évènement: Opportunité\nLaura Passa a changé l'étape de l'opportunité de Devis envoyés à Prospects chauds\nOpportunité : OPP-01494\nNom : Atelier janvier 2027\nClient : ASSOCIATION DU JEU DE PAUME",
+      "minutesAgo": 738,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-03",
+      "threadId": "r-sellsy-03",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] Systra",
+      "bodyText": "Nouvel évènement: Société\nLaura Passa a ajouté le commentaire :\nBonjour,\nUn petit message pour vérifier que vous avez bien le devis mis à jour.\nPourriez revenir vers moi d’ici la fin de la semaine ?\nBonne journée !\nSociété : Systra",
+      "minutesAgo": 738,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-04",
+      "threadId": "r-sellsy-04",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] EDF",
+      "bodyText": "Nouvel évènement: Société\nLaura Passa a ajouté le commentaire :\nTel Rachida : elle a fait passer le devis à son directeur, il n'a pas encore répondu si oui ou non...\nJe lui ai dit que les délais étaient encore bon. Réponse si possible fin de semaine ou début de la suivante pour livraison 7 décembre.\nSociété : EDF",
+      "minutesAgo": 733,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-05",
+      "threadId": "r-sellsy-05",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] PITTSBURGH CORNING FRANCE SOC",
+      "bodyText": "Nouvel évènement: Société\nLaura Passa a ajouté le commentaire :\nBonjour Nathalie,\nJe me permets un petit message pour vérifier que vous avez bien reçu notre proposition.\nA votre disposition pour échanger !\nLaura de Mon jardin chocolaté\nSociété : PITTSBURGH CORNING FRANCE SOC",
+      "minutesAgo": 729,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-06",
+      "threadId": "r-sellsy-06",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] SNCF Réseau",
+      "bodyText": "Nouvel évènement: Société\nLaura Passa a ajouté le commentaire :\nBonjour,\nJe me permets un petit message pour savoir si vous avez eu des nouvelles et vous confirmer que nous sommes toujours sur un délai de 3 ou 4 jours ouvrés pour vous expédier les boites.\nBonne journée !\nSociété : SNCF Réseau",
+      "minutesAgo": 719,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-07",
+      "threadId": "r-sellsy-07",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] AMAURY MEDIA",
+      "bodyText": "Nouvel évènement: Société\nLaura Passa a ajouté le commentaire :\nBonjour Justine,\nJe me permets un petit message pour vérifier que vous avez bien reçu tous les éléments ?\nN’hésitez pas à m’appeler si besoin d’un ajustement.\nSociété : AMAURY MEDIA",
+      "minutesAgo": 714,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-08",
+      "threadId": "r-sellsy-08",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] CAMECA",
+      "bodyText": "Nouvel évènement: Société\nLaura Passa a ajouté le commentaire :\nBonjour,\nJe me permets un petit message car il faudrait que je puisse lancer les impressions des livrets d’ici la fin de la semaine.\nUne simple validation par mail du BAT me suffit de mon côté.\nCordialement,\nSociété : CAMECA",
+      "minutesAgo": 705,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-09",
+      "threadId": "r-sellsy-09",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] Nadia Lanak",
+      "bodyText": "Nouvel évènement: Contact\nLaura Passa a créé le contact\nContact : Nadia Lanak",
+      "minutesAgo": 704,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-10",
+      "threadId": "r-sellsy-10",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] AMAURY MEDIA",
+      "bodyText": "Nouvel évènement: Société\nLaura Passa a ajouté le commentaire :\nC’est parfait, merci pour la visibilité !\nLaura de Mon jardin chocolaté\nTél : 06 35 29 46 21\nDe : DAROUX Justine <justine.daroux@amaurymedia.fr>\nEnvoyé : mercredi 25 novembre 2026 11:29\nÀ : Laura Wax Passa <laura@monjardinchocolate.com>\nCc : marion@monjardinchocolate.com; LANAK Nadia <Nadia.LANAK@amaurymedia.fr>\nObjet : RE: Demande de devis x Coffrets de Noël pour 80 salariés\nBonjour Laura,\nNavrée pour mon délai de réponse.\nMerci beaucoup pour les devis.\nNous en discutons avant la fin de semaine avec le bureau, je vous tien sua courant rapidement.\nMerci à vous,\nBonne journée,\nJustine\nJustine Daroux\nDirectrice du Pôle Production OPS et Partenariats\njustine.daroux@amaurymedia.fr\nTV • Print • Digital • Data\n>> Nos spécifications techniques <<\nDe : Laura Wax Passa <laura@monjardinchocolate.com\nSociété : AMAURY MEDIA",
+      "minutesAgo": 703,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-11",
+      "threadId": "r-sellsy-11",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] ITS GROUP",
+      "bodyText": "Nouvel évènement: Société\nLaura Passa a ajouté le commentaire :\nMerci Hélène !\nMa collègue Carine, en copie de ce message va prendre le relais pour faire imprimer cette 2ème version de livret.\nEn ce qui concerne les 5 expéditions pour la Belgique, pourriez-vous svp renseigner le tableau ci-joint et nous le renvoyer d’ici la fin de la semaine.\nBonne journée,\nLaura de Mon jardin chocolaté\nTél : 06 35 29 46 21\nDe : DELMOTTE Hélène <hdelmotte@itsgroup.com>\nEnvoyé : mercredi 25 novembre 2026 11:26\nÀ : Laura Wax Passa <laura@monjardinchocolate.com>\nObjet : RE: Demande de devis – 53 sachets pour vos collaborateurs\nBonjour Laura,\nJe vous remercie !\nVous trouverez ci-joint, le devis signé par nos soins ainsi que la carte personnalisée.\nMerci à vous,\nSociété : ITS GROUP",
+      "minutesAgo": 695,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-12",
+      "threadId": "r-sellsy-12",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] Facture Mon jardin chocolaté n° FACT-2611-01342",
+      "bodyText": "Nouvel évènement: Email\nCarine DHERS, flora.doubilet@esscapade.fr a ouvert l'email.\nSujet email : Facture Mon jardin chocolaté n° FACT-2611-01342\nEnvoyé le 19/11/2026 18:12",
+      "minutesAgo": 692,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-13",
+      "threadId": "r-sellsy-13",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] Devis Mon jardin chocolaté n° DEV-2610-01734",
+      "bodyText": "Nouvel évènement: Email\nCarine DHERS, tiphaine.touzet@magnard.fr a ouvert l'email.\nSujet email : Devis Mon jardin chocolaté n° DEV-2610-01734\nEnvoyé le 08/10/2026 14:11",
+      "minutesAgo": 661,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-14",
+      "threadId": "r-sellsy-14",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] MAISON ARMANCE - PARIS",
+      "bodyText": "Nouvel évènement: Société\nMarion Bettinger a ajouté le commentaire :\nRencontre de Géraldine Parisot, on lui a imposé les nicettes pour Noël mais préfère nos packs et nos produits. Devis pour une commande sur janvier-février\nSociété : MAISON ARMANCE - PARIS",
+      "minutesAgo": 660,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-15",
+      "threadId": "r-sellsy-15",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] CITADINES",
+      "bodyText": "Nouvel évènement: Société\nMarion Bettinger a ajouté le commentaire :\nMadame, Monsieur,\nDans le cadre de notre réflexion autour de l’amélioration de l’accueil et de l’expérience proposée à notre clientèle VIP, nous sommes actuellement à la recherche de nouvelles attentions à offrir à nos clients.\nVotre entreprise, Mon Jardin Chocolaté, a particulièrement retenu notre attention et nous souhaiterions en découvrir davantage sur vos produits.\nÀ ce titre, serait-il envisageable de recevoir quelques échantillons afin de pouvoir les découvrir et d'étudier les possibilités d'une éventuelle collaboration ?\nNous vous remercions par avance pour votre retour et restons à votre disposition pour toute information complémentaire.\nBien cordialement,\nFlorence\nFlorence CESARI | Assistant Residence Manager\nCitadines Montparnasse Paris – 67 avenue du Maine, 75014 Paris - Citadines SA - R.C.S. NANTERRE 311 127 278\nD | +33 1 5391 2700  M | +33 6 71 32 16 82  E | florence.cesari@thecrestcollection.com\nSociété : CITADINES",
+      "minutesAgo": 653,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-16",
+      "threadId": "r-sellsy-16",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] Mme Florence Cesari",
+      "bodyText": "Nouvel évènement: Contact\nMarion Bettinger a créé le contact\nContact : Mme Florence Cesari",
+      "minutesAgo": 649,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-17",
+      "threadId": "r-sellsy-17",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] CITADINES",
+      "bodyText": "Nouvel évènement: Société\nMarion Bettinger a ajouté le commentaire :\nRDV le 25 11 à 14h avec Florence Cesari\nSociété : CITADINES",
+      "minutesAgo": 648,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-18",
+      "threadId": "r-sellsy-18",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] CMA CHAMBRE DE METIERS ET DE L'ARTISANAT DE REGION ILE-DE-FRANCE",
+      "bodyText": "Nouvel évènement: Société\nMarion Bettinger a ajouté le commentaire :\nRetour Mme Diop\nBonjour Marion,\nPardonnez mon retour tardif nous sommes en formation aujourd'hui et demain donc un peu bloqué.\nOui je vous remercie, nous avons bien reçu vos chocolats, ils sont excellents et le format est très intéressant et hors du commun.\nJe garde dans votre contact\nMerci encore pour cette belle découverte\nBien cordialement\nSociété : CMA CHAMBRE DE METIERS ET DE L'ARTISANAT DE REGION ILE-DE-FRANCE",
+      "minutesAgo": 645,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-19",
+      "threadId": "r-sellsy-19",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] Mme Amy Kone",
+      "bodyText": "Nouvel évènement: Contact\nMarion Bettinger a créé le contact\nContact : Mme Amy Kone",
+      "minutesAgo": 482,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-20",
+      "threadId": "r-sellsy-20",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] ADAGIO S.A.S PARIS NATION",
+      "bodyText": "Nouvel évènement: Société\nMarion Bettinger a ajouté le commentaire :\nCt : un peu fuyante, je la laisse revenir\nSociété : ADAGIO S.A.S PARIS NATION",
+      "minutesAgo": 474,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-21",
+      "threadId": "r-sellsy-21",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] IDF HABITAT",
+      "bodyText": "Nouvel évènement: Société\nMarion Bettinger a ajouté le commentaire :\nBonjour Elodie,\nJ’espère que vous allez bien.\nAvez-vous eu le temps de vous pencher sur les devis envoyés par Laura : reprise de celui de l’année dernière ou variante avec une tablette à message ?\nIdéalement, si vous pouvez revenir vers nous d’ici fin de semaine ce serait parfait !\nNous restons à votre disposition,\nBien à vous,\nSociété : IDF HABITAT",
+      "minutesAgo": 463,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-22",
+      "threadId": "r-sellsy-22",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] Devis Mon jardin chocolaté n° DEV-2610-01734",
+      "bodyText": "Nouvel évènement: Email\nCarine DHERS, tiphaine.touzet@magnard.fr a ouvert l'email.\nSujet email : Devis Mon jardin chocolaté n° DEV-2610-01734\nEnvoyé le 08/10/2026 14:11",
+      "minutesAgo": 382,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-23",
+      "threadId": "r-sellsy-23",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] 01374 pour le client Fédération nationale de la Mutualité Française - Numéro brouillon 01374",
+      "bodyText": "Nouvel évènement: Facture\nLaura Passa a créé la facture\nFacture : 01374\nClient : Fédération nationale de la Mutualité Française",
+      "minutesAgo": 362,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-24",
+      "threadId": "r-sellsy-24",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] Facture Mon jardin chocolaté n° FACT-2611-01353",
+      "bodyText": "Nouvel évènement: Email\nCarine DHERS, agathe.oder@mutualite.fr a ouvert l'email.\nSujet email : Facture Mon jardin chocolaté n° FACT-2611-01353\nEnvoyé le 25/11/2026 17:22",
+      "minutesAgo": 359,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-25",
+      "threadId": "r-sellsy-25",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] INSTI 7",
+      "bodyText": "Nouvel évènement: Société\nLaura Passa a ajouté le commentaire :\nBonsoir Charlotte,\nUn grand merci pour votre confiance !\nC’est bien noté pour la livraison lundi 30 novembre par coursier vélo.\nMa collègue Carine, en copie de ce message, vous enverra les éléments de facturation.\nBonne soirée,\nLaura de Mon jardin chocolaté\nTél : 06 35 29 46 21\nDe : Charlotte Puche <charlotte.puche@insti7.com>\nEnvoyé : mercredi 25 novembre 2026 17:56\nÀ : Laura Wax Passa <laura@monjardinchocolate.com>\nCc : marion@monjardinchocolate.com\nObjet : Re: Mon jardin chocolaté X INSTI 7 - 27 calendriers\nBonjour,\nSuite à notre échange téléphonique, vous trouverez ci-joint le devis signé.\nJe vous remercie à nouveau pour votre réactivité et votre accueil. Comme convenu ensemble, la livraison prévue le lundi 30 novembre me convient parfaitement.\nBien cordialement,\nSociété : INSTI 7",
+      "minutesAgo": 316,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-26",
+      "threadId": "r-sellsy-26",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] Alix Bonnard",
+      "bodyText": "Nouvel évènement: Contact\nLaura Passa a créé le contact\nContact : Alix Bonnard",
+      "minutesAgo": 314,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-27",
+      "threadId": "r-sellsy-27",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] Jonathan Le Bras",
+      "bodyText": "Nouvel évènement: Contact\nLaura Passa a créé le contact\nContact : Jonathan Le Bras",
+      "minutesAgo": 313,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-28",
+      "threadId": "r-sellsy-28",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] VILLA M",
+      "bodyText": "Nouvel évènement: Société\nLaura Passa a ajouté le commentaire :\nMerci Jessica !\nC’est parti en fabrication.\nMa collègue Carine, en copie de ce message vous tiendra au courant lorsque la livraison sera prête à partir.\nBonne soirée,\nLaura de Mon jardin chocolaté\nTél : 06 35 29 46 21\nDe : Jessica COUTINHO <j.coutinho@hotelvillam-paris.com>\nEnvoyé : mercredi 25 novembre 2026 13:13\nÀ : Laura Wax Passa <laura@monjardinchocolate.com>\nCc : marion@monjardinchocolate.com; Pablo Delgado - Hôtel Villa M <p.delgado@hotelvillam-paris.com>; Guestrelation - Hôtel Villa M <guestrelation@hotelvillam-paris.com>\nObjet : RE: Devis Mon jardin chocolaté\nBonjour Laura,\nLe premier devis nous convient et a déjà été signé par notre Direction, document en pièce jointe.\nNous pouvons donc lancer la commande. 🙂\nMerci beaucoup de votre attention, je reste disponible si besoin et attends votre retour.\nCordialement\nJessica COUTINHO\nAssistante Chef de Réception\nHôtel Villa M\n24-30, boulevard Pasteur\n75015 Paris\nwww.hotelvillam-paris15.com\nInstagram\nTél. +33(0) 1 70 61 70 40 / +33(0) 6 17 20 17 41\nMail. j.coutinho@hotelvillam-paris.com\nreception@hotelvillam-paris.com\nSociété : VILLA M",
+      "minutesAgo": 276,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-29",
+      "threadId": "r-sellsy-29",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] OPP-01513 pour le client MAISON ARMANCE - PARIS",
+      "bodyText": "Nouvel évènement: Opportunité\nLaura Passa a créé l'opportunité\nOpportunité : OPP-01513\nNom : Nouvelle commande\nClient : MAISON ARMANCE - PARIS",
+      "minutesAgo": 232,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-30",
+      "threadId": "r-sellsy-30",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] DEV-2611-01900 pour le client MAISON ARMANCE - PARIS",
+      "bodyText": "Nouvel évènement: Devis\nLaura Passa a créé le devis\nDevis : DEV-2611-01900\nClient : MAISON ARMANCE - PARIS",
+      "minutesAgo": 232,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-31",
+      "threadId": "r-sellsy-31",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] MAISON ARMANCE - PARIS",
+      "bodyText": "Nouvel évènement: Société\nLaura Passa a ajouté le commentaire :\nBonsoir,\nSuite à votre rencontre avec Marion, nous avons le plaisir de vous faire suivre le devis ci-joint pour une prochaine commande.\nNous nous tenons à votre disposition pour toute question ou ajustement, le moment venu.\nCordialement,\nLaura de Mon jardin chocolaté\nTél : 06 35 29 46 21\nSociété : MAISON ARMANCE - PARIS",
+      "minutesAgo": 229,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-32",
+      "threadId": "r-sellsy-32",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] Karine Noel",
+      "bodyText": "Nouvel évènement: Contact\nLaura Passa a créé le contact\nContact : Karine Noel",
+      "minutesAgo": 213,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-33",
+      "threadId": "r-sellsy-33",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] OPP-01514 pour le client GROUPE VYV",
+      "bodyText": "Nouvel évènement: Opportunité\nLaura Passa a créé l'opportunité\nOpportunité : OPP-01514\nNom : Voeux\nClient : GROUPE VYV",
+      "minutesAgo": 208,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-34",
+      "threadId": "r-sellsy-34",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] DEV-2611-01901 pour le client GROUPE VYV",
+      "bodyText": "Nouvel évènement: Devis\nLaura Passa a créé le devis\nDevis : DEV-2611-01901\nClient : GROUPE VYV",
+      "minutesAgo": 208,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-35",
+      "threadId": "r-sellsy-35",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] DEV-2611-01902 pour le client GROUPE VYV",
+      "bodyText": "Nouvel évènement: Devis\nLaura Passa a créé le devis\nDevis : DEV-2611-01902\nClient : GROUPE VYV",
+      "minutesAgo": 207,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-36",
+      "threadId": "r-sellsy-36",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] GROUPE VYV",
+      "bodyText": "Nouvel évènement: Société\nLaura Passa a ajouté le commentaire :\nBonsoir,\nSuite à votre échange avec Marion, j’ai le plaisir de vous faire suivre les 2 devis demandées :\n-   Boites de 20 chocolats – 240g – devis 1901\n-   Boites de 50 mini-tablettes – 250g – devis 1902\nPour la personnalisation, vous trouverez une maquette sur laquelle nous pourrons inclure votre message de vœux.\nSi vous souhaitez faire votre propre recto/verso, vous pouvez aussi nous envoyer votre fichier aux dimensions carte postale A6 (10,5 × 14,8 cm).\nC’est bien noté pour les 11 points de livraison.\n10 jours avant l’expédition, il me faudra svp le fichier ci-joint renseigné avec les coordonnées et personnes contact des 11 lieux.\nPour l’instant j’ai indiqué des livraisons coursier vélo dans Paris, mais c’est le même tarif pour des expéditions en France Métropolitaine, donc nous ventilerons en fonction de vos adresses.\nNous nous tenons à votre disposition pour toute question ou ajustement,\nLaura de Mon jardin chocolaté\nTél : 06 35 29 46 21\nSociété : GROUPE VYV",
+      "minutesAgo": 194,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-37",
+      "threadId": "r-sellsy-37",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] DEV-2611-01903 pour le client AXA",
+      "bodyText": "Nouvel évènement: Devis\nLaura Passa a créé le devis\nDevis : DEV-2611-01903\nClient : AXA",
+      "minutesAgo": 190,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-38",
+      "threadId": "r-sellsy-38",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] AXA",
+      "bodyText": "Nouvel évènement: Société\nLaura Passa a ajouté le commentaire :\nBonsoir,\nSuite à votre échange avec Marion, j’ai le plaisir de vous faire suivre les 2 devis demandées :\n-   Boites de 20 chocolats – 240g – devis 1901\n-   Boites de 50 mini-tablettes – 250g – devis 1902\nPour la personnalisation, vous trouverez une maquette sur laquelle nous pourrons inclure votre message de vœux.\nSi vous souhaitez faire votre propre recto/verso, vous pouvez aussi nous envoyer votre fichier aux dimensions carte postale A6 (10,5 × 14,8 cm).\nC’est bien noté pour les 11 points de livraison.\n10 jours avant l’expédition, il me faudra svp le fichier ci-joint renseigné avec les coordonnées et personnes contact des 11 lieux.\nPour l’instant j’ai indiqué des livraisons coursier vélo dans Paris, mais c’est le même tarif pour des expéditions en France Métropolitaine, donc nous ventilerons en fonction de vos adresses.\nNous nous tenons à votre disposition pour toute question ou ajustement,\nLaura de Mon jardin chocolaté\nTél : 06 35 29 46 21\nSociété : AXA",
+      "minutesAgo": 183,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-39",
+      "threadId": "r-sellsy-39",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] DEV-2611-01904 pour le client SELARL ANNE DECHAMPS AVOCAT",
+      "bodyText": "Nouvel évènement: Devis\nLaura Passa a créé le devis\nDevis : DEV-2611-01904\nClient : SELARL ANNE DECHAMPS AVOCAT",
+      "minutesAgo": 51,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-40",
+      "threadId": "r-sellsy-40",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] OPP-01515 pour le client SELARL ANNE DECHAMPS AVOCAT",
+      "bodyText": "Nouvel évènement: Opportunité\nLaura Passa a créé l'opportunité\nOpportunité : OPP-01515\nNom : Voeux 2027\nClient : SELARL ANNE DECHAMPS AVOCAT",
+      "minutesAgo": 40,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-sellsy-41",
+      "threadId": "r-sellsy-41",
+      "from": "Sellsy <no-reply@sellsy.com>",
+      "to": [
+        "Carine DHERS <carine@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "[Notification Sellsy] DEV-2611-01905 pour le client AARPI DIVE",
+      "bodyText": "Nouvel évènement: Devis\nLaura Passa a créé le devis\nDevis : DEV-2611-01905\nClient : AARPI DIVE",
+      "minutesAgo": 25,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-vitrepro-1",
+      "threadId": "r-vitrepro-1",
+      "from": "Carine, votre chocolatière <carine@monjardinchocolate.com>",
+      "to": [
+        "info@vit-repro.fr"
+      ],
+      "cc": [],
+      "subject": "Impression 155 livrets",
+      "bodyText": "Hello,\n\nPouvez-vous svp lancer l’impression de 155 livrets 4 pages, format fermé 8 x 8 cm, papier recyclé 170 g / m², fichier ci-joint ?\n\nMerci !\n\nCarine, votre chocolatière\n06 61 74 63 54\nMon jardin chocolaté",
+      "minutesAgo": 4186,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-vitrepro-2",
+      "threadId": "r-vitrepro-2",
+      "from": "Carine, votre chocolatière <carine@monjardinchocolate.com>",
+      "to": [
+        "info@vit-repro.fr"
+      ],
+      "cc": [],
+      "subject": "Cartes postales avec publipostage",
+      "bodyText": "Re,\n\nJ’aurai besoin svp de 74 cartes postales format A6, papier recyclé 300 g / m², avec le recto ci-joint + un publi postage au verso.\n\nNous avions fait la même démarche l’an dernier et avions choisi une police de caractère un peu scripte … mais je ne me souviens plus laquelle. Est-ce que vous en auriez l’historique par chance ? Si oui on refait la même 😉\n\nMerci !\n\nCarine, votre chocolatière\n06 61 74 63 54\nMon jardin chocolaté",
+      "minutesAgo": 4145,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-vitrepro-3",
+      "threadId": "r-vitrepro-3",
+      "from": "Carine, votre chocolatière <carine@monjardinchocolate.com>",
+      "to": [
+        "info@vit-repro.fr"
+      ],
+      "cc": [],
+      "subject": "Impression 300 livrets svp",
+      "bodyText": "Hello,\n\nPouvez-vous svp m’imprimer 300 ex livret 4 pages format fermé 8 x 8 cm, papier recyclé 170 g / m², fichier ci-joint ?\n\nMerci !\n\nCarine, votre chocolatière\n06 61 74 63 54\nMon jardin chocolaté",
+      "minutesAgo": 2880,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    }
+  ],
+  "todos": [
+    {
+      "id": "todo-paie",
+      "text": "Envoyer les éléments de paie à Bastien",
+      "details": "Heures sup, arrivée des extras de décembre, absences. Avant vendredi midi.",
+      "todo_kind": "Ponctuel",
+      "dueInDays": 1,
+      "done": false,
+      "source_thread_id": "t-bastien",
+      "source_message_id": "m-bastien-3",
+      "source_subject": "Paie de novembre : éléments variables"
+    },
+    {
+      "id": "todo-cacao",
+      "text": "Répondre à Andino Cacao sur le dépannage de 40 kg",
+      "details": "",
+      "todo_kind": "Ponctuel",
+      "dueInDays": 0,
+      "done": false,
+      "source_thread_id": "t-cacao",
+      "source_message_id": "m-cacao-1",
+      "source_subject": "Retard de livraison : couverture 70 % Équateur"
+    },
+    {
+      "id": "todo-colis",
+      "text": "Préparer les colis de la semaine",
+      "details": "",
+      "todo_kind": "Récurrent",
+      "recurrence": "Hebdomadaire",
+      "anchorDaysAgo": 14
+    },
+    {
+      "id": "todo-tva",
+      "text": "Déclaration de TVA",
+      "details": "Sur l'espace professionnel des impôts.",
+      "todo_kind": "Récurrent",
+      "recurrence": "Mensuel",
+      "anchorDaysAgo": 40
+    },
+    {
+      "id": "todo-vitrine",
+      "text": "Installer la vitrine de Noël",
+      "details": "",
+      "todo_kind": "Ponctuel",
+      "dueInDays": -2,
+      "done": true
+    },
+    {
+      "id": "todo-inventaire",
+      "text": "Inventaire des boîtes kraft et des rubans",
+      "details": "",
+      "todo_kind": "Ponctuel",
+      "dueInDays": 4,
+      "done": false
+    }
+  ]
 }

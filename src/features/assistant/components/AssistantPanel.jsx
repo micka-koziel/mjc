@@ -6,6 +6,7 @@ import { useToast } from '@/shared/hooks/useToast';
 import { brandConfig } from '@/features/brand/brand';
 import { AssistantAvatar } from './AssistantAvatar';
 import { AssistantAnswer } from './AssistantAnswer';
+import { SupplierOrderDialog } from '@/features/supplier-order/components/SupplierOrderDialog';
 import { SummaryPanel } from '@/features/mailbox/components/SummaryPanel';
 import { computeThreadFolder } from '@/features/mailbox/lib/compute-folder';
 import { displayName } from '@/features/mailbox/lib/format-email';
@@ -41,6 +42,7 @@ export function AssistantPanel({ onOpenThread, workList = [] }) {
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
   const [conversationId, setConversationId] = useState(null);
+  const [ordering, setOrdering] = useState(false);
   const endRef = useRef(null);
 
   function push(...items) {
@@ -135,6 +137,9 @@ export function AssistantPanel({ onOpenThread, workList = [] }) {
             </button>
           )
         )}
+        <button type="button" className={`${cmd} col-span-2 border-primary/40 font-semibold`} onClick={() => setOrdering(true)}>
+          Passer une commande fournisseur
+        </button>
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-xl bg-surface p-2" aria-live="polite">
@@ -183,6 +188,7 @@ export function AssistantPanel({ onOpenThread, workList = [] }) {
           Demander
         </Button>
       </form>
+      {ordering && <SupplierOrderDialog onClose={() => setOrdering(false)} />}
     </aside>
   );
 }

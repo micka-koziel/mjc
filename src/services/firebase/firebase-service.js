@@ -254,6 +254,13 @@ export function createFirebaseService() {
       return call('startWatch', {});
     },
 
+    draftSupplierOrder({ supplier, request }) {
+      return call('supplierOrder', { action: 'draft', supplier, request });
+    },
+    sendSupplierOrder({ supplier, subject, body }) {
+      return call('supplierOrder', { action: 'send', supplier, subject, body });
+    },
+
     async askAssistant({ question, conversationId, assistant }) {
       const data = await call('assistantChat', { question, conversationId, assistant });
       return { conversationId: data.conversationId, text: data.message?.text || '', actions: Array.isArray(data.message?.actions) ? data.message.actions : [] };

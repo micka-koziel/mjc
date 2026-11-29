@@ -24,6 +24,7 @@ import { todoDueState } from '@/features/todos/lib/todo-occurrence';
 import { calendarDaysSince } from '@/shared/utils/calendar-days';
 import { toMs } from '@/shared/utils/format-date';
 import { fold } from '@/shared/utils/text-fold';
+import { isSellsyNotification } from '@/features/sales-digest/lib/sellsy';
 import { DEFAULT_PRIORITIES, SENDER_LEVELS, normalizePriorities } from '@/features/settings/lib/assistant-settings';
 
 /** Barème par défaut (compatibilité : ancien nom). */
@@ -100,6 +101,8 @@ export function buildWorkList({ threads = [], todos = [], now = Date.now(), rule
   for (const thread of threads) {
     if (!threadAwaitsReply(thread, r)) continue;
     const last = thread.messages[thread.messages.length - 1];
+    // Notifications Sellsy : résumées à part (carte « Équipe commerciale »).
+    if (isSellsyNotification(last)) continue;
     const ageDays = calendarDaysSince(toMs(last.receivedAt), now);
     const hasAction = Boolean(last.analysis?.expectedAction);
     const urgent = last.analysis?.urgent === true;

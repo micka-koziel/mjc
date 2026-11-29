@@ -15,6 +15,7 @@ export function LoginScreen() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState(null);
 
   async function submit(e) {
     e.preventDefault();
@@ -26,6 +27,27 @@ export function LoginScreen() {
       setError('Connexion refusée : vérifiez l’adresse et le mot de passe.');
     } finally {
       setBusy(false);
+    }
+  }
+
+  // Mot de passe oublié (retour de Carine, test A4) : même e-mail Firebase que
+  // l'invitation. Réponse identique que l'adresse existe ou non (pas d'indice).
+  async function forgot() {
+    setError(null);
+    setNotice(null);
+    const address = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+      setError('Saisissez d’abord votre adresse e-mail ci-dessus.');
+      return;
+    }
+    setBusy(true);
+    try {
+      await service.sendPasswordSetup(address);
+    } catch {
+      // volontairement silencieux : on ne révèle pas si le compte existe
+    } finally {
+      setBusy(false);
+      setNotice('Si cette adresse a un accès, un e-mail pour choisir un nouveau mot de passe vient de partir (pensez aux spams).');
     }
   }
 
@@ -48,9 +70,13 @@ export function LoginScreen() {
               <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="h-10 w-full rounded-lg border border-border bg-background px-3 text-foreground" />
             </label>
             {error && <p className="text-sm text-danger">{error}</p>}
+            {notice && <p className="text-sm text-success">{notice}</p>}
             <Button type="submit" className="w-full" isLoading={busy}>
               Se connecter
             </Button>
+            <button type="button" onClick={forgot} disabled={busy} className="block w-full text-center text-sm font-semibold text-link hover:underline">
+              Mot de passe oublié ?
+            </button>
           </>
         )}
       </form>

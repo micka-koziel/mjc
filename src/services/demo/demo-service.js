@@ -216,6 +216,47 @@ export function createDemoService({ initialState } = {}) {
       return { conversationId: 'demo', text: demoAnswer(question, state.messages), simulated: true };
     },
 
+    // Commande fournisseur (démo : modèle simple, sans IA, à partir de la dernière commande).
+    async draftSupplierOrder({ supplier, request }) {
+      await wait(500);
+      const email = String(supplier?.email || '').toLowerCase();
+      const past = state.messages
+        .filter((m) => (m.labels || []).includes('SENT') && (m.to || []).join(' ').toLowerCase().includes(email))
+        .sort((a, b) => toMs(a.receivedAt) - toMs(b.receivedAt));
+      const last = past[past.length - 1];
+      const signature = last ? String(last.bodyText || '').split(/\n\s*\n/).slice(-1)[0] : '';
+      return {
+        subject: request ? request.slice(0, 60) : last?.subject || `Commande ${supplier?.name || ''}`.trim(),
+        body: `Bonjour,\n\n${request || 'Pouvez-vous svp relancer la même commande que la dernière fois ?'}\n\nMerci !${signature ? `\n\n${signature}` : ''}`,
+        examples: past.length,
+        simulated: true,
+      };
+    },
+    async sendSupplierOrder({ supplier, subject, body }) {
+      await wait(400);
+      const id = `demo-order-${state.seq}`;
+      const sent = {
+        id,
+        threadId: id,
+        from: 'Vous <vous@demo.example>',
+        to: [supplier.email],
+        cc: [],
+        subject,
+        bodyText: body,
+        snippet: body.replace(/\s+/g, ' ').slice(0, 140),
+        labels: ['SENT'],
+        direction: 'outbound',
+        receivedAt: Date.now(),
+        attachments: [],
+        analysis: { status: 'completed', category: 'info', summary1Line: `Commande envoyée à ${supplier.name}.` },
+        simulated: true,
+      };
+      state = { ...state, seq: state.seq + 1, messages: [...state.messages, sent] };
+      persist();
+      emitMessages();
+      return { ok: true, simulated: true };
+    },
+
     // Réglages de l'assistant (démo : gardés dans le navigateur).
     async getAssistantSettings() {
       await wait(150);

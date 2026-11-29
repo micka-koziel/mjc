@@ -48,6 +48,13 @@
       "bastien frappart"
     ]
   },
+  "suppliers": [
+    {
+      "name": "Vit-repro",
+      "email": "info@vit-repro.fr",
+      "what": "Impression : livrets, cartes postales"
+    }
+  ],
   "meta": {
     "source": "questionnaire-v2",
     "exportedAt": "2026-11-18T21:00:15.016Z",

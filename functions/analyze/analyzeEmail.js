@@ -13,7 +13,10 @@
  * rapprochement avec le CRM (crm-matcher), qualification d'opportunités.
  *
  * Ne consomme pas d'IA pour : messages sortants, messages déjà en spam
- * (Gmail ou domaine bloqué), brouillons.
+ * (Gmail ou domaine bloqué), brouillons, notifications Sellsy (résumé sans
+ * IA ; celles « En retard » sont mises à la corbeille d'office, demande de
+ * Carine — en boîte simulée ; boîte réelle : marquées auto_discard, la
+ * corbeille passera par le connecteur OVH).
  */
 const {onDocumentWritten} = require("firebase-functions/v2/firestore");
 const {logger} = require("firebase-functions");
@@ -25,6 +28,8 @@ const {messageDirection, isDraftMessage} = require("../lib/message-direction");
 const {buildAnalyzeSystem, TOOL_ANALYZE, buildAnalyzeUser} = require("../lib/prompts-generic");
 const {loadAiProfile} = require("../lib/ai-profile");
 const {readAssistantSettings, effectiveProfile} = require("../lib/assistant-settings");
+const {isSellsyNotification, isOverdueNotice, sellsySummaryLine} = require("../lib/sales-notifications");
+const {isSimulatedMailbox, simulateLabels} = require("../lib/simulated-mailbox");
 
 // v2 : contexte et priorités du client (questionnaire v2), champ « urgent ».
 const MODEL_VERSION = "khentik-generic-v2";
@@ -38,6 +43,8 @@ function analysisDecision(m) {
   if (m.analysis && m.analysis.modelVersion === MODEL_VERSION &&
     ["completed", "processing"].includes(m.analysis.status)) return "skip:done";
   if (m.spam_filtered || labels.includes("SPAM")) return "spam";
+  if (isOverdueNotice(m)) return labels.includes("TRASH") || m.auto_discard ? "skip:discarded" : "discard";
+  if (isSellsyNotification(m)) return "sales";
   return "analyze";
 }
 
@@ -50,6 +57,20 @@ exports.analyzeEmail = onDocumentWritten(
       const decision = analysisDecision(m);
       if (decision.startsWith("skip")) return;
       const ref = db.collection("messages").doc(messageId);
+      if (decision === "discard" || decision === "sales") {
+        const analysis = {
+          status: "completed", modelVersion: MODEL_VERSION, category: "info",
+          summary1Line: sellsySummaryLine(m), expectedAction: null, senderName: "Sellsy", senderCompany: null,
+          completedAt: admin.firestore.FieldValue.serverTimestamp(),
+        };
+        const patch = {analysis};
+        if (decision === "discard") {
+          patch.auto_discard = true;
+          if (isSimulatedMailbox()) patch.labels = simulateLabels(m.labels || [], "trash");
+        }
+        await ref.set(patch, {merge: true});
+        return;
+      }
       if (decision === "spam") {
         await ref.set({analysis: {
           status: "completed", modelVersion: MODEL_VERSION, category: "spam",

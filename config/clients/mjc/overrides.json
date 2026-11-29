@@ -28,5 +28,12 @@
   },
   "client": {
     "ownerFirstName": "Carine"
-  }
+  },
+  "suppliers": [
+    {
+      "name": "Vit-repro",
+      "email": "info@vit-repro.fr",
+      "what": "Impression : livrets, cartes postales"
+    }
+  ]
 }

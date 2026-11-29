@@ -22,6 +22,9 @@ exports.manageAccess = require("./admin/manageAccess").manageAccess;
 // Réglages de l'assistant (priorités, réponses), modifiables dans l'application.
 exports.assistantSettings = require("./settings/assistantSettings").assistantSettings;
 
+// Commande fournisseur rédigée par l'IA à partir des commandes précédentes.
+exports.supplierOrder = require("./orders/supplierOrder").supplierOrder;
+
 // Connexion Gmail (OAuth) — repris
 exports.initOAuth = require("./oauth/initOAuth").initOAuth;
 exports.callbackOAuth = require("./oauth/callbackOAuth").callbackOAuth;

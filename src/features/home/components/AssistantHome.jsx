@@ -12,6 +12,7 @@ import { displayName } from '@/features/mailbox/lib/format-email';
 import { todoDoneFields } from '@/features/todos/lib/todo-occurrence';
 import { EmailWorkspace } from '@/features/workspace/components/EmailWorkspace';
 import { AssistantPanel } from '@/features/assistant/components/AssistantPanel';
+import { SalesDigestCard } from '@/features/sales-digest/components/SalesDigestCard';
 import { cn } from '@/shared/utils/cn';
 import { formatDateCompact } from '@/features/mailbox/components/ThreadList';
 
@@ -75,6 +76,7 @@ export function AssistantHome() {
               )}
             </span>
           </div>
+          {!loading && <SalesDigestCard onOpenThread={setOpenThreadId} />}
           {loading ? (
             <p className="flex items-center gap-2 px-1 py-3 text-sm text-muted">
               <AssistantAvatar size="sm" /> {brandConfig.assistant.name} prépare votre liste…

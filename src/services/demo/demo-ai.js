@@ -12,6 +12,7 @@
 import { displayName, parseEmailAddress } from '@/features/mailbox/lib/format-email';
 import { directionOf } from '@/features/mailbox/lib/threads';
 import { toMs } from '@/shared/utils/format-date';
+import { isSellsyNotification } from '@/features/sales-digest/lib/sellsy';
 
 const fmtDay = (ms, lang) =>
   new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long' }).format(ms);
@@ -140,23 +141,27 @@ export function simulateReplyDraft(message, { instruction = '', assistant = {}, 
 /** Résumé des N dernières heures (même forme que summarizeRecentEmails). */
 export function simulateRecentSummary(messages = [], { hours = 12, now = Date.now() } = {}) {
   const since = now - hours * 3600 * 1000;
-  const items = messages
-    .filter((m) => Array.isArray(m.labels) && m.labels.includes('INBOX') && !m.triaged_at)
-    .filter((m) => (toMs(m.receivedAt) || 0) >= since)
-    .sort((a, b) => toMs(b.receivedAt) - toMs(a.receivedAt))
-    .map((m) => ({
-      id: m.id,
-      threadId: m.threadId,
-      from: m.from,
-      subject: m.subject,
-      snippet: m.analysis?.summary1Line || m.snippet,
-      expectedAction: m.analysis?.expectedAction || null,
-    }));
+  // Hors notifications Sellsy : elles ont leur propre résumé (« Équipe commerciale »).
+  const inbox = messages
+    .filter((m) => Array.isArray(m.labels) && m.labels.includes('INBOX') && !m.triaged_at && !isSellsyNotification(m))
+    .sort((a, b) => toMs(b.receivedAt) - toMs(a.receivedAt));
+  const recent = inbox.filter((m) => (toMs(m.receivedAt) || 0) >= since);
+  // Rien de neuf sur la période : on résume les derniers e-mails reçus.
+  const widened = recent.length === 0 && inbox.length > 0;
+  const items = (widened ? inbox.slice(0, 15) : recent).map((m) => ({
+    id: m.id,
+    threadId: m.threadId,
+    from: m.from,
+    subject: m.subject,
+    snippet: m.analysis?.summary1Line || m.snippet,
+    expectedAction: m.analysis?.expectedAction || null,
+  }));
   const toDo = items.filter((i) => i.expectedAction);
   const summary_text =
     items.length === 0
       ? ''
-      : `${items.length} e-mail${items.length > 1 ? 's' : ''} reçu${items.length > 1 ? 's' : ''} en ${hours} h, dont ${toDo.length} demandant une action. ` +
+      : (widened ? `Rien de nouveau ces ${hours} dernières heures. Voici les derniers e-mails reçus : ` : '') +
+        `${items.length} e-mail${items.length > 1 ? 's' : ''}${widened ? '' : ` reçu${items.length > 1 ? 's' : ''} en ${hours} h`}, dont ${toDo.length} demandant une action. ` +
         (toDo[0] ? `Le plus récent à traiter : ${toDo[0].snippet}` : 'Rien d’urgent.');
   return { summary_text, items, simulated: true };
 }

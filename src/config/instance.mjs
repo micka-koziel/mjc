@@ -56,6 +56,8 @@ export const DEFAULT_UI = Object.freeze({
     language: 'fr',
   },
   priorities: { importantSenders: [] },
+  // Fournisseurs à qui l'on passe commande par e-mail (arbitrage) : bouton « Passer une commande fournisseur ».
+  suppliers: [],
   meta: { source: 'default' },
 });
 
@@ -121,6 +123,17 @@ function checkOverrides(ov, errors) {
   }
   const tag = ov.assistant?.tagline;
   if (tag !== undefined && (typeof tag !== 'string' || tag.length > 80)) errors.push('overrides assistant.tagline : texte de 80 caractères maximum.');
+  const sup = ov.suppliers;
+  if (sup !== undefined) {
+    if (!Array.isArray(sup) || sup.length > 20) errors.push('overrides suppliers : liste de 20 fournisseurs au plus.');
+    else {
+      sup.forEach((f, i) => {
+        if (!isObj(f) || typeof f.name !== 'string' || !f.name.trim() || f.name.length > 60) errors.push(`overrides suppliers[${i}].name : nom de 60 caractères maximum.`);
+        if (!isObj(f) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(f.email || ''))) errors.push(`overrides suppliers[${i}].email : adresse e-mail attendue.`);
+        if (isObj(f) && f.what !== undefined && (typeof f.what !== 'string' || f.what.length > 80)) errors.push(`overrides suppliers[${i}].what : texte de 80 caractères maximum.`);
+      });
+    }
+  }
   const refs = ov.ai?.referenceDocuments;
   if (refs !== undefined && !Array.isArray(refs)) errors.push('overrides ai.referenceDocuments : liste de noms de fichiers attendue.');
 }
@@ -196,6 +209,11 @@ export function buildInstance(answers, overrides = {}) {
       language: a.assistant.language || 'fr',
     },
     priorities: { importantSenders: splitList(a.context.importantSenders) },
+    suppliers: (Array.isArray(a.suppliers) ? a.suppliers : []).map((f) => ({
+      name: String(f.name).trim(),
+      email: String(f.email).trim().toLowerCase(),
+      what: String(f.what || '').trim(),
+    })),
     meta: { source: a.meta?.source || 'questionnaire-v2', exportedAt: a.meta?.exportedAt || null },
   };
 
