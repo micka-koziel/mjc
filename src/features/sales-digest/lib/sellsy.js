@@ -51,7 +51,11 @@ function sentenceFor(text, name) {
   if (!name) return null;
   const re = new RegExp(`\\b${name}\\b`, 'i');
   const parts = text.split(/(?<=[.!?])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
-  return parts.find((s) => re.test(s)) || null;
+  const hit = parts.find((s) => re.test(s));
+  if (!hit) return null;
+  // « Ma collègue Carine, en copie de ce message, vous enverra… » → « vous enverra… »
+  const short = hit.replace(new RegExp(`^(ma|mon|notre) coll[eè]gue ${name},?\\s*(en copie (de|du) (ce|cet) (message|mail|e-mail),?\\s*)?`, 'i'), '');
+  return short === hit ? hit : `… ${short}`;
 }
 
 /**
@@ -140,12 +144,13 @@ export function buildSalesDigest(messages = [], opts = {}) {
     p.counts[key] = (p.counts[key] || 0) + 1;
     if (n.client) p.clients.add(n.client);
     if (n.event === 'commentaire' && n.win) wins.push({ client: n.client, actor: n.actor, threadId: n.threadId });
-    if (n.event === 'commentaire' && n.forYou) forYou.push({ client: n.client, actor: n.actor, text: n.forYou, threadId: n.threadId });
+    if (n.event === 'commentaire' && n.forYou) forYou.push({ client: n.client, actor: n.actor, text: n.forYou, threadId: n.threadId, at: m.receivedAt });
   }
   const people = [...byPerson.values()]
     .map((p) => ({ name: p.name, counts: p.counts, clients: [...p.clients], total: Object.values(p.counts).reduce((a, b) => a + b, 0) }))
     .sort((a, b) => b.total - a.total);
-  return { ids, overdueIds, people, wins: dedupeBy(wins, 'client'), forYou, opens: [...opens.values()] };
+  const period = sorted.length ? { from: toMs(sorted[0].receivedAt), to: toMs(sorted[sorted.length - 1].receivedAt) } : null;
+  return { ids, overdueIds, people, wins: dedupeBy(wins, 'client'), forYou, opens: [...opens.values()], period };
 }
 
 /** « 6 devis, 5 opportunités, 4 contacts… » (ordre fixe, zéros omis). */

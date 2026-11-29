@@ -82,3 +82,18 @@ describe('work-list (règle provisoire)', () => {
     expect(withNews.some((i) => i.key === 'email:t-news')).toBe(true);
   });
 });
+
+describe('demandes de l’équipe commerciale', () => {
+  const NOW = Date.parse('2026-11-29T18:00:00Z');
+  const req = { threadId: 'r1', client: 'INSTI 7', actor: 'Laura Passa', text: 'Carine vous enverra la facture.', at: NOW - 3600000 };
+  it('entrent dans la liste, avec leur raison', () => {
+    const list = buildWorkList({ threads: [], todos: [], now: NOW, teamRequests: [req] });
+    expect(list).toHaveLength(1);
+    expect(list[0]).toMatchObject({ kind: 'team', key: 'team:r1' });
+    expect(list[0].reasons).toContain('annoncé au client par Laura');
+  });
+  it('disparaissent une fois transformées en tâche', () => {
+    const list = buildWorkList({ threads: [], todos: [{ id: 't', text: 'x', source_thread_id: 'r1', done: false, todo_kind: 'Ponctuel', due_date: '2026-12-31' }], now: NOW, teamRequests: [req] });
+    expect(list.find((i) => i.kind === 'team')).toBeUndefined();
+  });
+});

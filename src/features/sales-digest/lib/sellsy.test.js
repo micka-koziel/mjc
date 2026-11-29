@@ -21,7 +21,7 @@ describe('parseSellsy', () => {
   it('commentaire qui demande quelque chose à Carine, avec e-mail cité ignoré', () => {
     const n = parseSellsy(mk('c', '[Notification Sellsy] INSTI 7', "Nouvel évènement: Société\nLaura Passa a ajouté le commentaire :\nBonsoir Charlotte,\nUn grand merci pour votre confiance !\nMa collègue Carine, en copie de ce message, vous enverra les éléments de facturation.\nDe : Charlotte <c@x.fr>\nCarine est super\nSociété : INSTI 7"));
     expect(n).toMatchObject({ event: 'commentaire', kind: 'message', win: true, client: 'INSTI 7' });
-    expect(n.forYou).toBe('Ma collègue Carine, en copie de ce message, vous enverra les éléments de facturation.');
+    expect(n.forYou).toBe('… vous enverra les éléments de facturation.');
   });
   it('relance et note interne', () => {
     expect(parseSellsy(mk('r', '[Notification Sellsy] EDF', "Laura Passa a ajouté le commentaire :\nBonjour,\nJe me permets un petit message pour vérifier.\nSociété : EDF")).kind).toBe('relance');

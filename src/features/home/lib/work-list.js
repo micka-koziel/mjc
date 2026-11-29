@@ -87,11 +87,13 @@ export function matchedKeyword(message, rules = PRIORITY_RULES) {
 const LEVEL_LABEL = Object.fromEntries(SENDER_LEVELS.map((l) => [l.key, l.label.toLowerCase()]));
 
 /**
- * @param {{threads: object[], todos: object[], now: number, rules?: object, importantSenders?: string[]}} p
+ * @param {{threads: object[], todos: object[], now: number, rules?: object, importantSenders?: string[], teamRequests?: object[]}} p
  *   rules : réglages normalisés (normalizePriorities) ; importantSenders :
- *   ancienne liste simple, ajoutée en niveau « important ».
+ *   ancienne liste simple, ajoutée en niveau « important » ; teamRequests :
+ *   ce que l'équipe commerciale attend de la titulaire (buildSalesDigest().forYou),
+ *   classé comme un e-mail qui attend une action — sauf s'il est déjà une tâche.
  */
-export function buildWorkList({ threads = [], todos = [], now = Date.now(), rules = PRIORITY_RULES, importantSenders = [] }) {
+export function buildWorkList({ threads = [], todos = [], now = Date.now(), rules = PRIORITY_RULES, importantSenders = [], teamRequests = [] }) {
   const r = importantSenders.length
     ? { ...rules, senders: [...rules.senders, ...importantSenders.map((match) => ({ match, level: 'important' }))] }
     : rules;
@@ -123,6 +125,20 @@ export function buildWorkList({ threads = [], todos = [], now = Date.now(), rule
     items.push({ key: `email:${thread.threadId}`, kind: 'email', score, reasons, thread, lastMessage: last });
   }
 
+  const asTodo = new Set(todos.map((t) => t.source_thread_id).filter(Boolean));
+  for (const req of teamRequests) {
+    if (asTodo.has(req.threadId)) continue;
+    const ageDays = calendarDaysSince(toMs(req.at), now);
+    const firstName = String(req.actor || '').split(' ')[0];
+    items.push({
+      key: `team:${req.threadId}`,
+      kind: 'team',
+      score: r.familyWeights.reply + freshnessPoints(ageDays, r) + r.expectedActionBonus,
+      reasons: [ageDays === 0 ? 'aujourd’hui' : ageDays === 1 ? 'hier' : `il y a ${ageDays} j`, `annoncé au client par ${firstName}`],
+      request: req,
+    });
+  }
+
   for (const todo of todos) {
     const due = todoDueState(todo, todayISO);
     if (!due.due) continue;
@@ -138,6 +154,6 @@ export function buildWorkList({ threads = [], todos = [], now = Date.now(), rule
   }
 
   // Tri : score décroissant, puis le plus récent d'abord à égalité.
-  const recency = (i) => (i.kind === 'email' ? toMs(i.lastMessage.receivedAt) || 0 : 0);
+  const recency = (i) => (i.kind === 'email' ? toMs(i.lastMessage.receivedAt) || 0 : i.kind === 'team' ? toMs(i.request.at) || 0 : 0);
   return items.sort((a, b) => b.score - a.score || recency(b) - recency(a)).slice(0, r.maxItems);
 }

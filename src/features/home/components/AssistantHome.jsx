@@ -12,7 +12,7 @@ import { displayName } from '@/features/mailbox/lib/format-email';
 import { todoDoneFields } from '@/features/todos/lib/todo-occurrence';
 import { EmailWorkspace } from '@/features/workspace/components/EmailWorkspace';
 import { AssistantPanel } from '@/features/assistant/components/AssistantPanel';
-import { SalesDigestCard } from '@/features/sales-digest/components/SalesDigestCard';
+import { SalesTeamBand, SalesDigestPanel, TeamRequestRow, useSalesDigest } from '@/features/sales-digest/components/SalesDigest';
 import { cn } from '@/shared/utils/cn';
 import { formatDateCompact } from '@/features/mailbox/components/ThreadList';
 
@@ -33,11 +33,14 @@ export function AssistantHome() {
   const { threads, todos, loading, service, user, assistantSettings } = useApp();
   const { showToast } = useToast();
   const [openThreadId, setOpenThreadId] = useState(null);
+  const [teamOpen, setTeamOpen] = useState(false);
   const [now] = useState(() => Date.now());
+  const digest = useSalesDigest();
   const list = useMemo(
-    // Barème réglé par l'utilisatrice (écran Réglages), sinon valeurs de départ.
-    () => buildWorkList({ threads, todos, now, rules: assistantSettings.priorities }),
-    [threads, todos, now, assistantSettings.priorities]
+    // Barème réglé par l'utilisatrice (écran Réglages), sinon valeurs de départ ;
+    // les demandes de l'équipe commerciale y sont classées comme des actions.
+    () => buildWorkList({ threads, todos, now, rules: assistantSettings.priorities, teamRequests: digest.forYou }),
+    [threads, todos, now, assistantSettings.priorities, digest.forYou]
   );
   const openThread = openThreadId ? threads.find((t) => t.threadId === openThreadId) : null;
   // La boîte est celle de sa titulaire (ex. Carine) : c'est elle qu'on accueille,
@@ -76,7 +79,7 @@ export function AssistantHome() {
               )}
             </span>
           </div>
-          {!loading && <SalesDigestCard onOpenThread={setOpenThreadId} />}
+          {!loading && <SalesTeamBand digest={digest} onOpen={() => setTeamOpen(true)} />}
           {loading ? (
             <p className="flex items-center gap-2 px-1 py-3 text-sm text-muted">
               <AssistantAvatar size="sm" /> {brandConfig.assistant.name} prépare votre liste…
@@ -88,6 +91,8 @@ export function AssistantHome() {
               {list.map((item, i) =>
                 item.kind === 'email' ? (
                   <EmailRow key={item.key} rank={i + 1} item={item} onReply={() => setOpenThreadId(item.thread.threadId)} />
+                ) : item.kind === 'team' ? (
+                  <TeamRequestRow key={item.key} rank={i + 1} item={item} onOpen={setOpenThreadId} />
                 ) : (
                   <TodoRow
                     key={item.key}
@@ -105,6 +110,13 @@ export function AssistantHome() {
         <AssistantPanel onOpenThread={setOpenThreadId} workList={list} />
       </div>
 
+      {teamOpen && !openThread && (
+        <div role="dialog" aria-modal="true" aria-label="Point équipe commerciale" className="fixed inset-0 z-40 flex justify-end bg-black/30" onClick={(e) => e.target === e.currentTarget && setTeamOpen(false)}>
+          <div className="flex h-full w-full flex-col bg-background shadow-2xl lg:w-[min(720px,100vw)]">
+            <SalesDigestPanel digest={digest} onClose={() => setTeamOpen(false)} onOpenThread={setOpenThreadId} />
+          </div>
+        </div>
+      )}
       {openThread && (
         <div role="dialog" aria-modal="true" aria-label="Répondre" className="fixed inset-0 z-40 flex justify-end bg-black/30" onClick={(e) => e.target === e.currentTarget && setOpenThreadId(null)}>
           <div className="flex h-full w-full flex-col bg-background shadow-2xl lg:w-[min(860px,100vw)]">
