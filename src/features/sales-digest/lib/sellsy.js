@@ -138,20 +138,33 @@ export function buildSalesDigest(messages = [], opts = {}) {
       continue;
     }
     if (!n.actor) continue;
-    if (!byPerson.has(n.actor)) byPerson.set(n.actor, { name: n.actor, counts: {}, clients: new Set() });
+    if (!byPerson.has(n.actor)) byPerson.set(n.actor, { name: n.actor, counts: {}, clients: new Set(), items: {} });
     const p = byPerson.get(n.actor);
     const key = n.event === 'commentaire' ? n.kind : n.event;
     p.counts[key] = (p.counts[key] || 0) + 1;
+    // Détail demandé par Carine (29/11) : qui se cache derrière chaque chiffre,
+    // avec l'accès à la notification d'origine.
+    (p.items[key] ||= []).push({ label: itemLabel(n), threadId: n.threadId });
     if (n.client) p.clients.add(n.client);
     if (n.event === 'commentaire' && n.win) wins.push({ client: n.client, actor: n.actor, threadId: n.threadId });
     if (n.event === 'commentaire' && n.forYou) forYou.push({ client: n.client, actor: n.actor, text: n.forYou, threadId: n.threadId, at: m.receivedAt });
   }
   const people = [...byPerson.values()]
-    .map((p) => ({ name: p.name, counts: p.counts, clients: [...p.clients], total: Object.values(p.counts).reduce((a, b) => a + b, 0) }))
+    .map((p) => ({ name: p.name, counts: p.counts, items: p.items, clients: [...p.clients], total: Object.values(p.counts).reduce((a, b) => a + b, 0) }))
     .sort((a, b) => b.total - a.total);
   const period = sorted.length ? { from: toMs(sorted[0].receivedAt), to: toMs(sorted[sorted.length - 1].receivedAt) } : null;
   return { ids, overdueIds, people, wins: dedupeBy(wins, 'client'), forYou, opens: [...opens.values()], period };
 }
+
+function itemLabel(n) {
+  if (n.event === 'contact') return n.ref || n.subject;
+  if (n.event === 'etape') return `${n.client || n.subject} (${n.from} → ${n.to})`;
+  if (n.event === 'opportunite' && n.name) return `${n.client || n.subject} · ${n.name}`;
+  return n.client || n.subject;
+}
+
+/** Catégories d'activité, dans l'ordre d'affichage : [clé, singulier, pluriel]. */
+export const ACTIVITY_KINDS = COUNT_LABELS;
 
 /** « 6 devis, 5 opportunités, 4 contacts… » (ordre fixe, zéros omis). */
 export function describeCounts(counts = {}) {

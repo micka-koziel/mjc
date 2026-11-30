@@ -6,7 +6,7 @@ import { useToast } from '@/shared/hooks/useToast';
 import { brandConfig } from '@/features/brand/brand';
 import { ConfirmButton } from '@/shared/components/ConfirmButton';
 import { cn } from '@/shared/utils/cn';
-import { buildSalesDigest, describeCounts } from '../lib/sellsy';
+import { ACTIVITY_KINDS, buildSalesDigest } from '../lib/sellsy';
 
 /**
  * Équipe commerciale (notifications Sellsy), en trois pièces (Pam, 29/11) :
@@ -197,32 +197,9 @@ export function SalesDigestPanel({ digest, onClose, onOpenThread }) {
 
         <section>
           <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Activité</h3>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="space-y-3">
             {digest.people.map((p) => (
-              <article key={p.name} className="rounded-xl border border-border bg-surface p-3">
-                <div className="mb-2 flex items-center gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{initials(p.name)}</span>
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">{p.name}</p>
-                    <p className="text-[11px] text-muted">{p.total} actions</p>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-1">
-                  {describeCounts(p.counts)
-                    .split(', ')
-                    .map((c) => (
-                      <span key={c} className={cn(chip, 'bg-primary-soft text-primary')}>
-                        {c}
-                      </span>
-                    ))}
-                </div>
-                {p.clients.length > 0 && (
-                  <p className="mt-2 text-[11px] leading-snug text-muted">
-                    <span className="font-semibold text-foreground">Clients : </span>
-                    {p.clients.join(', ')}
-                  </p>
-                )}
-              </article>
+              <PersonActivity key={p.name} person={p} onOpenThread={onOpenThread} />
             ))}
           </div>
         </section>
@@ -258,5 +235,60 @@ export function SalesDigestPanel({ digest, onClose, onOpenThread }) {
         </ConfirmButton>
       </footer>
     </div>
+  );
+}
+
+/** Même libellé plusieurs fois (ex. deux devis GROUPE VYV) → une pastille « ×2 », qui ouvre le plus récent. */
+function groupItems(items = []) {
+  const map = new Map();
+  for (const it of items) {
+    const g = map.get(it.label) || { label: it.label, n: 0, threadId: it.threadId };
+    g.n += 1;
+    g.threadId = it.threadId;
+    map.set(it.label, g);
+  }
+  return [...map.values()];
+}
+
+/** Fiche d'une personne : chaque chiffre détaillé, chaque client cliquable (demande de Carine, 29/11). */
+function PersonActivity({ person: p, onOpenThread }) {
+  return (
+    <article className="rounded-xl border border-border bg-surface p-3">
+      <div className="mb-2.5 flex items-center gap-2">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{initials(p.name)}</span>
+        <div>
+          <p className="text-sm font-semibold text-foreground">{p.name}</p>
+          <p className="text-[11px] text-muted">{p.total} actions</p>
+        </div>
+      </div>
+      <dl className="space-y-2">
+        {ACTIVITY_KINDS.filter(([k]) => p.items?.[k]?.length).map(([k, one, many]) => {
+          const n = p.counts[k];
+          return (
+            <div key={k} className="grid gap-1 sm:grid-cols-[9.5rem_1fr] sm:gap-3">
+              <dt>
+                <span className={cn(chip, 'bg-primary-soft text-primary')}>
+                  {n} {n > 1 ? many : one}
+                </span>
+              </dt>
+              <dd className="flex flex-wrap gap-1">
+                {groupItems(p.items[k]).map((g) => (
+                  <button
+                    key={g.label}
+                    type="button"
+                    onClick={() => onOpenThread(g.threadId)}
+                    title="Voir la notification"
+                    className="rounded-md border border-border bg-background px-1.5 py-0.5 text-left text-xs text-foreground transition-colors hover:border-primary hover:text-primary"
+                  >
+                    {g.label}
+                    {g.n > 1 && <span className="ml-1 font-semibold text-muted">×{g.n}</span>}
+                  </button>
+                ))}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </article>
   );
 }

@@ -47,6 +47,11 @@ describe('buildSalesDigest sur les vrais e-mails de Carine', () => {
     expect(laura.counts.devis).toBe(6);
     expect(laura.counts.opportunite).toBe(3);
     expect(describeCounts(laura.counts)).toMatch(/^6 devis, 3 opportunités/);
+    expect(laura.items.devis).toHaveLength(6);
+    expect(laura.items.devis.map((i) => i.label)).toContain('AXA');
+    expect(laura.items.contact.map((i) => i.label)).toContain('Karine Noel');
+    expect(laura.items.etape[0].label).toBe('ASSOCIATION DU JEU DE PAUME (Devis envoyés → Prospects chauds)');
+    expect(laura.items.relance.every((i) => i.threadId)).toBe(true);
   });
   it('trouve ce que l’équipe attend de Carine et les commandes gagnées', () => {
     expect(d.forYou.map((f) => f.client).sort()).toEqual(['INSTI 7', 'ITS GROUP', 'VILLA M']);
