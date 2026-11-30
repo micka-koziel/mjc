@@ -12,6 +12,7 @@
  *  - action='label_opportunity'  → ajoute label custom "Opportunité Trendl"
  *                                  (PAS de triage_reason — c'est juste un tag,
  *                                  la création d'opp Trendl reste source de vérité)
+ *  - action='file_eshop'         → libellé « 08 Vente/eshop » + retire INBOX (commandes eshop, MJC)
  *  - action='mark_read'          → retire le label UNREAD (Sprint 89 : un
  *                                  email consulté/traité dans Trendl apparaît
  *                                  lu dans Gmail). PAS de triage_reason —
@@ -44,15 +45,18 @@ const {
   createGmailClientAuto,
   trashMessage,
   modifyLabels,
+  getOrCreateLabel,
 } = require("../lib/gmail-client");
 const {ALLOWED_ORIGINS} = require("../lib/cors");
 const {isSimulatedMailbox, simulateLabels} = require("../lib/simulated-mailbox");
+const {ESHOP_LABEL} = require("../lib/sales-notifications");
 
 const VALID_ACTIONS = new Set([
   "trash",
   "spam",
   "archive",
   "mark_read",
+  "file_eshop",
 ]);
 
 // Mapping action Gmail → triage_reason. KHentik : l'action
@@ -61,6 +65,7 @@ const TRIAGE_REASONS = {
   trash: "trash",
   spam: "spam",
   archive: "ignored",
+  file_eshop: "filed",
 };
 
 exports.applyGmailAction = onRequest(
@@ -140,6 +145,14 @@ exports.applyGmailAction = onRequest(
           // besoin de getOrCreateLabel (cf commentaire gmail-client.js).
           const r = await modifyLabels(gmail, gmailId, {remove: ["UNREAD"]});
           resultLabels = r.labelIds;
+          break;
+        }
+        case "file_eshop": {
+          // Classement « 08 Vente / eshop » : libellé créé au besoin. On garde
+          // le NOM du libellé dans Firestore (l'écran classe par nom).
+          const labelId = await getOrCreateLabel(gmail, ESHOP_LABEL);
+          const r = await modifyLabels(gmail, gmailId, {add: [labelId], remove: ["INBOX", "UNREAD"]});
+          resultLabels = [...(r.labelIds || []).filter((l) => l !== labelId), ESHOP_LABEL];
           break;
         }
         default:

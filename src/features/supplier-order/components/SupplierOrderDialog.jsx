@@ -38,7 +38,7 @@ export function SupplierOrderDialog({ onClose }) {
     setError(null);
     try {
       const r = await service.draftSupplierOrder({ supplier, request });
-      setDraft({ subject: r.subject, body: r.body, examples: r.examples || 0 });
+      setDraft({ subject: r.subject, body: r.body, examples: r.examples || 0, alert: r.alert || null });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -69,8 +69,10 @@ export function SupplierOrderDialog({ onClose }) {
     }
   }
 
+  const recipients = supplier ? [supplier.email, ...(supplier.to || [])].filter(Boolean) : [];
+  const cc = supplier?.cc || [];
   const mailto = draft
-    ? `mailto:${encodeURIComponent(supplier.email)}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`
+    ? `mailto:${recipients.map(encodeURIComponent).join(',')}?subject=${encodeURIComponent(draft.subject)}${cc.length ? `&cc=${cc.map(encodeURIComponent).join(',')}` : ''}&body=${encodeURIComponent(draft.body)}`
     : '#';
   const needsFile = draft && /ci-joint|en pi[eè]ce jointe/i.test(draft.body);
 
@@ -95,7 +97,11 @@ export function SupplierOrderDialog({ onClose }) {
                     <span>
                       <span className="font-semibold">{s.name}</span>
                       {s.what && <span className="text-muted"> · {s.what}</span>}
-                      <span className="block text-xs text-muted">{s.email}</span>
+                      <span className="block text-xs text-muted">
+                        {[s.email, ...(s.to || [])].join(', ')}
+                        {s.cc?.length ? ` · copie : ${s.cc.join(', ')}` : ''}
+                      </span>
+                      {s.note && choice === s.email && <span className="mt-1 block text-xs font-semibold text-primary">Bon à savoir : {s.note}</span>}
                     </span>
                   </label>
                 ))}
@@ -135,9 +141,15 @@ export function SupplierOrderDialog({ onClose }) {
         ) : (
           <div className="space-y-3">
             <p className="text-xs text-muted">
-              À : <span className="font-semibold text-foreground">{supplier.name}</span> &lt;{supplier.email}&gt; ·{' '}
+              À : <span className="font-semibold text-foreground">{supplier.name}</span> &lt;{recipients.join(', ')}&gt;
+              {cc.length ? ` · copie : ${cc.join(', ')}` : ''} ·{' '}
               {draft.examples ? `rédigé d’après vos ${draft.examples} dernières commandes` : 'aucune commande précédente trouvée'}
             </p>
+            {draft.alert && (
+              <p role="status" className="rounded-lg border border-primary/30 bg-primary-soft/60 px-3 py-2 text-sm font-medium text-foreground">
+                {brandConfig.assistant.name} : {draft.alert}
+              </p>
+            )}
             <label className="block">
               <span className="mb-1 block text-sm font-medium text-foreground">Objet</span>
               <input className={`${field} h-9`} value={draft.subject} onChange={(e) => setDraft({ ...draft, subject: e.target.value })} />

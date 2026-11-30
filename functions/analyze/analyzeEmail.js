@@ -13,7 +13,8 @@
  * rapprochement avec le CRM (crm-matcher), qualification d'opportunités.
  *
  * Ne consomme pas d'IA pour : messages sortants, messages déjà en spam
- * (Gmail ou domaine bloqué), brouillons, notifications Sellsy (résumé sans
+ * (Gmail ou domaine bloqué), brouillons, e-mails de commande de l'eshop,
+ * notifications Sellsy (résumé sans
  * IA ; celles « En retard » sont mises à la corbeille d'office, demande de
  * Carine — en boîte simulée ; boîte réelle : marquées auto_discard, la
  * corbeille passera par le connecteur OVH).
@@ -28,7 +29,7 @@ const {messageDirection, isDraftMessage} = require("../lib/message-direction");
 const {buildAnalyzeSystem, TOOL_ANALYZE, buildAnalyzeUser} = require("../lib/prompts-generic");
 const {loadAiProfile} = require("../lib/ai-profile");
 const {readAssistantSettings, effectiveProfile} = require("../lib/assistant-settings");
-const {isSellsyNotification, isOverdueNotice, sellsySummaryLine} = require("../lib/sales-notifications");
+const {isSellsyNotification, isOverdueNotice, sellsySummaryLine, isEshopMail, eshopSummaryLine} = require("../lib/sales-notifications");
 const {isSimulatedMailbox, simulateLabels} = require("../lib/simulated-mailbox");
 
 // v2 : contexte et priorités du client (questionnaire v2), champ « urgent ».
@@ -45,6 +46,7 @@ function analysisDecision(m) {
   if (m.spam_filtered || labels.includes("SPAM")) return "spam";
   if (isOverdueNotice(m)) return labels.includes("TRASH") || m.auto_discard ? "skip:discarded" : "discard";
   if (isSellsyNotification(m)) return "sales";
+  if (isEshopMail(m)) return "digest";
   return "analyze";
 }
 
@@ -57,10 +59,12 @@ exports.analyzeEmail = onDocumentWritten(
       const decision = analysisDecision(m);
       if (decision.startsWith("skip")) return;
       const ref = db.collection("messages").doc(messageId);
-      if (decision === "discard" || decision === "sales") {
+      if (decision === "discard" || decision === "sales" || decision === "digest") {
+        const eshop = decision === "digest";
         const analysis = {
           status: "completed", modelVersion: MODEL_VERSION, category: "info",
-          summary1Line: sellsySummaryLine(m), expectedAction: null, senderName: "Sellsy", senderCompany: null,
+          summary1Line: eshop ? eshopSummaryLine(m) : sellsySummaryLine(m), expectedAction: null,
+          senderName: eshop ? "Eshop" : "Sellsy", senderCompany: null,
           completedAt: admin.firestore.FieldValue.serverTimestamp(),
         };
         const patch = {analysis};

@@ -15,6 +15,10 @@ const requestSchema = z.object({
   supplier: z.object({
     name: z.string().trim().min(1).max(60),
     email: z.string().trim().toLowerCase().email().max(120),
+    to: z.array(z.string().trim().toLowerCase().email().max(120)).max(5).optional().default([]),
+    cc: z.array(z.string().trim().toLowerCase().email().max(120)).max(5).optional().default([]),
+    contact: z.string().trim().max(60).optional().default(""),
+    note: z.string().trim().max(300).optional().default(""),
   }),
   request: z.string().trim().max(1500).optional().default(""),
   subject: z.string().trim().max(200).optional().default(""),
@@ -24,6 +28,7 @@ const requestSchema = z.object({
 const draftSchema = z.object({
   subject: z.string().trim().min(1).max(200),
   body: z.string().trim().min(1).max(6000),
+  alerte: z.string().trim().max(400).optional().nullable(),
 });
 
 const TOOL_ORDER = {
@@ -34,6 +39,7 @@ const TOOL_ORDER = {
     properties: {
       subject: {type: "string", description: "Objet court, dans le style des commandes précédentes (ex. « Impression 300 livrets svp »)."},
       body: {type: "string", description: "Corps complet de l'e-mail, signature comprise, en texte brut."},
+      alerte: {type: "string", description: "Facultatif. Remarque pour la dirigeante, PAS dans l'e-mail : seulement si la consigne propre à ce fournisseur s'applique (ex. seuil de remise non atteint). Une phrase."},
     },
     required: ["subject", "body"],
   },
@@ -45,17 +51,18 @@ Règles :
 - Reprends les précisions habituelles des commandes précédentes (formats, papiers, quantités types…) seulement si la demande ne dit pas autre chose et qu'elles concernent le même produit.
 - N'invente ni prix, ni délai, ni date, ni information absente de la demande ou des commandes précédentes.
 - Si les commandes précédentes mentionnent un fichier joint pour ce type de produit, écris « fichier ci-joint ».
+- Si une consigne propre à ce fournisseur est donnée, applique-la et, si elle mérite l'attention de la dirigeante (ex. seuil de remise non atteint), dis-le dans "alerte", jamais dans l'e-mail.
 - Texte brut, sans mise en forme. Réponds uniquement par l'outil "rediger_commande".`;
 
 const lower = (s) => String(s || "").toLowerCase();
 const recipientsOf = (m) => (Array.isArray(m.to) ? m.to : [m.to]).map(lower).join(" ");
 const msOf = (v) => (v && typeof v.toMillis === "function" ? v.toMillis() : typeof v === "number" ? v : Date.parse(v) || 0);
 
-/** Dernières commandes ENVOYÉES à ce fournisseur, la plus récente en dernier. */
+/** Dernières commandes ENVOYÉES à ce fournisseur (une de ses adresses), la plus récente en dernier. */
 function pickExamples(messages = [], email, max = MAX_EXAMPLES) {
-  const e = lower(email);
+  const emails = (Array.isArray(email) ? email : [email]).map(lower).filter(Boolean);
   return messages
-      .filter((m) => Array.isArray(m.labels) && m.labels.includes("SENT") && recipientsOf(m).includes(e))
+      .filter((m) => Array.isArray(m.labels) && m.labels.includes("SENT") && emails.some((e) => recipientsOf(m).includes(e)))
       .sort((a, b) => msOf(a.receivedAt) - msOf(b.receivedAt))
       .slice(-max);
 }
@@ -64,7 +71,9 @@ function buildOrderUser({supplier, request, examples}) {
   const ex = examples.length ?
     examples.map((m, i) => `--- Commande précédente ${i + 1}\nObjet : ${m.subject || ""}\n${String(m.bodyText || "").slice(0, 1500)}`).join("\n\n") :
     "(aucune commande précédente à ce fournisseur : style simple, poli et bref)";
-  return `Fournisseur : ${supplier.name} <${supplier.email}>
+  const who = supplier.contact ? `\nInterlocuteur(s) à saluer : ${supplier.contact}` : "";
+  const note = supplier.note ? `\nConsigne de la dirigeante pour ce fournisseur : ${supplier.note}` : "";
+  return `Fournisseur : ${supplier.name} <${supplier.email}>${who}${note}
 
 Commandes précédentes à ce fournisseur :
 ${ex}

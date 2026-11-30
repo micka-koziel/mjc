@@ -13,6 +13,7 @@ import { todoDoneFields } from '@/features/todos/lib/todo-occurrence';
 import { EmailWorkspace } from '@/features/workspace/components/EmailWorkspace';
 import { AssistantPanel } from '@/features/assistant/components/AssistantPanel';
 import { SalesTeamBand, SalesDigestPanel, TeamRequestRow, useSalesDigest } from '@/features/sales-digest/components/SalesDigest';
+import { EshopBand, EshopPanel, useEshopDigest } from '@/features/sales-digest/components/Eshop';
 import { cn } from '@/shared/utils/cn';
 import { formatDateCompact } from '@/features/mailbox/components/ThreadList';
 
@@ -33,9 +34,10 @@ export function AssistantHome() {
   const { threads, todos, loading, service, user, assistantSettings } = useApp();
   const { showToast } = useToast();
   const [openThreadId, setOpenThreadId] = useState(null);
-  const [teamOpen, setTeamOpen] = useState(false);
+  const [panel, setPanel] = useState(null); // 'team' | 'eshop'
   const [now] = useState(() => Date.now());
   const digest = useSalesDigest();
+  const eshop = useEshopDigest();
   const list = useMemo(
     // Barème réglé par l'utilisatrice (écran Réglages), sinon valeurs de départ ;
     // les demandes de l'équipe commerciale y sont classées comme des actions.
@@ -79,7 +81,8 @@ export function AssistantHome() {
               )}
             </span>
           </div>
-          {!loading && <SalesTeamBand digest={digest} onOpen={() => setTeamOpen(true)} />}
+          {!loading && <SalesTeamBand digest={digest} onOpen={() => setPanel('team')} />}
+          {!loading && <EshopBand digest={eshop} onOpen={() => setPanel('eshop')} />}
           {loading ? (
             <p className="flex items-center gap-2 px-1 py-3 text-sm text-muted">
               <AssistantAvatar size="sm" /> {brandConfig.assistant.name} prépare votre liste…
@@ -110,10 +113,20 @@ export function AssistantHome() {
         <AssistantPanel onOpenThread={setOpenThreadId} workList={list} />
       </div>
 
-      {teamOpen && !openThread && (
-        <div role="dialog" aria-modal="true" aria-label="Point équipe commerciale" className="fixed inset-0 z-40 flex justify-end bg-black/30" onClick={(e) => e.target === e.currentTarget && setTeamOpen(false)}>
+      {panel && !openThread && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={panel === 'team' ? 'Point équipe commerciale' : 'Commandes eshop'}
+          className="fixed inset-0 z-40 flex justify-end bg-black/30"
+          onClick={(e) => e.target === e.currentTarget && setPanel(null)}
+        >
           <div className="flex h-full w-full flex-col bg-background shadow-2xl lg:w-[min(720px,100vw)]">
-            <SalesDigestPanel digest={digest} onClose={() => setTeamOpen(false)} onOpenThread={setOpenThreadId} />
+            {panel === 'team' ? (
+              <SalesDigestPanel digest={digest} onClose={() => setPanel(null)} onOpenThread={setOpenThreadId} />
+            ) : (
+              <EshopPanel digest={eshop} onClose={() => setPanel(null)} onOpenThread={setOpenThreadId} />
+            )}
           </div>
         </div>
       )}

@@ -103,12 +103,13 @@ export function createDemoService({ initialState } = {}) {
     async applyAction(messageId, action) {
       await wait(200);
       if (!findMessage(messageId)) throw new Error('Message introuvable.');
-      const TRIAGE = { trash: 'trash', spam: 'spam', archive: 'ignored' };
+      const TRIAGE = { trash: 'trash', spam: 'spam', archive: 'ignored', file_eshop: 'filed' };
       patchMessage(messageId, (m) => {
         let labels = [...(m.labels || [])];
         if (action === 'trash') labels = [...labels.filter((l) => l !== 'INBOX' && l !== 'SPAM'), 'TRASH'];
         else if (action === 'spam') labels = [...labels.filter((l) => l !== 'INBOX'), 'SPAM'];
         else if (action === 'archive') labels = labels.filter((l) => l !== 'INBOX');
+        else if (action === 'file_eshop') labels = [...labels.filter((l) => l !== 'INBOX' && l !== 'UNREAD'), '08 Vente/eshop'];
         else if (action === 'mark_read') labels = labels.filter((l) => l !== 'UNREAD');
         else throw new Error(`Action inconnue : ${action}`);
         return {
@@ -219,9 +220,9 @@ export function createDemoService({ initialState } = {}) {
     // Commande fournisseur (démo : modèle simple, sans IA, à partir de la dernière commande).
     async draftSupplierOrder({ supplier, request }) {
       await wait(500);
-      const email = String(supplier?.email || '').toLowerCase();
+      const emails = [supplier?.email, ...(supplier?.to || [])].filter(Boolean).map((e) => String(e).toLowerCase());
       const past = state.messages
-        .filter((m) => (m.labels || []).includes('SENT') && (m.to || []).join(' ').toLowerCase().includes(email))
+        .filter((m) => (m.labels || []).includes('SENT') && emails.some((e) => (m.to || []).join(' ').toLowerCase().includes(e)))
         .sort((a, b) => toMs(a.receivedAt) - toMs(b.receivedAt));
       const last = past[past.length - 1];
       const signature = last ? String(last.bodyText || '').split(/\n\s*\n/).slice(-1)[0] : '';
@@ -229,6 +230,7 @@ export function createDemoService({ initialState } = {}) {
         subject: request ? request.slice(0, 60) : last?.subject || `Commande ${supplier?.name || ''}`.trim(),
         body: `Bonjour,\n\n${request || 'Pouvez-vous svp relancer la même commande que la dernière fois ?'}\n\nMerci !${signature ? `\n\n${signature}` : ''}`,
         examples: past.length,
+        alert: supplier?.note ? `Rappel : ${supplier.note}` : null,
         simulated: true,
       };
     },
@@ -239,8 +241,8 @@ export function createDemoService({ initialState } = {}) {
         id,
         threadId: id,
         from: 'Vous <vous@demo.example>',
-        to: [supplier.email],
-        cc: [],
+        to: [supplier.email, ...(supplier.to || [])],
+        cc: supplier.cc || [],
         subject,
         bodyText: body,
         snippet: body.replace(/\s+/g, ' ').slice(0, 140),

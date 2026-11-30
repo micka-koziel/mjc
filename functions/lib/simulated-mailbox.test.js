@@ -15,6 +15,7 @@ describe("boîte simulée (démonstration)", () => {
   it("reproduit l'effet des actions sur les libellés", () => {
     expect(simulateLabels(["INBOX", "UNREAD"], "archive")).toEqual([]);
     expect(simulateLabels(["INBOX", "UNREAD"], "mark_read")).toEqual(["INBOX"]);
+    expect(simulateLabels(["INBOX", "UNREAD"], "file_eshop")).toEqual(["08 Vente/eshop"]);
     expect(simulateLabels(["INBOX"], "trash")).toEqual(["TRASH"]);
     expect(simulateLabels(["INBOX", "UNREAD"], "spam")).toEqual(["SPAM"]);
     expect(() => simulateLabels([], "supprimer")).toThrow();

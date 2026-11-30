@@ -25,10 +25,14 @@ const FOLDER_SPAM = 'spam';
 const FOLDER_SENT = 'sent';
 const FOLDER_INBOX = 'inbox';
 const FOLDER_ARCHIVE = 'archive';
+// Commandes de l'eshop classées (MJC, demande de Carine). Même nom que côté fonctions.
+const FOLDER_ESHOP = 'eshop';
+const ESHOP_LABEL = '08 Vente/eshop';
 
 export const MAILBOX_FOLDERS = [
   { id: FOLDER_INBOX, label: 'Boîte de réception' },
   { id: FOLDER_SPAM, label: 'Spam' },
+  { id: FOLDER_ESHOP, label: '08 Vente / eshop' },
   { id: FOLDER_ARCHIVE, label: 'Archive' },
   { id: FOLDER_SENT, label: 'Envoyés' },
   { id: FOLDER_TRASH, label: 'Corbeille' },
@@ -39,7 +43,7 @@ export const MAILBOX_FOLDERS = [
  *
  * @param {object} message Document Firestore /messages/{id}
  * @param {string[]} [message.labels] Labels Gmail stockés à l'ingestion
- * @returns {'inbox'|'spam'|'sent'|'trash'|'archive'}
+ * @returns {'inbox'|'spam'|'sent'|'trash'|'archive'|'eshop'}
  */
 export function computeFolder(message) {
   if (!message || !Array.isArray(message.labels)) {
@@ -50,6 +54,7 @@ export function computeFolder(message) {
   if (labels.includes('SPAM')) return FOLDER_SPAM;
   if (labels.includes('SENT')) return FOLDER_SENT;
   if (labels.includes('INBOX')) return FOLDER_INBOX;
+  if (labels.includes(ESHOP_LABEL)) return FOLDER_ESHOP;
   return FOLDER_ARCHIVE;
 }
 
@@ -79,6 +84,7 @@ export function countByFolder(messages) {
     [FOLDER_SENT]: 0,
     [FOLDER_TRASH]: 0,
     [FOLDER_ARCHIVE]: 0,
+    [FOLDER_ESHOP]: 0,
   };
   if (!Array.isArray(messages)) return counts;
   for (const m of messages) {
@@ -149,4 +155,5 @@ export const MAILBOX_FOLDER_IDS = {
   SENT: FOLDER_SENT,
   TRASH: FOLDER_TRASH,
   ARCHIVE: FOLDER_ARCHIVE,
+  ESHOP: FOLDER_ESHOP,
 };

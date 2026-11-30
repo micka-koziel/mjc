@@ -131,6 +131,14 @@ function checkOverrides(ov, errors) {
         if (!isObj(f) || typeof f.name !== 'string' || !f.name.trim() || f.name.length > 60) errors.push(`overrides suppliers[${i}].name : nom de 60 caractères maximum.`);
         if (!isObj(f) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(f.email || ''))) errors.push(`overrides suppliers[${i}].email : adresse e-mail attendue.`);
         if (isObj(f) && f.what !== undefined && (typeof f.what !== 'string' || f.what.length > 80)) errors.push(`overrides suppliers[${i}].what : texte de 80 caractères maximum.`);
+        for (const k of ['to', 'cc']) {
+          const v = isObj(f) ? f[k] : undefined;
+          if (v !== undefined && (!Array.isArray(v) || v.length > 5 || !v.every((a) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(a))))) errors.push(`overrides suppliers[${i}].${k} : liste de 5 adresses e-mail au plus.`);
+        }
+        for (const [k, max] of [['contact', 60], ['note', 300]]) {
+          const v = isObj(f) ? f[k] : undefined;
+          if (v !== undefined && (typeof v !== 'string' || v.length > max)) errors.push(`overrides suppliers[${i}].${k} : texte de ${max} caractères maximum.`);
+        }
       });
     }
   }
@@ -213,6 +221,11 @@ export function buildInstance(answers, overrides = {}) {
       name: String(f.name).trim(),
       email: String(f.email).trim().toLowerCase(),
       what: String(f.what || '').trim(),
+      // Destinataires en plus, copie, prénom(s) pour l'appel, consigne pour l'IA (ex. remise à partir de 1 000 m).
+      to: (f.to || []).map((a) => String(a).trim().toLowerCase()),
+      cc: (f.cc || []).map((a) => String(a).trim().toLowerCase()),
+      contact: String(f.contact || '').trim(),
+      note: String(f.note || '').trim(),
     })),
     meta: { source: a.meta?.source || 'questionnaire-v2', exportedAt: a.meta?.exportedAt || null },
   };

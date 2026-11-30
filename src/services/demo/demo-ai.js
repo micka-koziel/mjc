@@ -13,6 +13,7 @@ import { displayName, parseEmailAddress } from '@/features/mailbox/lib/format-em
 import { directionOf } from '@/features/mailbox/lib/threads';
 import { toMs } from '@/shared/utils/format-date';
 import { isSellsyNotification } from '@/features/sales-digest/lib/sellsy';
+import { isEshopMail } from '@/features/sales-digest/lib/eshop';
 
 const fmtDay = (ms, lang) =>
   new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long' }).format(ms);
@@ -143,7 +144,7 @@ export function simulateRecentSummary(messages = [], { hours = 12, now = Date.no
   const since = now - hours * 3600 * 1000;
   // Hors notifications Sellsy : elles ont leur propre résumé (« Équipe commerciale »).
   const inbox = messages
-    .filter((m) => Array.isArray(m.labels) && m.labels.includes('INBOX') && !m.triaged_at && !isSellsyNotification(m))
+    .filter((m) => Array.isArray(m.labels) && m.labels.includes('INBOX') && !m.triaged_at && !isSellsyNotification(m) && !isEshopMail(m))
     .sort((a, b) => toMs(b.receivedAt) - toMs(a.receivedAt));
   const recent = inbox.filter((m) => (toMs(m.receivedAt) || 0) >= since);
   // Rien de neuf sur la période : on résume les derniers e-mails reçus.

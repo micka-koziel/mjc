@@ -37,3 +37,32 @@ describe("analyzeEmail : notifications Sellsy sans IA", () => {
     expect(analysisDecision({...samples[2], labels: ["INBOX"]})).toBe("analyze");
   });
 });
+
+describe("commandes eshop (fonctions)", () => {
+  const {isEshopMail, isEshopOrder, isDigestedMail, eshopSummaryLine, ESHOP_LABEL} = require("./sales-notifications");
+  const shop = [
+    {subject: "Mon jardin chocolaté Commande (Ref S00799)"},
+    {subject: "Mon jardin chocolaté Facture (Réf INV/2026/00346)"},
+    {subject: "Vous avez été assigné à Facture brouillon (S00799)"},
+    {subject: "Vous avez été assigné à S00799"},
+    {subject: "Commande tambours"},
+  ];
+  it("détecte la commande et les 3 e-mails techniques", () => {
+    expect(shop.map(isEshopMail)).toEqual([true, true, true, true, false]);
+    expect(shop.map(isEshopOrder)).toEqual([true, false, false, false, false]);
+    expect(isDigestedMail(samples[1])).toBe(true);
+    expect(eshopSummaryLine(shop[0])).toBe("Eshop : nouvelle commande S00799");
+  });
+  it("parité avec l'écran", async () => {
+    const front = await import("../../src/features/sales-digest/lib/eshop.js");
+    expect(front.ESHOP_LABEL).toBe(ESHOP_LABEL);
+    for (const m of shop) {
+      expect(front.isEshopMail(m)).toBe(isEshopMail(m));
+      expect(front.isEshopOrder(m)).toBe(isEshopOrder(m));
+    }
+  });
+  it("analyzeEmail : pas d'IA pour l'eshop", () => {
+    const {analysisDecision} = require("../analyze/analyzeEmail");
+    expect(analysisDecision({...shop[0], labels: ["INBOX"]})).toBe("digest");
+  });
+});

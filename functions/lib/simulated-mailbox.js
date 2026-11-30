@@ -33,6 +33,10 @@ function simulateLabels(labels = [], action) {
     remove("INBOX", "UNREAD");
   } else if (action === "mark_read") {
     remove("UNREAD");
+  } else if (action === "file_eshop") {
+    // Classement « 08 Vente / eshop » (demande de Carine) : hors boîte de réception.
+    remove("INBOX", "UNREAD");
+    set.add("08 Vente/eshop");
   } else {
     throw new Error(`Action simulée inconnue : ${action}`);
   }

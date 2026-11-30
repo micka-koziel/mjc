@@ -1,5 +1,5 @@
 {
-  "note": "Boîte de démonstration de Mon jardin chocolaté : e-mails FICTIFS (personnes, entreprises et adresses inventées, domaines .example). Seuls les noms d'Annie Do et Bastien Frappart (expéditeurs importants du questionnaire) sont réels ; le contenu de leurs messages est inventé. Exception : les messages dont l'id commence par « r- » sont de VRAIS e-mails transmis par Carine (notifications Sellsy de l'équipe commerciale du 25/11/2026, commandes envoyées à Vit-repro), chargés à sa demande pour les tests ; ils contiennent des données réelles de clients.",
+  "note": "Boîte de démonstration de Mon jardin chocolaté : e-mails FICTIFS (personnes, entreprises et adresses inventées, domaines .example). Seuls les noms d'Annie Do et Bastien Frappart (expéditeurs importants du questionnaire) sont réels ; le contenu de leurs messages est inventé. Exception : les messages dont l'id commence par « r- » sont de VRAIS e-mails transmis par Carine (notifications Sellsy de l'équipe commerciale du 25/11/2026, commandes de l'eshop du 29/11/2026, commandes envoyées aux fournisseurs Vit-repro, Boxs, STN Tressage et Kaoka), chargés à sa demande pour les tests ; ils contiennent des données réelles de clients.",
   "mailboxAddress": "carine@monjardinchocolate.example",
   "messages": [
     {
@@ -1510,6 +1510,354 @@
       "subject": "Impression 300 livrets svp",
       "bodyText": "Hello,\n\nPouvez-vous svp m’imprimer 300 ex livret 4 pages format fermé 8 x 8 cm, papier recyclé 170 g / m², fichier ci-joint ?\n\nMerci !\n\nCarine, votre chocolatière\n06 61 74 63 54\nMon jardin chocolaté",
       "minutesAgo": 2880,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-eshop-01",
+      "threadId": "r-eshop-01",
+      "from": "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>",
+      "to": [
+        "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>",
+        "LAMBACH Amandine <amandine.lambach@gmail.com>"
+      ],
+      "cc": [],
+      "subject": "Mon jardin chocolaté Commande (Ref S00799)",
+      "bodyText": "Voir Commande client S00799 - LAMBACH Amandine\n57,00 €\nBonjour LAMBACH Amandine,\nMerci pour votre commande. Nous avons hâte que vous puissiez déguster ou offrir nos chocolats !\nCarine, votre chocolatière et son équipe s'occupent des préparatifs dès maintenant. Dès qu'elle sera expédiée, vous recevrez un message de confirmation.\nN'hésitez pas à nous contacter si vous avez des questions.\nCarine, votre chocolatière et son équipe\nEn résumé, votre commande S00799 d’un montant de 57,00 € a été confirmée.\nProduits Quantité TTC\nCalendrier de l'Avent 1.0 49,00 €\nLivraison : 8,00 €\nMontant HT : 53,12 €\nTaxes : 3,88 €\nTotal : 57,00 €\nAdresse de facturation : 18 rue de la Carrière Thann 68800 France\nMode de paiement : Stripe (57,00 €)\nAdresse de livraison : 18 rue de la Carrière Thann 68800 France\nMode de livraison : Livraison par Colissimo (J+4) (8,00 €)",
+      "minutesAgo": 41,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-eshop-02",
+      "threadId": "r-eshop-02",
+      "from": "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>",
+      "to": [
+        "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>",
+        "LAMBACH Amandine <amandine.lambach@gmail.com>"
+      ],
+      "cc": [],
+      "subject": "Mon jardin chocolaté Facture (Réf INV/2026/00346)",
+      "bodyText": "Voir Facture INV/2026/00346 (S00799) - LAMBACH Amandine\n57,00 €\nBonjour LAMBACH Amandine,\nVoici votre facture INV/2026/00346 (avec la référence : S00799) d’un montant de 57,00 € émise par Mon jardin chocolaté. Cette facture est déjà payée.\nN’hésitez pas à nous contacter si vous avez des questions.\nCarine, votre chocolatière",
+      "minutesAgo": 40,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-eshop-03",
+      "threadId": "r-eshop-03",
+      "from": "boutique@monjardinchocolate.com <boutique@monjardinchocolate.com>",
+      "to": [
+        "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "Vous avez été assigné à Facture brouillon (S00799)",
+      "bodyText": "Voir Écriture comptable Facture brouillon (S00799) - LAMBACH Amandine\n57,00 € dû le 29/11/2026\nCher(e) Atelier-boutique de Mon jardin chocolaté,\nVous avez été assigné à Écriture comptable Facture brouillon (S00799).\nPublic user",
+      "minutesAgo": 41,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-eshop-04",
+      "threadId": "r-eshop-04",
+      "from": "OdooBot <boutique@monjardinchocolate.com>",
+      "to": [
+        "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "Vous avez été assigné à S00799",
+      "bodyText": "Voir Commande client S00799 - LAMBACH Amandine\n57,00 €\nCher(e) Atelier-boutique de Mon jardin chocolaté,\nVous avez été assigné à Commande client S00799.\nSystem",
+      "minutesAgo": 41,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-eshop-05",
+      "threadId": "r-eshop-05",
+      "from": "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>",
+      "to": [
+        "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>",
+        "ALBAN CHAVANNE <chavanne.alban.74@gmail.com>"
+      ],
+      "cc": [],
+      "subject": "Mon jardin chocolaté Commande (Ref S00827)",
+      "bodyText": "Voir Commande client S00827 - ALBAN CHAVANNE\n150,00 €\nBonjour ALBAN CHAVANNE,\nMerci pour votre commande. Nous avons hâte que vous puissiez déguster ou offrir nos chocolats !\nCarine, votre chocolatière et son équipe s'occupent des préparatifs dès maintenant. Dès qu'elle sera expédiée, vous recevrez un message de confirmation.\nN'hésitez pas à nous contacter si vous avez des questions.\nCarine, votre chocolatière et son équipe\nEn résumé, votre commande S00827 d’un montant de 150,00 € a été confirmée.\nProduits Quantité TTC\n[Product image] Boîte de 9 chocolats 6.0 18,00 €\nBonhommes à croquer chocolat noisettes au lait 2.0 21,00 €\nLivraison : 0,00 €\nMontant HT : 142,18 €\nTaxes : 7,82 €\nTotal : 150,00 €\nAdresse de facturation : 281 Route d’Anglay Mieussy 74440 France\nMode de paiement : Stripe (150,00 €)\nAdresse de livraison : 281 Route d’Anglay Mieussy 74440 France\nMode de livraison : Livraison par Chronopost (J+2) (Free)",
+      "minutesAgo": 143,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-eshop-06",
+      "threadId": "r-eshop-06",
+      "from": "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>",
+      "to": [
+        "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>",
+        "ALBAN CHAVANNE <chavanne.alban.74@gmail.com>"
+      ],
+      "cc": [],
+      "subject": "Mon jardin chocolaté Facture (Réf INV/2026/00345)",
+      "bodyText": "Voir Facture INV/2026/00345 (S00827) - ALBAN CHAVANNE\n150,00 €\nBonjour ALBAN CHAVANNE,\nVoici votre facture INV/2026/00345 (avec la référence : S00827) d’un montant de 150,00 € émise par Mon jardin chocolaté. Cette facture est déjà payée.\nN’hésitez pas à nous contacter si vous avez des questions.\nCarine, votre chocolatière",
+      "minutesAgo": 143,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-eshop-07",
+      "threadId": "r-eshop-07",
+      "from": "ALBAN CHAVANNE <boutique@monjardinchocolate.com>",
+      "to": [
+        "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "Vous avez été assigné à Facture brouillon (S00827)",
+      "bodyText": "Voir Écriture comptable Facture brouillon (S00827) - ALBAN CHAVANNE\n150,00 € dû le 29/11/2026\nCher(e) Atelier-boutique de Mon jardin chocolaté,\nVous avez été assigné à Écriture comptable Facture brouillon (S00827).",
+      "minutesAgo": 143,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-eshop-08",
+      "threadId": "r-eshop-08",
+      "from": "OdooBot <boutique@monjardinchocolate.com>",
+      "to": [
+        "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "Vous avez été assigné à S00827",
+      "bodyText": "Voir Commande client S00827 - ALBAN CHAVANNE\n150,00 €\nCher(e) Atelier-boutique de Mon jardin chocolaté,\nVous avez été assigné à Commande client S00827.\nSystem",
+      "minutesAgo": 143,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-eshop-09",
+      "threadId": "r-eshop-09",
+      "from": "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>",
+      "to": [
+        "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>",
+        "Huvey Catherine <christophe.huvey@telespazio.com>"
+      ],
+      "cc": [],
+      "subject": "Mon jardin chocolaté Commande (Ref S00801)",
+      "bodyText": "Voir Commande client S00801 - Huvey Catherine\n10,00 €\nBonjour Huvey Catherine,\nMerci pour votre commande. Nous avons hâte que vous puissiez déguster ou offrir nos chocolats !\nCarine, votre chocolatière et son équipe s'occupent des préparatifs dès maintenant. Dès qu'elle sera expédiée, vous recevrez un message de confirmation.\nN'hésitez pas à nous contacter si vous avez des questions.\nCarine, votre chocolatière et son équipe\nEn résumé, votre commande S00801 d’un montant de 10,00 € a été confirmée.\nProduits Quantité TTC\n[Product image] Boîte de 60 mini tablettes 2.0 34,00 €\nBonhommes à croquer chocolat noisettes noir 1.0 21,00 €\nBonhommes à croquer chocolat noisettes au lait 1.0 21,00 €\n[Product image] Carte-cadeau 1.0 -100,00 €\nLivraison : 0,00 €\nMontant HT : 4,27 €\nTaxes : 5,73 €\nTotal : 10,00 €\nAdresse de facturation : 4 Allée Jeanne Barret Toulouse 31500 France\nMode de paiement : Stripe (10,00 €)\nAdresse de livraison : 4 Allée Jeanne Barret Toulouse 31500 France\nMode de livraison : Livraison par Colissimo (J+4) (Free)",
+      "minutesAgo": 171,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-eshop-10",
+      "threadId": "r-eshop-10",
+      "from": "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>",
+      "to": [
+        "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>",
+        "Huvey Catherine <christophe.huvey@telespazio.com>"
+      ],
+      "cc": [],
+      "subject": "Mon jardin chocolaté Facture (Réf INV/2026/00344)",
+      "bodyText": "Voir Facture INV/2026/00344 (S00801) - Huvey Catherine\n10,00 €\nBonjour Huvey Catherine,\nVoici votre facture INV/2026/00344 (avec la référence : S00801) d’un montant de 10,00 € émise par Mon jardin chocolaté. Cette facture est déjà payée.\nN’hésitez pas à nous contacter si vous avez des questions.\nCarine, votre chocolatière",
+      "minutesAgo": 171,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-eshop-11",
+      "threadId": "r-eshop-11",
+      "from": "Huvey Catherine <boutique@monjardinchocolate.com>",
+      "to": [
+        "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "Vous avez été assigné à Facture brouillon (S00801)",
+      "bodyText": "Voir Écriture comptable Facture brouillon (S00801) - Huvey Catherine\n10,00 € dû le 29/11/2026\nCher(e) Atelier-boutique de Mon jardin chocolaté,\nVous avez été assigné à Écriture comptable Facture brouillon (S00801).\nHuvey Catherine",
+      "minutesAgo": 171,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-eshop-12",
+      "threadId": "r-eshop-12",
+      "from": "OdooBot <boutique@monjardinchocolate.com>",
+      "to": [
+        "Atelier-boutique de Mon jardin chocolaté <boutique@monjardinchocolate.com>"
+      ],
+      "cc": [],
+      "subject": "Vous avez été assigné à S00801",
+      "bodyText": "Voir Commande client S00801 - Huvey Catherine\n10,00 €\nCher(e) Atelier-boutique de Mon jardin chocolaté,\nVous avez été assigné à Commande client S00801.\nSystem",
+      "minutesAgo": 171,
+      "labels": [
+        "INBOX",
+        "UNREAD"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-fourn-01",
+      "threadId": "r-fourn-01",
+      "from": "Carine, votre chocolatière <carine@monjardinchocolate.com>",
+      "to": [
+        "info@boxs.fr"
+      ],
+      "cc": [],
+      "subject": "Commande tambours",
+      "bodyText": "Bonjour,\nJ’espère que vous allez bien.\nJ’ai besoin de vous passer une commande de 2000 tambours format 130x130x20 svp.\nPouvez-vous svp me donner une indication du délai de livraison ?\nMerci,\n\nCarine, votre chocolatière\n06 61 74 63 54\nMon jardin chocolaté",
+      "minutesAgo": 24177,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-fourn-02",
+      "threadId": "r-fourn-02",
+      "from": "Carine, votre chocolatière <carine@monjardinchocolate.com>",
+      "to": [
+        "'info Boxs' <info@boxs.fr>"
+      ],
+      "cc": [],
+      "subject": "Commande boîtes bois",
+      "bodyText": "Bonjour,\nJ'espère que vous allez bien.\nJ'ai une petite commande de 36 boîtes bois h138 avec le logo Biocoiff (nous en avions fait l'an dernier).\nPouvez-vous svp me donner de la visibilité sur la date de livraison pour que je puisse la communiquer à mon client ?\nBonne journée,\n\nCarine, votre chocolatière\n06 61 74 63 54\nMon jardin chocolaté",
+      "minutesAgo": 531312,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-fourn-03",
+      "threadId": "r-fourn-03",
+      "from": "Carine, votre chocolatière <carine@monjardinchocolate.com>",
+      "to": [
+        "info@boxs.fr"
+      ],
+      "cc": [],
+      "subject": "Commande tambours",
+      "bodyText": "Bonjour,\nJ’espère que vous allez bien.\nJ’ai besoin de vous passer une commande de tambours svp :\n- 2 000 format 130x130x20\n- 500 format 134x134x25\nPouvez-vous svp me donner une indication du délai de livraison ?\n\nCarine, votre chocolatière\n06 61 74 63 54\nMon jardin chocolaté",
+      "minutesAgo": 543862,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-fourn-04",
+      "threadId": "r-fourn-04",
+      "from": "Carine, votre chocolatière <carine@monjardinchocolate.com>",
+      "to": [
+        "'info Boxs' <info@boxs.fr>"
+      ],
+      "cc": [],
+      "subject": "Commande boîtes bois",
+      "bodyText": "Bonjour,\nJ’espère que vous allez bien.\nJe souhaite vous passer une nouvelle commande de boîtes bois :\n- 250 H138 avec le brûlage logo « Mon jardin chocolaté » dans l’angle en bas à droite\n- 90 H138 avec le brûlage « PIMCO » centré\nQuels sont vos délais de livraison ces temps-cis ?\n\nCarine, votre chocolatière\n06 61 74 63 54\nMon jardin chocolaté",
+      "minutesAgo": 580304,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-fourn-05",
+      "threadId": "r-fourn-05",
+      "from": "Carine, votre chocolatière <carine@monjardinchocolate.com>",
+      "to": [
+        "'Anna ELVIRA' <a.elvira@stn-tressage.com>"
+      ],
+      "cc": [
+        "achats@monjardinchocolate.com"
+      ],
+      "subject": "Commande rubans",
+      "bodyText": "Bonjour Anna,\nJ’espère que vous allez bien.\nJ’ai mal calculé nos besoins en bleu marine, pouvez-vous svp nous expédier dès que possible :\n- 500 m de bleu marine\n- 500 m de beige\nMerci,\n\nCarine, votre chocolatière\n06 61 74 63 54\nMon jardin chocolaté",
+      "minutesAgo": 12786,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-fourn-06",
+      "threadId": "r-fourn-06",
+      "from": "Carine, votre chocolatière <carine@monjardinchocolate.com>",
+      "to": [
+        "'Anna ELVIRA' <a.elvira@stn-tressage.com>"
+      ],
+      "cc": [
+        "achats@monjardinchocolate.com"
+      ],
+      "subject": "RE: Commande rubans",
+      "bodyText": "Bonjour Anne,\nJ’espère que vous allez bien.\nNous avons besoin de vous faire une nouvelle commande de 1 000 m de ruban sergé coton en 10,5 mm de largeur svp :\n- 250 m de bleu marine\n- 50 m de bordeaux\n- 350 m de chocolat\n- 350 m de vert\n\nCarine, votre chocolatière\n06 61 74 63 54\nMon jardin chocolaté",
+      "minutesAgo": 35955,
+      "labels": [
+        "SENT"
+      ],
+      "has_list_unsubscribe": false,
+      "real": true
+    },
+    {
+      "id": "r-fourn-07",
+      "threadId": "r-fourn-07",
+      "from": "Carine, votre chocolatière <carine@monjardinchocolate.com>",
+      "to": [
+        "'Julien SABATIER' <julien.sabatier@kaoka.fr>",
+        "'Celine LEJARLE' <celine.lejarle@kaoka.fr>"
+      ],
+      "cc": [
+        "'Laura Passa' <laura@monjardinchocolate.com>"
+      ],
+      "subject": "Commande chocolat",
+      "bodyText": "Bonjour Céline, bonjour Julien,\nJ’espère que vous allez bien.\nNous avons besoin de vous passer une nouvelle commande de chocolat :\n- 25 sacs de 25 kg de noir 75% de cacao Sao Tomé\n- 30 sacs de 10 kg de lait 38% de cacao Sao Tomé\nQuand pensez-vous pouvoir organiser la livraison ?\n\nCarine, votre chocolatière\n06 61 74 63 54\nMon jardin chocolaté",
+      "minutesAgo": 70536,
       "labels": [
         "SENT"
       ],

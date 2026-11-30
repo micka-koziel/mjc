@@ -1,14 +1,15 @@
 /**
  * Sélection des e-mails à résumer (summarizeRecentEmails) : boîte de
  * réception seulement, hors e-mails déjà triés dans l'application et hors
- * notifications Sellsy (elles ont leur propre résumé « Équipe commerciale »).
+ * notifications Sellsy et des e-mails de l'eshop (ils ont leur propre résumé
+ * sur l'accueil).
  * Pur, testé.
  *
  * @param {object[]} docs messages ({id, labels, triaged_at, subject, …})
  * @param {{max?: number}} [opts]
  * @return {object[] & {excludedTriaged: number, excludedSales: number}}
  */
-const {isSellsyNotification} = require("./sales-notifications");
+const {isDigestedMail} = require("./sales-notifications");
 
 function recentWindowMessages(docs = [], {max = 50} = {}) {
   const out = [];
@@ -21,7 +22,7 @@ function recentWindowMessages(docs = [], {max = 50} = {}) {
       excludedTriaged += 1;
       continue;
     }
-    if (isSellsyNotification(d)) {
+    if (isDigestedMail(d)) {
       excludedSales += 1;
       continue;
     }

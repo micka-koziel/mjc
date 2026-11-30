@@ -2,7 +2,8 @@
  * supplierOrder — « Passer une commande fournisseur ».
  *
  * Body : {action: "draft", supplier: {name, email}, request}
- *        → {subject, body, examples: n}  (rédaction IA, rien n'est envoyé)
+ *        → {subject, body, alert, examples: n}  (rédaction IA, rien n'est envoyé ;
+ *          alert = remarque pour la dirigeante, hors e-mail, ex. seuil de remise)
  *        {action: "send", supplier, subject, body}
  *        → {ok, simulated}  (boîte simulée : rangé dans « Envoyés ») ;
  *        boîte réelle : 501 tant que l'envoi d'un nouvel e-mail n'est pas
@@ -41,7 +42,7 @@ exports.supplierOrder = onRequest(
         const now = Date.now();
         const threadId = `order-${now}`;
         const {receivedAtMs, ...doc} = buildSentMessage({
-          original: {threadId, from: supplier.email}, text: body, subject, recipients: supplier.email,
+          original: {threadId, from: supplier.email}, text: body, subject, recipients: [supplier.email, ...supplier.to], cc: supplier.cc,
           mode: "send", mailboxAddress: (loadDemoDataset() || {}).mailboxAddress, now,
         });
         const ref = db.collection("messages").doc(threadId);
@@ -52,7 +53,7 @@ exports.supplierOrder = onRequest(
 
       try {
         const snap = await db.collection("messages").orderBy("receivedAt", "desc").limit(400).get();
-        const examples = pickExamples(snap.docs.map((d) => d.data()), supplier.email);
+        const examples = pickExamples(snap.docs.map((d) => d.data()), [supplier.email, ...supplier.to]);
         const client = await getAnthropicClient();
         const out = await generateStructured(client, {
           model: MODEL_HAIKU,
@@ -63,7 +64,7 @@ exports.supplierOrder = onRequest(
           maxTokens: 800,
           label: "supplierOrder",
         });
-        return res.status(200).json({subject: out.subject, body: out.body, examples: examples.length});
+        return res.status(200).json({subject: out.subject, body: out.body, alert: out.alerte || null, examples: examples.length});
       } catch (err) {
         logger.error("supplierOrder: échec", {error: err.message});
         const pub = aiErrorResponse(err);

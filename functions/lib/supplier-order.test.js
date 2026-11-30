@@ -22,4 +22,13 @@ describe("commande fournisseur", () => {
     expect(u).toContain("Impression 155 livrets");
     expect(u).toContain("200 livrets");
   });
+  it("plusieurs adresses, interlocuteurs et consigne du fournisseur", () => {
+    const sup = requestSchema.parse({action: "draft", supplier: {name: "STN", email: "a@stn.fr", to: ["b@stn.fr"], cc: ["achats@mjc.fr"], contact: "Anna", note: "Remise à partir de 1 000 m."}}).supplier;
+    expect(sup.to).toEqual(["b@stn.fr"]);
+    const list = [{id: "x", to: ["'B' <b@stn.fr>"], labels: ["SENT"], receivedAt: 1}];
+    expect(pickExamples(list, [sup.email, ...sup.to]).map((m) => m.id)).toEqual(["x"]);
+    const u = buildOrderUser({supplier: sup, request: "500 m de beige", examples: []});
+    expect(u).toContain("Interlocuteur(s) à saluer : Anna");
+    expect(u).toContain("Remise à partir de 1 000 m.");
+  });
 });

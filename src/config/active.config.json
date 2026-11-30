@@ -52,7 +52,44 @@
     {
       "name": "Vit-repro",
       "email": "info@vit-repro.fr",
-      "what": "Impression : livrets, cartes postales"
+      "what": "Impression : livrets, cartes postales",
+      "to": [],
+      "cc": [],
+      "contact": "",
+      "note": ""
+    },
+    {
+      "name": "Boxs",
+      "email": "info@boxs.fr",
+      "what": "Tambours, boîtes bois (brûlage logo)",
+      "to": [],
+      "cc": [],
+      "contact": "",
+      "note": ""
+    },
+    {
+      "name": "STN Tressage",
+      "email": "a.elvira@stn-tressage.com",
+      "what": "Rubans sergé coton",
+      "to": [],
+      "cc": [
+        "achats@monjardinchocolate.com"
+      ],
+      "contact": "Anna",
+      "note": "Remise à partir de 1 000 m de ruban commandés."
+    },
+    {
+      "name": "Kaoka",
+      "email": "celine.lejarle@kaoka.fr",
+      "what": "Chocolat de couverture (sacs)",
+      "to": [
+        "julien.sabatier@kaoka.fr"
+      ],
+      "cc": [
+        "laura@monjardinchocolate.com"
+      ],
+      "contact": "Céline et Julien",
+      "note": ""
     }
   ],
   "meta": {
