@@ -133,7 +133,7 @@ export function AssistantHome() {
       {openThread && (
         <div role="dialog" aria-modal="true" aria-label="Répondre" className="fixed inset-0 z-40 flex justify-end bg-black/30" onClick={(e) => e.target === e.currentTarget && setOpenThreadId(null)}>
           <div className="flex h-full w-full flex-col bg-background shadow-2xl lg:w-[min(860px,100vw)]">
-            <EmailWorkspace thread={openThread} onClose={() => setOpenThreadId(null)} />
+            <EmailWorkspace key={openThread.threadId} thread={openThread} onClose={() => setOpenThreadId(null)} />
           </div>
         </div>
       )}

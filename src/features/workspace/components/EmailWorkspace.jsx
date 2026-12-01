@@ -10,6 +10,8 @@ import { directionOf } from '@/features/mailbox/lib/threads';
 import { formatDateTime, toMs } from '@/shared/utils/format-date';
 import { cn } from '@/shared/utils/cn';
 import { ReplyComposer, formatFileSize } from './ReplyComposer';
+import { isSellsyNotification } from '@/features/sales-digest/lib/sellsy';
+import { isEshopMail } from '@/features/sales-digest/lib/eshop';
 
 /**
  * EmailWorkspace — espace de traitement d'un fil, UNIQUE et partagé :
@@ -27,6 +29,10 @@ import { ReplyComposer, formatFileSize } from './ReplyComposer';
  *  - retirés : « Ouvrir la fiche », passage de l'opportunité en Négociation
  *    après envoi, contexte CRM du bandeau.
  *
+ * E-mails « résumés à part » (notifications Sellsy, commandes eshop — retour
+ * de Carine du 01/12) : on les ouvre pour les LIRE. Ni résumé IA ni brouillon
+ * automatiques (inutiles et payants) ; un bouton permet d'en demander un.
+ *
  * @param {{thread: object, onClose?: () => void, onSent?: () => void}} props
  */
 export function EmailWorkspace({ thread, onClose, onSent }) {
@@ -36,14 +42,16 @@ export function EmailWorkspace({ thread, onClose, onSent }) {
     for (let i = messages.length - 1; i >= 0; i--) if (directionOf(messages[i]) === 'inbound') return messages[i];
     return messages[messages.length - 1] || null;
   }, [messages]);
-  const [tab, setTab] = useState('reply');
+  const readOnly = Boolean(target && (isSellsyNotification(target) || isEshopMail(target)));
+  const [tab, setTab] = useState(readOnly ? 'mail' : 'reply');
+  const [wantReply, setWantReply] = useState(!readOnly);
 
   if (!thread || !target) {
     return <div className="flex flex-1 items-center justify-center p-8 text-sm text-muted">Sélectionnez un e-mail.</div>;
   }
 
   const TABS = [
-    ['reply', 'Réponse IA'],
+    ...(wantReply ? [['reply', 'Réponse IA']] : []),
     ['mail', 'Mail d’origine'],
     ['history', `Historique (${messages.length})`],
   ];
@@ -72,7 +80,7 @@ export function EmailWorkspace({ thread, onClose, onSent }) {
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-4">
-        <ThreadSummary key={`${thread.threadId}:${messages.length}`} thread={thread} />
+        {!readOnly && <ThreadSummary key={`${thread.threadId}:${messages.length}`} thread={thread} />}
 
         <div role="tablist" aria-label="Vues de l’e-mail" className="flex gap-1 border-b border-border">
           {TABS.map(([key, label]) => (
@@ -92,12 +100,26 @@ export function EmailWorkspace({ thread, onClose, onSent }) {
               {label}
             </button>
           ))}
+          {!wantReply && (
+            <button
+              type="button"
+              onClick={() => {
+                setWantReply(true);
+                setTab('reply');
+              }}
+              className="ml-auto self-center rounded-lg px-2 py-1 text-xs font-semibold text-link hover:bg-elevated"
+            >
+              Préparer une réponse
+            </button>
+          )}
         </div>
 
         {/* La réponse reste montée (brouillon conservé) quand on change d'onglet. */}
-        <div id="panel-reply" role="tabpanel" aria-labelledby="tab-reply" className={tab === 'reply' ? '' : 'hidden'}>
-          <ReplyComposer key={target.id} message={target} onSent={onSent} />
-        </div>
+        {wantReply && (
+          <div id="panel-reply" role="tabpanel" aria-labelledby="tab-reply" className={tab === 'reply' ? '' : 'hidden'}>
+            <ReplyComposer key={target.id} message={target} onSent={onSent} />
+          </div>
+        )}
         {tab === 'mail' && (
           <div id="panel-mail" role="tabpanel" aria-labelledby="tab-mail">
             <MessageView message={target} />
