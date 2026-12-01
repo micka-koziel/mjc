@@ -83,6 +83,12 @@ export function AssistantHome() {
           </div>
           {!loading && <SalesTeamBand digest={digest} onOpen={() => setPanel('team')} />}
           {!loading && <EshopBand digest={eshop} onOpen={() => setPanel('eshop')} />}
+          {/* Tout a été validé : on le dit, pour que les bandeaux ne semblent pas avoir disparu (retour de Carine). */}
+          {!loading && !digest.ids.length && !eshop.orders.length && (
+            <p className="mb-2 shrink-0 rounded-xl border border-dashed border-border px-3 py-1.5 text-xs text-muted">
+              ✓ Équipe commerciale et commandes eshop : rien de nouveau. Les bandeaux reviennent à la prochaine notification Sellsy ou commande.
+            </p>
+          )}
           {loading ? (
             <p className="flex items-center gap-2 px-1 py-3 text-sm text-muted">
               <AssistantAvatar size="sm" /> {brandConfig.assistant.name} prépare votre liste…
@@ -176,7 +182,7 @@ function EmailRow({ rank, item, onReply }) {
         </p>
       </div>
       <button type="button" onClick={onReply} className="h-9 shrink-0 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground hover:opacity-90">
-        Répondre
+        Voir
       </button>
     </li>
   );

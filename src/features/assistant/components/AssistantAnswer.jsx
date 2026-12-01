@@ -75,8 +75,8 @@ function ActionItem({ rank, action, threadOk, onOpenThread }) {
       </p>
       <div className="mt-1 flex flex-wrap gap-1.5 pl-4">
         {threadOk && (
-          <button type="button" className={action.kind === 'ouvrir' ? secondary : primary} onClick={() => onOpenThread(action.threadId)}>
-            {action.kind === 'ouvrir' ? 'Ouvrir' : 'Répondre'}
+          <button type="button" className={primary} onClick={() => onOpenThread(action.threadId)}>
+            Voir
           </button>
         )}
         {action.todoId ? (
