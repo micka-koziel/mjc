@@ -29,9 +29,10 @@ import { isEshopMail } from '@/features/sales-digest/lib/eshop';
  *  - retirés : « Ouvrir la fiche », passage de l'opportunité en Négociation
  *    après envoi, contexte CRM du bandeau.
  *
- * E-mails « résumés à part » (notifications Sellsy, commandes eshop — retour
- * de Carine du 01/12) : on les ouvre pour les LIRE. Ni résumé IA ni brouillon
- * automatiques (inutiles et payants) ; un bouton permet d'en demander un.
+ * MJC (retours de Carine du 01/12) : on ouvre d'abord le MAIL D'ORIGINE ; le
+ * brouillon IA n'est préparé qu'au premier clic sur « Réponse IA » (il prend
+ * du temps et coûte). Pour les e-mails résumés à part (notifications Sellsy,
+ * commandes eshop), pas non plus de résumé IA automatique.
  *
  * @param {{thread: object, onClose?: () => void, onSent?: () => void}} props
  */
@@ -43,16 +44,21 @@ export function EmailWorkspace({ thread, onClose, onSent }) {
     return messages[messages.length - 1] || null;
   }, [messages]);
   const readOnly = Boolean(target && (isSellsyNotification(target) || isEshopMail(target)));
-  const [tab, setTab] = useState(readOnly ? 'mail' : 'reply');
-  const [wantReply, setWantReply] = useState(!readOnly);
+  const [tab, setTab] = useState('mail');
+  // Le brouillon n'est demandé à l'IA qu'à la première ouverture de l'onglet.
+  const [wantReply, setWantReply] = useState(false);
+  function openTab(key) {
+    if (key === 'reply') setWantReply(true);
+    setTab(key);
+  }
 
   if (!thread || !target) {
     return <div className="flex flex-1 items-center justify-center p-8 text-sm text-muted">Sélectionnez un e-mail.</div>;
   }
 
   const TABS = [
-    ...(wantReply ? [['reply', 'Réponse IA']] : []),
     ['mail', 'Mail d’origine'],
+    ['reply', 'Réponse IA'],
     ['history', `Historique (${messages.length})`],
   ];
 
@@ -91,7 +97,7 @@ export function EmailWorkspace({ thread, onClose, onSent }) {
               role="tab"
               aria-selected={tab === key}
               aria-controls={`panel-${key}`}
-              onClick={() => setTab(key)}
+              onClick={() => openTab(key)}
               className={cn(
                 'border-b-2 px-3 py-1.5 text-sm',
                 tab === key ? 'border-primary font-semibold text-foreground' : 'border-transparent text-muted hover:text-foreground'
@@ -100,18 +106,6 @@ export function EmailWorkspace({ thread, onClose, onSent }) {
               {label}
             </button>
           ))}
-          {!wantReply && (
-            <button
-              type="button"
-              onClick={() => {
-                setWantReply(true);
-                setTab('reply');
-              }}
-              className="ml-auto self-center rounded-lg px-2 py-1 text-xs font-semibold text-link hover:bg-elevated"
-            >
-              Préparer une réponse
-            </button>
-          )}
         </div>
 
         {/* La réponse reste montée (brouillon conservé) quand on change d'onglet. */}
