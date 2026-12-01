@@ -25,6 +25,10 @@ exports.assistantSettings = require("./settings/assistantSettings").assistantSet
 // Commande fournisseur rédigée par l'IA à partir des commandes précédentes.
 exports.supplierOrder = require("./orders/supplierOrder").supplierOrder;
 
+// Vraie boîte IMAP (OVH) : relève toutes les 2 minutes + à la demande.
+exports.syncMailbox = require("./mailbox/syncMailbox").syncMailbox;
+exports.syncMailboxNow = require("./mailbox/syncMailbox").syncMailboxNow;
+
 // Connexion Gmail (OAuth) — repris
 exports.initOAuth = require("./oauth/initOAuth").initOAuth;
 exports.callbackOAuth = require("./oauth/callbackOAuth").callbackOAuth;

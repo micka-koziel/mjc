@@ -254,6 +254,11 @@ export function createFirebaseService() {
       return call('startWatch', {});
     },
 
+    // Boîte IMAP (OVH) : relève immédiate, sans attendre le passage des 2 minutes.
+    syncMailboxNow() {
+      return call('syncMailboxNow', {});
+    },
+
     draftSupplierOrder({ supplier, request }) {
       return call('supplierOrder', { action: 'draft', supplier, request });
     },

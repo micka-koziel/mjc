@@ -48,8 +48,10 @@ const {
   getOrCreateLabel,
 } = require("../lib/gmail-client");
 const {ALLOWED_ORIGINS} = require("../lib/cors");
-const {isSimulatedMailbox, simulateLabels} = require("../lib/simulated-mailbox");
+const {simulateLabels} = require("../lib/simulated-mailbox");
 const {ESHOP_LABEL} = require("../lib/sales-notifications");
+const {mailboxProvider, mailboxSecrets, isReadOnlyMailbox, READ_ONLY_ERROR, imapConfig} = require("../lib/mailbox-provider");
+const {imapApplyAction} = require("../lib/imap-mailbox");
 
 const VALID_ACTIONS = new Set([
   "trash",
@@ -71,8 +73,8 @@ const TRIAGE_REASONS = {
 exports.applyGmailAction = onRequest(
   {
     region: "europe-west1",
-    // Boîte simulée : aucun secret Gmail nécessaire.
-    secrets: isSimulatedMailbox() ? [] : ["GMAIL_CLIENT_SECRET", "GMAIL_REFRESH_TOKEN"],
+    // Secrets de la prise utilisée (aucun en démonstration, OVH ou Gmail sinon).
+    secrets: mailboxSecrets(),
     cors: ALLOWED_ORIGINS,
     timeoutSeconds: 30,
     invoker: "public",
@@ -113,11 +115,22 @@ exports.applyGmailAction = onRequest(
       const gmailId = msg.gmailId || messageId;
 
       // 2. Boîte SIMULÉE (démonstration) : seuls les libellés changent, dans Firestore.
+      //    Boîte IMAP (OVH) : l'e-mail est vraiment déplacé ou marqué ; en
+      //    lecture seule, seul « lu » est enregistré, et dans Firestore seulement.
       let resultLabels;
-      const gmail = isSimulatedMailbox() ? null : await createGmailClientAuto();
+      let imapPatch = null;
+      const provider = mailboxProvider();
+      if (provider === "imap" && isReadOnlyMailbox() && action !== "mark_read") {
+        return res.status(423).json({error: READ_ONLY_ERROR, code: "read_only"});
+      }
+      const gmail = provider === "gmail" ? await createGmailClientAuto() : null;
 
       // 3. Exécuter l'action Gmail correspondante
-      if (!gmail) resultLabels = simulateLabels(msg.labels || [], action);
+      if (provider === "imap" && !isReadOnlyMailbox()) {
+        const r = await imapApplyAction(imapConfig(), msg, action);
+        resultLabels = r.labels;
+        imapPatch = r.imap;
+      } else if (!gmail) resultLabels = simulateLabels(msg.labels || [], action);
       else switch (action) {
         case "trash": {
           const r = await trashMessage(gmail, gmailId);
@@ -168,6 +181,7 @@ exports.applyGmailAction = onRequest(
         gmail_synced_by: adminEmail,
         labels: resultLabels || [],
       };
+      if (imapPatch) updates.imap = imapPatch;
       if (triageReason) {
         updates.triaged_at = admin.firestore.FieldValue.serverTimestamp();
         updates.triage_reason = triageReason;

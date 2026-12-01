@@ -14,6 +14,7 @@ const { onSchedule } = require("firebase-functions/v2/scheduler");
 const { logger } = require("firebase-functions");
 const { performWatch } = require("../lib/watch-helpers");
 const { isSimulatedMailbox } = require("../lib/simulated-mailbox");
+const {isImapMailbox} = require("../lib/mailbox-provider");
 
 exports.renewWatch = onSchedule(
   {
@@ -22,7 +23,7 @@ exports.renewWatch = onSchedule(
     secrets: ["GMAIL_CLIENT_SECRET", "GMAIL_REFRESH_TOKEN"],
   },
   async () => {
-    if (isSimulatedMailbox()) return; // boîte de démonstration : pas de Gmail
+    if (isSimulatedMailbox() || isImapMailbox()) return; // démonstration ou boîte IMAP : pas de Gmail
     try {
       const { expirationMs } = await performWatch("renewed");
       logger.info("Watch renewed", {

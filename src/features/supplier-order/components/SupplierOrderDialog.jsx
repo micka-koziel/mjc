@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useApp } from '@/app-shell/AppProviders';
 import { brandConfig } from '@/features/brand/brand';
-import { SIMULATED_MAILBOX } from '@/services';
+import { IMAP_MAILBOX, SIMULATED_MAILBOX } from '@/services';
 import { Button } from '@/shared/components/Button';
 import { useToast } from '@/shared/hooks/useToast';
 
@@ -26,7 +26,7 @@ export function SupplierOrderDialog({ onClose }) {
   const [draft, setDraft] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
-  const canSend = mode === 'demo' || SIMULATED_MAILBOX;
+  const canSend = mode === 'demo' || SIMULATED_MAILBOX || IMAP_MAILBOX;
 
   const supplier = choice === OTHER ? { name: other.name.trim() || other.email.trim(), email: other.email.trim() } : suppliers.find((s) => s.email === choice);
   const validSupplier = Boolean(supplier?.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(supplier.email));

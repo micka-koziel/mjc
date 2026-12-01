@@ -14,6 +14,9 @@ export const DATA_MODE = process.env.NEXT_PUBLIC_DATA_MODE === 'firebase' ? 'fir
  */
 export const SIMULATED_MAILBOX = DATA_MODE === 'firebase' && process.env.NEXT_PUBLIC_MAILBOX === 'simulated';
 
+/** NEXT_PUBLIC_MAILBOX = « imap » : vraie boîte IMAP/SMTP (OVH pour MJC), relevée toutes les 2 minutes. */
+export const IMAP_MAILBOX = DATA_MODE === 'firebase' && process.env.NEXT_PUBLIC_MAILBOX === 'imap';
+
 export async function getMailService() {
   if (instance) return instance;
   if (DATA_MODE === 'firebase') {

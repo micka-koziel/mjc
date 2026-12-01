@@ -371,6 +371,14 @@ function buildRawEmail(payload) {
     `Subject: ${encodeSubject(payload.subject || "")}`,
     "MIME-Version: 1.0",
   );
+  // MJC (envoi SMTP, boîte OVH) : Message-ID et Date posés par l'application
+  // pour retrouver le message dans le fil. Absents pour Gmail (il les pose).
+  if (payload.messageId && /^<[^<>\s]+>$/.test(payload.messageId)) {
+    headers.push(`Message-ID: ${payload.messageId}`);
+  }
+  if (payload.date) {
+    headers.push(`Date: ${payload.date}`);
+  }
   // Sprint 103 (post 1) — Reply-To : les réponses de la marque reviennent
   // sur l'alias du créateur. Une seule adresse, sans retour à la ligne.
   if (payload.replyTo && !/[\r\n]/.test(payload.replyTo)) {

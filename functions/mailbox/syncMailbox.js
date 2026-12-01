@@ -1,0 +1,57 @@
+/**
+ * Relève de la vraie boîte IMAP (OVH) — toutes les 2 minutes, et à la
+ * demande (bouton administrateur « Relever la boîte maintenant »).
+ * Sans effet tant que MAILBOX_PROVIDER n'est pas « imap ».
+ */
+const {onSchedule} = require("firebase-functions/v2/scheduler");
+const {onRequest} = require("firebase-functions/v2/https");
+const {logger} = require("firebase-functions");
+const {db, admin} = require("../lib/firebase-admin");
+const {requireAdmin} = require("../lib/admin-auth");
+const {ALLOWED_ORIGINS} = require("../lib/cors");
+const {isImapMailbox, mailboxSecrets, imapConfig} = require("../lib/mailbox-provider");
+const {syncImapMailbox, STATE_DOC} = require("../lib/imap-sync");
+
+let running = false;
+
+async function runSync(trigger) {
+  if (running) return {skipped: "déjà en cours"};
+  running = true;
+  try {
+    return await syncImapMailbox({db, admin, cfg: imapConfig(), logger});
+  } catch (err) {
+    // Jamais le mot de passe dans les journaux : seulement le message d'erreur.
+    logger.error("syncMailbox: échec", {trigger, error: String(err && err.message).slice(0, 300)});
+    await db.doc(STATE_DOC).set({last_error: String(err && err.message).slice(0, 300), last_error_at: admin.firestore.FieldValue.serverTimestamp()}, {merge: true}).catch(() => {});
+    throw err;
+  } finally {
+    running = false;
+  }
+}
+
+exports.syncMailbox = onSchedule(
+    {schedule: "every 2 minutes", region: "europe-west1", secrets: mailboxSecrets(), timeoutSeconds: 300, memory: "1GiB", maxInstances: 1},
+    async () => {
+      if (!isImapMailbox()) return;
+      await runSync("schedule");
+    },
+);
+
+exports.syncMailboxNow = onRequest(
+    {region: "europe-west1", cors: ALLOWED_ORIGINS, secrets: mailboxSecrets(), timeoutSeconds: 300, memory: "1GiB", invoker: "public"},
+    async (req, res) => {
+      if (req.method !== "POST") return res.status(405).json({error: "Method not allowed"});
+      try {
+        await requireAdmin(req);
+      } catch (authErr) {
+        return res.status(authErr.status || 401).json({error: authErr.message});
+      }
+      if (!isImapMailbox()) return res.status(409).json({error: "La vraie boîte n'est pas encore branchée."});
+      try {
+        const report = await runSync("manual");
+        return res.status(200).json({ok: true, ...report});
+      } catch (err) {
+        return res.status(502).json({error: `Relève impossible : ${String(err && err.message).slice(0, 200)}`});
+      }
+    },
+);

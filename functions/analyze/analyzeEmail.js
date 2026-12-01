@@ -31,6 +31,8 @@ const {loadAiProfile} = require("../lib/ai-profile");
 const {readAssistantSettings, effectiveProfile} = require("../lib/assistant-settings");
 const {isSellsyNotification, isOverdueNotice, sellsySummaryLine, isEshopMail, eshopSummaryLine} = require("../lib/sales-notifications");
 const {isSimulatedMailbox, simulateLabels} = require("../lib/simulated-mailbox");
+const {isImapMailbox, isReadOnlyMailbox, imapConfig, mailboxSecrets} = require("../lib/mailbox-provider");
+const {imapApplyAction} = require("../lib/imap-mailbox");
 
 // v2 : contexte et priorités du client (questionnaire v2), champ « urgent ».
 const MODEL_VERSION = "khentik-generic-v2";
@@ -51,7 +53,7 @@ function analysisDecision(m) {
 }
 
 exports.analyzeEmail = onDocumentWritten(
-    {document: "messages/{messageId}", region: "europe-west1", secrets: ["ANTHROPIC_API_KEY"], timeoutSeconds: 120, maxInstances: 8},
+    {document: "messages/{messageId}", region: "europe-west1", secrets: ["ANTHROPIC_API_KEY", ...(isImapMailbox() ? mailboxSecrets() : [])], timeoutSeconds: 120, maxInstances: 8},
     async (event) => {
       const messageId = event.params.messageId;
       const after = event.data && event.data.after;
@@ -71,6 +73,16 @@ exports.analyzeEmail = onDocumentWritten(
         if (decision === "discard") {
           patch.auto_discard = true;
           if (isSimulatedMailbox()) patch.labels = simulateLabels(m.labels || [], "trash");
+          else if (isImapMailbox() && !isReadOnlyMailbox() && m.imap) {
+            // Boîte OVH : vraiment à la corbeille (demande de Carine).
+            try {
+              const r = await imapApplyAction(imapConfig(), m, "trash");
+              patch.labels = r.labels;
+              patch.imap = r.imap;
+            } catch (err) {
+              logger.warn("analyzeEmail: corbeille OVH impossible", {messageId, error: err.message});
+            }
+          }
         }
         await ref.set(patch, {merge: true});
         return;

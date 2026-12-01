@@ -27,6 +27,7 @@
  */
 
 const { isSimulatedMailbox } = require("../lib/simulated-mailbox");
+const {isImapMailbox} = require("../lib/mailbox-provider");
 const { onSchedule } = require("firebase-functions/v2/scheduler");
 const { logger } = require("firebase-functions");
 const { db, admin } = require("../lib/firebase-admin");
@@ -65,7 +66,7 @@ exports.checkIngestionHealth = onSchedule(
     secrets: ["GMAIL_CLIENT_SECRET", "GMAIL_REFRESH_TOKEN"],
   },
   async () => {
-    if (isSimulatedMailbox()) return; // boîte de démonstration : pas de Gmail
+    if (isSimulatedMailbox() || isImapMailbox()) return; // démonstration ou boîte IMAP : pas de Gmail
     try {
       const snap = await db.doc(WATCH_DOC).get();
       const data = snap.exists ? snap.data() : {};

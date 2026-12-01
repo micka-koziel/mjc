@@ -6,8 +6,9 @@
  *          alert = remarque pour la dirigeante, hors e-mail, ex. seuil de remise)
  *        {action: "send", supplier, subject, body}
  *        → {ok, simulated}  (boîte simulée : rangé dans « Envoyés ») ;
- *        boîte réelle : 501 tant que l'envoi d'un nouvel e-mail n'est pas
- *        branché (OVH) — l'écran propose « Ouvrir dans ma messagerie ».
+ *        boîte OVH (IMAP) : vrai envoi SMTP + double dans « Envoyés »
+ *        (refusé en lecture seule) ; Gmail : 501, l'écran propose « Ouvrir
+ *        dans ma messagerie ».
  */
 const {onRequest} = require("firebase-functions/v2/https");
 const {logger} = require("firebase-functions");
@@ -19,9 +20,12 @@ const {generateStructured} = require("../lib/ai-provider");
 const {aiErrorResponse} = require("../lib/text-safe");
 const {isSimulatedMailbox, buildSentMessage, loadDemoDataset} = require("../lib/simulated-mailbox");
 const {requestSchema, draftSchema, TOOL_ORDER, SYSTEM_ORDER, pickExamples, buildOrderUser} = require("../lib/supplier-order");
+const {mailboxProvider, mailboxSecrets, isReadOnlyMailbox, READ_ONLY_ERROR} = require("../lib/mailbox-provider");
+const {imapTransport} = require("../lib/mail-transport");
+const {withSimpleHtmlBody} = require("../lib/email-html");
 
 exports.supplierOrder = onRequest(
-    {region: "europe-west1", cors: ALLOWED_ORIGINS, secrets: ["ANTHROPIC_API_KEY"], timeoutSeconds: 60, invoker: "public"},
+    {region: "europe-west1", cors: ALLOWED_ORIGINS, secrets: ["ANTHROPIC_API_KEY", ...mailboxSecrets()], timeoutSeconds: 60, invoker: "public"},
     async (req, res) => {
       if (req.method !== "POST") return res.status(405).json({error: "Method not allowed"});
       let principal;
@@ -36,8 +40,22 @@ exports.supplierOrder = onRequest(
 
       if (action === "send") {
         if (!subject || !body) return res.status(422).json({error: "Objet et texte de l'e-mail requis."});
+        if (mailboxProvider() === "imap") {
+          if (isReadOnlyMailbox()) return res.status(423).json({error: READ_ONLY_ERROR, code: "read_only"});
+          const transport = imapTransport({db, admin});
+          const sender = await transport.sender();
+          const sent = await transport.send(withSimpleHtmlBody({
+            from: sender.from,
+            to: [supplier.email, ...supplier.to].join(", "),
+            cc: supplier.cc.length ? supplier.cc.join(", ") : undefined,
+            subject,
+            bodyText: body,
+          }));
+          logger.info("supplierOrder: commande envoyée", {by: principal.uid, id: sent.id});
+          return res.status(200).json({ok: true, simulated: false, threadId: sent.threadId});
+        }
         if (!isSimulatedMailbox()) {
-          return res.status(501).json({error: "L'envoi direct arrivera avec le branchement de la boîte OVH. Utilisez « Ouvrir dans ma messagerie »."});
+          return res.status(501).json({error: "Envoi direct indisponible sur cette boîte. Utilisez « Ouvrir dans ma messagerie »."});
         }
         const now = Date.now();
         const threadId = `order-${now}`;

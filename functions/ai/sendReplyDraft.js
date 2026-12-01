@@ -30,13 +30,9 @@ const {logger} = require("firebase-functions");
 const {db, admin} = require("../lib/firebase-admin");
 const {requireRole} = require("../lib/admin-auth");
 const {ALLOWED_ORIGINS} = require("../lib/cors");
-const {
-  createGmailClientAuto,
-  sendMessage,
-  createDraft,
-} = require("../lib/gmail-client");
-// Sprint 95 — adresse et nom d'envoi de la personne qui traite.
-const {resolveSender} = require("../lib/sender-identity");
+// MJC — guichet d'envoi commun Gmail / IMAP (OVH).
+const {createMailTransport} = require("../lib/mail-transport");
+const {mailboxProvider, mailboxSecrets, isReadOnlyMailbox, READ_ONLY_ERROR} = require("../lib/mailbox-provider");
 const {validateRecipients} = require("../lib/email-validate");
 const {withSimpleHtmlBody} = require("../lib/email-html");
 // Sprint 103 (posts 2, 4 et 9) — adresse d'envoi non autorisée signalée,
@@ -45,7 +41,7 @@ const {senderBlockMessage} = require("../lib/sender-identity");
 const {personalizeSignature} = require("../lib/sender-signature");
 const {readResponseSettings} = require("../lib/response-settings");
 const {readThreadMessages, sortThreadChronological, toMillis} = require("../lib/thread-reader");
-const {pickQuotedMessage, pickQuotedThread, exchangesWith, withQuotedHistory, fetchThreadingHeaders} = require("../lib/reply-quote");
+const {pickQuotedMessage, pickQuotedThread, exchangesWith, withQuotedHistory} = require("../lib/reply-quote");
 const {findPlaceholders} = require("../lib/draft-facts");
 const {isSimulatedMailbox, buildSentMessage, loadDemoDataset} = require("../lib/simulated-mailbox");
 // KHentik : la branche Trendl « nouvel e-mail de prospection » (Sprint 104,
@@ -131,7 +127,7 @@ exports.sendReplyDraft = onRequest(
   {
     region: "europe-west1",
     // Boîte simulée : aucun secret Gmail nécessaire.
-    secrets: isSimulatedMailbox() ? [] : ["GMAIL_CLIENT_SECRET", "GMAIL_REFRESH_TOKEN"],
+    secrets: mailboxSecrets(),
     cors: ALLOWED_ORIGINS,
     // Sprint 95 (bug du 11/10 : « HTTP 500 — Internal Server Error » avec
     // 5 captures, mail pourtant parti) — un mail avec pièces jointes est
@@ -231,14 +227,16 @@ exports.sendReplyDraft = onRequest(
         return res.status(200).json({ok: true, mode, simulated: true, gmailId: ref.id, messageId: ref.id, threadId: doc.threadId});
       }
 
-      // 2. Récupère le refresh token Gmail (1 seul admin partagé pour V1).
-      //    En V2 multi-comptes, on lira un token par admin uid.
-      // Sprint 82 (B157) — créds résolues via le compte exploitant (repli global).
-      const gmail = await createGmailClientAuto();
+      // MJC — boîte OVH en lecture seule pendant la vérification : rien ne part.
+      if (isReadOnlyMailbox()) {
+        return res.status(423).json({error: READ_ONLY_ERROR, code: "read_only"});
+      }
 
-      // 3. Récupère l'identité Gmail authentifiée (= le From du mail envoyé)
-      const profile = await gmail.users.getProfile({userId: "me"});
-      const sender = await resolveSender(gmail, adminUid, profile.data.emailAddress, logger);
+      // 2. Guichet d'envoi de la prise utilisée (Gmail ou IMAP/SMTP OVH).
+      const transport = await createMailTransport({provider: mailboxProvider(), adminUid, logger, db, admin});
+
+      // 3. Identité d'envoi (= le From du mail envoyé)
+      const sender = await transport.sender();
       const fromAddress = sender.from;
       // Sprint 103 (post 2) — adresse d'envoi demandée mais pas autorisée
       // dans Gmail : on ne part plus en silence depuis la boîte de Max.
@@ -354,7 +352,7 @@ exports.sendReplyDraft = onRequest(
           logger.warn("sendReplyDraft: fil illisible, envoi sans historique", {messageId, error: threadErr.message});
         }
         const head = Array.isArray(quoted) ? quoted[0] : quoted;
-        if (head) Object.assign(payload, await fetchThreadingHeaders(gmail, head.gmailId));
+        if (head) Object.assign(payload, await transport.threadingHeaders(head));
       }
       // Sprint 90 (retour Max 14/08) — on double le texte brut d'une version
       // HTML a police fixe : le mail s'affiche pareil chez tous les
@@ -371,7 +369,7 @@ exports.sendReplyDraft = onRequest(
       const isNotFound = (err) =>
         Number(err?.code || err?.status || err?.response?.status) === 404 ||
         /Requested entity was not found/i.test(String(err?.message || ""));
-      const run = (p) => (mode === "send" ? sendMessage(gmail, p) : createDraft(gmail, p));
+      const run = (p) => (mode === "send" ? transport.send(p) : transport.draft(p));
       try {
         gmailResult = await run(htmlPayload);
       } catch (gmailErr) {

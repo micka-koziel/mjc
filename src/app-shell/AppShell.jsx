@@ -9,7 +9,7 @@ import { brandConfig } from '@/features/brand/brand';
 import { LoginScreen } from './LoginScreen';
 import { VerifyEmailScreen } from './VerifyEmailScreen';
 import { AccessDialog } from './AccessDialog';
-import { SIMULATED_MAILBOX } from '@/services';
+import { IMAP_MAILBOX, SIMULATED_MAILBOX } from '@/services';
 import { cn } from '@/shared/utils/cn';
 import { ConfirmButton } from '@/shared/components/ConfirmButton';
 import { enabledModules, showModuleTitles } from '@/modules/registry';
@@ -122,7 +122,8 @@ export function AppShell({ children }) {
           </div>
         </div>
       )}
-      {mode === 'firebase' && !SIMULATED_MAILBOX && <MailboxConnection service={service} />}
+      {mode === 'firebase' && !SIMULATED_MAILBOX && !IMAP_MAILBOX && <MailboxConnection service={service} />}
+      {IMAP_MAILBOX && <ImapStatus service={service} canSync={isAccessAdmin} />}
       {!HASH_ROUTING && (
         <Link href="/reglages" onClick={() => setOpen(false)} className="block font-semibold text-link hover:underline">
           Réglages de {brandConfig.assistant.name}
@@ -232,5 +233,35 @@ function MailboxConnection({ service }) {
         {msg && <p role="status">{msg}</p>}
       </div>
     </details>
+  );
+}
+
+/** Vraie boîte OVH : relevée toutes les 2 minutes ; l'administrateur peut forcer une relève. */
+function ImapStatus({ service, canSync }) {
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  async function sync() {
+    setBusy(true);
+    setMsg('');
+    try {
+      const r = await service.syncMailboxNow();
+      setMsg(r.skipped ? 'Relève déjà en cours.' : `${r.imported || 0} nouvel${(r.imported || 0) > 1 ? 's' : ''} e-mail${(r.imported || 0) > 1 ? 's' : ''}.`);
+    } catch (e) {
+      setMsg(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="rounded-lg border border-border px-2.5 py-2">
+      <p className="font-semibold text-foreground">Boîte e-mail branchée</p>
+      <p>Nouveaux e-mails relevés toutes les 2 minutes.</p>
+      {canSync && (
+        <button type="button" disabled={busy} onClick={sync} className="mt-1 font-semibold text-link hover:underline disabled:opacity-60">
+          {busy ? 'Relève en cours…' : 'Relever maintenant'}
+        </button>
+      )}
+      {msg && <p role="status" className="mt-1">{msg}</p>}
+    </div>
   );
 }
