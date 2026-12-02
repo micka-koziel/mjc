@@ -235,6 +235,8 @@ async function smtpSendRaw(cfg, raw, {from, recipients}) {
     host: cfg.smtp.host,
     port: cfg.smtp.port,
     secure: cfg.smtp.port === 465,
+    // Port 587 (OVH E-mail Pro) : chiffrement STARTTLS obligatoire, jamais en clair.
+    requireTLS: cfg.smtp.port !== 465,
     auth: {user: cfg.user, pass: cfg.password},
   });
   const wire = raw.replace(/^Bcc: .*\r\n/im, "");
