@@ -13,7 +13,7 @@ describe("prise de messagerie", () => {
     expect(mailboxProvider({})).toBe("gmail");
     expect(isReadOnlyMailbox({MAILBOX_PROVIDER: "imap", MAILBOX_READ_ONLY: "true"})).toBe(true);
     expect(isReadOnlyMailbox({MAILBOX_PROVIDER: "simulated", MAILBOX_READ_ONLY: "true"})).toBe(false);
-    expect(mailboxSecrets({MAILBOX_PROVIDER: "imap"})).toEqual(["OVH_MAIL_PASSWORD"]);
+    expect(mailboxSecrets()).toContain("OVH_MAIL_PASSWORD");
     const c = imapConfig({MAILBOX_ADDRESS: "Carine@MJC.fr", IMAP_HOST: "ssl0.ovh.net"});
     expect(c).toMatchObject({address: "carine@mjc.fr", user: "carine@mjc.fr", imap: {host: "ssl0.ovh.net", port: 993}, smtp: {host: "ssl0.ovh.net", port: 465}, importDays: 30});
   });

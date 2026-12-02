@@ -53,7 +53,7 @@ function analysisDecision(m) {
 }
 
 exports.analyzeEmail = onDocumentWritten(
-    {document: "messages/{messageId}", region: "europe-west1", secrets: ["ANTHROPIC_API_KEY", ...(isImapMailbox() ? mailboxSecrets() : [])], timeoutSeconds: 120, maxInstances: 8},
+    {document: "messages/{messageId}", region: "europe-west1", secrets: ["ANTHROPIC_API_KEY", ...mailboxSecrets()], timeoutSeconds: 120, maxInstances: 8},
     async (event) => {
       const messageId = event.params.messageId;
       const after = event.data && event.data.after;

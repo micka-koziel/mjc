@@ -25,12 +25,15 @@ function isReadOnlyMailbox(env = process.env) {
 
 const READ_ONLY_ERROR = "Boîte en lecture seule pendant la vérification : envoyer, supprimer et ranger seront activés très bientôt.";
 
-/** Secrets à déclarer sur une fonction qui touche la messagerie. */
-function mailboxSecrets(env = process.env) {
-  const p = mailboxProvider(env);
-  if (p === "imap") return ["OVH_MAIL_PASSWORD"];
-  if (p === "simulated") return [];
-  return ["GMAIL_CLIENT_SECRET", "GMAIL_REFRESH_TOKEN"];
+/**
+ * Secrets à déclarer sur une fonction qui touche la messagerie.
+ * Toujours les mêmes, quelle que soit la prise : au moment du déploiement,
+ * Firebase liste les fonctions SANS lire functions/.env, donc un choix selon
+ * MAILBOX_PROVIDER donnait la mauvaise liste (mot de passe OVH absent).
+ * Les secrets Gmail existent avec une valeur factice tant que Gmail ne sert pas.
+ */
+function mailboxSecrets() {
+  return ["OVH_MAIL_PASSWORD", "GMAIL_CLIENT_SECRET", "GMAIL_REFRESH_TOKEN"];
 }
 
 /** Réglages IMAP/SMTP (non secrets) ; le mot de passe vient de Secret Manager. */
