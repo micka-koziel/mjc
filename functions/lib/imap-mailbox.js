@@ -102,8 +102,8 @@ function toMessageDoc(parsed, {role, flags = [], uid, folder, uidValidity, inter
   const references = Array.isArray(parsed.references) ? parsed.references : parsed.references ? [parsed.references] : [];
   const labels = labelsFor(role, flags);
   const from = addr(parsed.from && parsed.from.value && parsed.from.value[0]) || "";
-  const text = String(parsed.text || "").slice(0, MAX_BODY_TEXT);
   const html = typeof parsed.html === "string" ? parsed.html.slice(0, MAX_BODY_HTML) : "";
+  const text = readableText(parsed.text, parsed.html).slice(0, MAX_BODY_TEXT);
   const date = parsed.date instanceof Date && !Number.isNaN(parsed.date.getTime()) ? parsed.date : internalDate || new Date();
   const replyTo = addrList(parsed.replyTo)[0] || "";
   return {
@@ -134,6 +134,28 @@ function toMessageDoc(parsed, {role, flags = [], uid, folder, uidValidity, inter
       imap: {folder, uid, uidValidity: String(uidValidity)},
     },
   };
+}
+
+/**
+ * Texte lisible d'un e-mail. Les e-mails « tout HTML » (Sellsy, notifications)
+ * donnent avec mailparser un texte où les cases du tableau sont collées
+ * (« ContactLaura Passa a créé… ») : on reconvertit alors le HTML en gardant
+ * un retour à la ligne entre les blocs (cellules, paragraphes). PUR.
+ */
+function readableText(text, html) {
+  const t = String(text || "");
+  if (typeof html !== "string" || !html || t.split("\n").filter((l) => l.trim()).length >= 4) return t;
+  // eslint-disable-next-line global-require
+  const {convert} = require("html-to-text");
+  return convert(html, {
+    wordwrap: false,
+    selectors: [
+      {selector: "td", format: "block"},
+      {selector: "th", format: "block"},
+      {selector: "a", options: {ignoreHref: true}},
+      {selector: "img", format: "skip"},
+    ],
+  }).replace(/\n{3,}/g, "\n\n").trim();
 }
 
 /** Dossier de destination d'une action. */
@@ -264,6 +286,7 @@ module.exports = {
   labelsFor,
   resolveFolders,
   toMessageDoc,
+  readableText,
   targetFolder,
   withImap,
   listFolders,

@@ -52,7 +52,7 @@ Tu produis :
 - expectedAction : l'action attendue en quelques mots à l'infinitif (ex. « Confirmer la date de livraison »), ou null ;
 - language : langue principale de l'e-mail ;
 - urgent : true si l'e-mail correspond aux priorités ou aux situations à faire remonter décrites par le client (sinon false) ;
-- urgentReason : en quelques mots, pourquoi il est prioritaire (null sinon).
+- urgentReason : en quelques mots EN FRANÇAIS, pourquoi il est prioritaire (null sinon). Même si l'e-mail est dans une autre langue, tous tes textes (summary1Line, expectedAction, urgentReason) sont en français.
 N'invente jamais d'information absente de l'e-mail. Réponds uniquement via l'outil.`;
 
 /** Consignes d'analyse, complétées par le contexte et les priorités du client. */

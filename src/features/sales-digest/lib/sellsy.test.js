@@ -61,3 +61,21 @@ describe('buildSalesDigest sur les vrais e-mails de Carine', () => {
     expect(d.opens.find((o) => o.doc === 'Devis DEV-2610-01734')).toMatchObject({ who: 'tiphaine.touzet@magnard.fr', times: 2 });
   });
 });
+
+describe('vraies notifications relevées par IMAP (texte collé)', () => {
+  const contact = mk('x1', '[Notification Sellsy] Clément REUNGOAT-VIDARD',
+    "Nouvel évènement: ContactLaura Passa a créé le contactContact : Clément REUNGOAT-VIDARDVoir le contactParamétrer les emails de notificationEnvoyé pour Mon jardin chocolaté\n{#nopa#}\nSELLSY");
+  const comment = mk('x2', '[Notification Sellsy] GROUPE VYV',
+    "Nouvel évènement: SociétéLaura Passa a ajouté le commentaire : Bonjour, Merci à tous. Dans l’équipe, je vais passer la main à ma collègue Carine, en copie de ce message qui vous tiendra au courant des préparatifs. Bonne journée ! Laura Tél : 06   De : NOEL Karine &lt;karine.noel@groupe-vyv.fr&gt;; Envoyé : mercredi 2 décembre 2026 15:05À : Laura Objet : RE: Devis Bonjour Laura, Je te confirme l’acceptation de ce devis. Carine bravo. Je reste à ta disposition. Société : GROUPE VYVVoir la sociétéParamétrer les emails de notificationEnvoyé pour Mon jardin chocolaté");
+  const devis = mk('x3', '[Notification Sellsy] DEV-1 pour le client AXA', 'Nouvel évènement: DevisMarion Bettinger a créé le devisDevis : DEV-1Client : AXAVoir le devis');
+  it('lit l’auteur, le contact, le client', () => {
+    expect(parseSellsy(contact)).toMatchObject({ event: 'contact', actor: 'Laura Passa', ref: 'Clément REUNGOAT-VIDARD' });
+    expect(parseSellsy(devis)).toMatchObject({ event: 'devis', actor: 'Marion Bettinger', ref: 'DEV-1', client: 'AXA' });
+  });
+  it('commentaire : client, demande à Carine, e-mail cité écarté, commande gagnée', () => {
+    const n = parseSellsy(comment);
+    expect(n).toMatchObject({ event: 'commentaire', actor: 'Laura Passa', client: 'GROUPE VYV' });
+    expect(n.forYou).toMatch(/^Dans l'équipe, je vais passer la main à ma collègue Carine/);
+    expect(n.comment).not.toMatch(/bravo/);
+  });
+});

@@ -25,6 +25,27 @@ export function isOverdueNotice(m) {
 }
 
 const norm = (s) => String(s || '').replace(/[  ]/g, ' ').replace(/’/g, "'");
+
+const ENTITIES = { '&lt;': '<', '&gt;': '>', '&amp;': '&', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ' };
+const TYPES = 'Opportunit[ée]|Devis|Soci[ée]t[ée]|Contact|E-?mail|Facture|Avoir|Commande|T[âa]che|Paiement|Document';
+const LABELS = 'Contact|Client|Soci[ée]t[ée]|Opportunit[ée]|Devis|Nom|Facture|Sujet e-?mail';
+
+/**
+ * Les vraies notifications (HTML de Sellsy relevé par IMAP) arrivent souvent
+ * en texte « collé » : « Nouvel évènement: ContactLaura Passa a créé le
+ * contactContact : Clément … Voir le contact ». On remet un retour à la ligne
+ * entre les blocs avant de lire. Sans effet sur un texte déjà propre.
+ */
+export function normalizeSellsyText(raw) {
+  let t = norm(raw).replace(/&(lt|gt|amp|quot|#39|nbsp);/g, (e) => ENTITIES[e]);
+  t = t.replace(new RegExp(`(Nouvel [ée]v[èe]nement\\s*:\\s*(?:${TYPES}))(?=\\S)`, 'g'), '$1\n');
+  t = t.replace(new RegExp(`(?<=\\S)(?=(?:${LABELS})\\s*:)`, 'g'), '\n');
+  t = t.replace(/\s*(Voir (?:le |la |l'|les )\S+|Param[ée]trer les e-?mails de notification|Envoy[ée] pour Mon jardin chocolat[ée]|\{#nopa#\})/g, '\n$1');
+  t = t.replace(/\s+(?=Soci[ée]t[ée]\s*:[^\n]*\nVoir)/g, '\n');
+  t = t.replace(/\s+(?=De\s*:\s*[^\n]{1,160}?Envoy[ée]\s*:)/g, '\n');
+  t = t.replace(/\s+(?=Envoy[ée] le \d)/g, '\n');
+  return t;
+}
 const field = (text, label) => {
   const m = new RegExp(`^${label}\\s*:\\s*(.+)$`, 'mi').exec(text);
   return m ? m[1].trim() : null;
@@ -64,7 +85,7 @@ function sentenceFor(text, name) {
  */
 export function parseSellsy(m, { ownerFirstName = 'Carine' } = {}) {
   const subject = norm(m.subject).replace(SUBJECT_RE, '').trim();
-  const text = norm(m.bodyText || m.snippet);
+  const text = normalizeSellsyText(m.bodyText || m.snippet);
   const base = { id: m.id, threadId: m.threadId || m.id, subject, event: 'autre', actor: null, client: null };
   base.client = field(text, 'Client') || field(text, 'Société') || (/pour le client (.+)$/i.exec(subject)?.[1] ?? null);
 

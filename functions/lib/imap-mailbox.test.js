@@ -1,7 +1,7 @@
 import {describe, it, expect} from "vitest";
 import {createRequire} from "module";
 const require = createRequire(import.meta.url);
-const {docIdFor, threadIdFor, labelsFor, resolveFolders, toMessageDoc, targetFolder} = require("./imap-mailbox");
+const {docIdFor, threadIdFor, labelsFor, resolveFolders, toMessageDoc, targetFolder, readableText} = require("./imap-mailbox");
 const {mailboxProvider, isReadOnlyMailbox, mailboxSecrets, imapConfig} = require("./mailbox-provider");
 const {emailsIn} = require("./mail-transport");
 const {simpleParser} = require("mailparser");
@@ -82,5 +82,16 @@ describe("connecteur IMAP (fonctions pures)", () => {
   });
   it("relève les adresses d'envoi (À, Cc, Cci)", () => {
     expect(emailsIn("A <a@b.fr>, c@d.fr", "e@f.fr", undefined)).toEqual(["a@b.fr", "c@d.fr", "e@f.fr"]);
+  });
+});
+
+describe("texte lisible des e-mails tout HTML", () => {
+  it("sépare les cases du tableau Sellsy", () => {
+    const html = "<table><tr><td><b>Nouvel évènement: Contact</b></td></tr><tr><td><b>Laura Passa</b> a créé le contact</td></tr><tr><td>Contact : <b>Karine Noel</b></td></tr><tr><td><a href='https://x'>Voir le contact</a></td></tr></table>";
+    const t = readableText("Nouvel évènement: ContactLaura Passa a créé le contactContact : Karine NoelVoir le contact", html);
+    expect(t.split("\n").filter(Boolean)).toEqual(["Nouvel évènement: Contact", "Laura Passa a créé le contact", "Contact : Karine Noel", "Voir le contact"]);
+  });
+  it("garde un vrai texte", () => {
+    expect(readableText("a\nb\nc\nd", "<p>x</p>")).toBe("a\nb\nc\nd");
   });
 });
