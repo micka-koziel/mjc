@@ -1,4 +1,4 @@
-# Netlify — instance de démonstration Mon jardin chocolaté.
+# Netlify — instance Mon jardin chocolaté (vraie boîte OVH, NEXT_PUBLIC_MAILBOX=imap dans package.json).
 # Application construite en fichiers statiques (dossier out/) : les données
 # passent par Firebase et les fonctions serveur. Les clés Web Firebase
 # (NEXT_PUBLIC_FIREBASE_*, publiques par conception) sont saisies dans les
