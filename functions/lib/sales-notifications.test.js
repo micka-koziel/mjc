@@ -66,3 +66,13 @@ describe("commandes eshop (fonctions)", () => {
     expect(analysisDecision({...shop[0], labels: ["INBOX"]})).toBe("digest");
   });
 });
+
+describe("analyzeEmail : jamais de boucle sur les échecs (incident 03/12)", () => {
+  it("s'arrête après 3 essais pour la même version", () => {
+    const {analysisDecision, MODEL_VERSION, MAX_ATTEMPTS} = require("../analyze/analyzeEmail");
+    const m = (attempts) => ({subject: "Devis", labels: ["INBOX"], analysis: {status: "failed", modelVersion: MODEL_VERSION, attempts}});
+    expect(analysisDecision(m(1))).toBe("analyze");
+    expect(analysisDecision(m(MAX_ATTEMPTS))).toBe("skip:failed");
+    expect(analysisDecision(m(undefined))).toBe("analyze");
+  });
+});

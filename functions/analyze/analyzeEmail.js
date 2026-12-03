@@ -37,6 +37,9 @@ const {imapApplyAction} = require("../lib/imap-mailbox");
 // v2 : contexte et priorités du client (questionnaire v2), champ « urgent ».
 // v3 (MJC 03/12) : forOwner, action attendue de la titulaire seulement.
 const MODEL_VERSION = "khentik-generic-v3";
+const MAX_ATTEMPTS = 3;
+// Erreurs qui ne passeront pas en réessayant (plafond atteint, crédit épuisé, clé refusée).
+const FINAL_ERROR = /budget|plafond|credit|crédit|billing|401|403|invalid.*key|authentication/i;
 
 /** Faut-il analyser ce message ? Pur (exporté pour les tests). */
 function analysisDecision(m) {
@@ -46,6 +49,11 @@ function analysisDecision(m) {
   if (messageDirection(labels) === "outbound") return "skip:outbound";
   if (m.analysis && m.analysis.modelVersion === MODEL_VERSION &&
     ["completed", "processing"].includes(m.analysis.status)) return "skip:done";
+  // INCIDENT 03/12 : un échec réécrivait le document, ce qui redéclenchait
+  // l'analyse, qui échouait encore… boucle sans fin (écritures Firestore et
+  // messages Pub/Sub facturés). Désormais : 3 essais au plus par version.
+  if (m.analysis && m.analysis.modelVersion === MODEL_VERSION && m.analysis.status === "failed" &&
+    Number(m.analysis.attempts || 1) >= MAX_ATTEMPTS) return "skip:failed";
   if (m.spam_filtered || labels.includes("SPAM")) return "spam";
   if (isOverdueNotice(m)) return labels.includes("TRASH") || m.auto_discard ? "skip:discarded" : "discard";
   if (isSellsyNotification(m)) return "sales";
@@ -117,11 +125,18 @@ exports.analyzeEmail = onDocumentWritten(
         }}, {merge: true});
       } catch (err) {
         logger.error("analyzeEmail: échec", {messageId, error: err.message});
-        await ref.set({analysis: {status: "failed", modelVersion: MODEL_VERSION, error: String(err.message || "").slice(0, 300)}}, {merge: true})
-            .catch(() => {});
+        const final = FINAL_ERROR.test(`${err.code || ""} ${err.status || ""} ${err.message || ""}`);
+        const previous = m.analysis && m.analysis.modelVersion === MODEL_VERSION ? Number(m.analysis.attempts || 0) : 0;
+        await ref.set({analysis: {
+          status: "failed",
+          modelVersion: MODEL_VERSION,
+          attempts: final ? MAX_ATTEMPTS : previous + 1,
+          error: String(err.message || "").slice(0, 300),
+        }}, {merge: true}).catch(() => {});
       }
     },
 );
 
 exports.analysisDecision = analysisDecision;
+exports.MAX_ATTEMPTS = MAX_ATTEMPTS;
 exports.MODEL_VERSION = MODEL_VERSION;
