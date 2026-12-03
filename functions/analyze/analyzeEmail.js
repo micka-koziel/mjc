@@ -38,6 +38,21 @@ const {imapApplyAction} = require("../lib/imap-mailbox");
 // v3 (MJC 03/12) : forOwner, action attendue de la titulaire seulement.
 const MODEL_VERSION = "khentik-generic-v3";
 const MAX_ATTEMPTS = 3;
+// Garde-fou (incident 03/12) : au-delà, plus aucune analyse IA ce jour-là.
+// Usage normal de MJC : ~100 e-mails par jour. Réglable : ANALYSIS_MAX_PER_DAY.
+const MAX_PER_DAY = Math.max(1, Number(process.env.ANALYSIS_MAX_PER_DAY || 400));
+
+/** Compte une analyse du jour ; false si le plafond quotidien est atteint. */
+async function takeDailySlot() {
+  const day = new Date().toISOString().slice(0, 10);
+  const ref = db.doc(`system/analysis-day-${day}`);
+  return db.runTransaction(async (tx) => {
+    const n = Number(((await tx.get(ref)).data() || {}).count || 0);
+    if (n >= MAX_PER_DAY) return false;
+    tx.set(ref, {day, count: n + 1, cap: MAX_PER_DAY}, {merge: true});
+    return true;
+  });
+}
 // Erreurs qui ne passeront pas en réessayant (plafond atteint, crédit épuisé, clé refusée).
 const FINAL_ERROR = /budget|plafond|credit|crédit|billing|401|403|invalid.*key|authentication/i;
 
@@ -48,7 +63,7 @@ function analysisDecision(m) {
   if (isDraftMessage(labels)) return "skip:draft";
   if (messageDirection(labels) === "outbound") return "skip:outbound";
   if (m.analysis && m.analysis.modelVersion === MODEL_VERSION &&
-    ["completed", "processing"].includes(m.analysis.status)) return "skip:done";
+    ["completed", "processing", "quota"].includes(m.analysis.status)) return "skip:done";
   // INCIDENT 03/12 : un échec réécrivait le document, ce qui redéclenchait
   // l'analyse, qui échouait encore… boucle sans fin (écritures Firestore et
   // messages Pub/Sub facturés). Désormais : 3 essais au plus par version.
@@ -105,6 +120,12 @@ exports.analyzeEmail = onDocumentWritten(
         return;
       }
       try {
+        if (!(await takeDailySlot())) {
+          logger.error("analyzeEmail: plafond quotidien atteint, analyse suspendue", {messageId, cap: MAX_PER_DAY, alert: "analysis_daily_cap"});
+          await ref.set({analysis: {status: "quota", modelVersion: MODEL_VERSION, summary1Line: m.snippet || m.subject || "",
+            error: `Plafond de ${MAX_PER_DAY} analyses par jour atteint.`}}, {merge: true});
+          return;
+        }
         await ref.set({analysis: {status: "processing", modelVersion: MODEL_VERSION, startedAt: admin.firestore.FieldValue.serverTimestamp()}}, {merge: true});
         const client = await getAnthropicClient();
         const out = await generateStructured(client, {

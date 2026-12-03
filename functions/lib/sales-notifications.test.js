@@ -76,3 +76,10 @@ describe("analyzeEmail : jamais de boucle sur les échecs (incident 03/12)", () 
     expect(analysisDecision(m(undefined))).toBe("analyze");
   });
 });
+
+describe("analyzeEmail : plafond quotidien", () => {
+  it("un e-mail mis en attente par le plafond n'est pas relancé en boucle", () => {
+    const {analysisDecision, MODEL_VERSION} = require("../analyze/analyzeEmail");
+    expect(analysisDecision({subject: "x", labels: ["INBOX"], analysis: {status: "quota", modelVersion: MODEL_VERSION}})).toBe("skip:done");
+  });
+});
