@@ -254,6 +254,14 @@ export function createFirebaseService() {
       return call('startWatch', {});
     },
 
+    // « Classer » : dossiers de la boîte et rangement d'un e-mail.
+    listMailFolders() {
+      return call('mailboxFolders', {});
+    },
+    moveToFolder(messageId, folder) {
+      return call('applyGmailAction', { messageId, action: 'move', folder });
+    },
+
     // Boîte IMAP (OVH) : relève immédiate, sans attendre le passage des 2 minutes.
     syncMailboxNow() {
       return call('syncMailboxNow', {});

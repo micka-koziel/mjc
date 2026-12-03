@@ -95,3 +95,30 @@ describe("texte lisible des e-mails tout HTML", () => {
     expect(readableText("a\nb\nc\nd", "<p>x</p>")).toBe("a\nb\nc\nd");
   });
 });
+
+describe("dossiers de classement de Carine", () => {
+  const {classifyFolders, moveLabels} = require("./imap-mailbox");
+  const list = [
+    {path: "INBOX", delimiter: "/"},
+    {path: "INBOX/Sent", delimiter: "/", specialUse: "\\Sent"},
+    {path: "INBOX/Trash", delimiter: "/", specialUse: "\\Trash"},
+    {path: "INBOX/Vente", delimiter: "/"},
+    {path: "INBOX/Vente/eShop", delimiter: "/"},
+    {path: "INBOX/Fournisseurs", delimiter: "/"},
+    {path: "INBOX/Fournisseurs/Boxs", delimiter: "/"},
+  ];
+  it("liste l'arborescence, sans les dossiers système", () => {
+    expect(classifyFolders(list, "/")).toEqual([
+      {path: "INBOX/Fournisseurs", label: "Fournisseurs", depth: 0},
+      {path: "INBOX/Fournisseurs/Boxs", label: "Fournisseurs › Boxs", depth: 1},
+      {path: "INBOX/Vente", label: "Vente", depth: 0},
+      {path: "INBOX/Vente/eShop", label: "Vente › eShop", depth: 1},
+    ]);
+  });
+  it("trouve « Vente › eShop » pour les commandes", () => {
+    expect(resolveFolders(list, "/").eshop).toBe("INBOX/Vente/eShop");
+  });
+  it("classer = hors boîte de réception, lu", () => {
+    expect(moveLabels(["INBOX", "UNREAD", "folder:old"], "INBOX/Vente")).toEqual(["folder:INBOX/Vente"]);
+  });
+});

@@ -51,7 +51,7 @@ const {ALLOWED_ORIGINS} = require("../lib/cors");
 const {simulateLabels} = require("../lib/simulated-mailbox");
 const {ESHOP_LABEL} = require("../lib/sales-notifications");
 const {mailboxProvider, mailboxSecrets, isReadOnlyMailbox, READ_ONLY_ERROR, imapConfig} = require("../lib/mailbox-provider");
-const {imapApplyAction} = require("../lib/imap-mailbox");
+const {imapApplyAction, moveLabels} = require("../lib/imap-mailbox");
 
 const VALID_ACTIONS = new Set([
   "trash",
@@ -59,6 +59,7 @@ const VALID_ACTIONS = new Set([
   "archive",
   "mark_read",
   "file_eshop",
+  "move",
 ]);
 
 // Mapping action Gmail → triage_reason. KHentik : l'action
@@ -68,6 +69,7 @@ const TRIAGE_REASONS = {
   spam: "spam",
   archive: "ignored",
   file_eshop: "filed",
+  move: "filed",
 };
 
 exports.applyGmailAction = onRequest(
@@ -95,7 +97,7 @@ exports.applyGmailAction = onRequest(
     }
 
     try {
-      const {messageId, action} = req.body || {};
+      const {messageId, action, folder} = req.body || {};
       if (!messageId || typeof messageId !== "string") {
         return res.status(400).json({error: "messageId is required"});
       }
@@ -127,9 +129,18 @@ exports.applyGmailAction = onRequest(
 
       // 3. Exécuter l'action Gmail correspondante
       if (provider === "imap" && !isReadOnlyMailbox()) {
-        const r = await imapApplyAction(imapConfig(), msg, action);
+        if (action === "move") {
+          const state = (await db.doc("mailbox_state/imap").get()).data() || {};
+          if (!(state.folder_list || []).some((f) => f.path === folder)) {
+            return res.status(400).json({error: "Dossier inconnu : rechargez la liste des dossiers."});
+          }
+        }
+        const r = await imapApplyAction(imapConfig(), msg, action, {folder});
         resultLabels = r.labels;
         imapPatch = r.imap;
+      } else if (action === "move") {
+        if (!folder || typeof folder !== "string") return res.status(400).json({error: "Dossier manquant."});
+        resultLabels = moveLabels(msg.labels, folder);
       } else if (!gmail) resultLabels = simulateLabels(msg.labels || [], action);
       else switch (action) {
         case "trash": {

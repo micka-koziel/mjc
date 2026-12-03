@@ -11,6 +11,8 @@ const {requireAdmin} = require("../lib/admin-auth");
 const {ALLOWED_ORIGINS} = require("../lib/cors");
 const {isImapMailbox, mailboxSecrets, imapConfig} = require("../lib/mailbox-provider");
 const {syncImapMailbox, STATE_DOC} = require("../lib/imap-sync");
+const {reanalyzeIfNeeded} = require("../lib/reanalyze");
+const {MODEL_VERSION} = require("../analyze/analyzeEmail");
 
 let running = false;
 
@@ -18,7 +20,10 @@ async function runSync(trigger) {
   if (running) return {skipped: "déjà en cours"};
   running = true;
   try {
-    return await syncImapMailbox({db, admin, cfg: imapConfig(), logger});
+    const report = await syncImapMailbox({db, admin, cfg: imapConfig(), logger});
+    // Consignes d'analyse changées : une seule relance pour les e-mails déjà là.
+    report.reanalyzed = await reanalyzeIfNeeded({db, admin, version: MODEL_VERSION, logger}).catch(() => 0);
+    return report;
   } catch (err) {
     // Jamais le mot de passe dans les journaux : seulement le message d'erreur.
     logger.error("syncMailbox: échec", {trigger, error: String(err && err.message).slice(0, 300)});

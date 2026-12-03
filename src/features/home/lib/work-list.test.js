@@ -97,3 +97,19 @@ describe('demandes de l’équipe commerciale', () => {
     expect(list.find((i) => i.kind === 'team')).toBeUndefined();
   });
 });
+
+describe('e-mails qui attendent l’action de la titulaire (retour de Carine)', () => {
+  const NOW = Date.parse('2026-12-03T08:00:00Z');
+  const mkThread = (id, msg) => ({ threadId: id, count: 1, messages: [{ id, threadId: id, labels: ['INBOX'], receivedAt: NOW - 3600000, subject: id, from: 'X <x@y.fr>', ...msg }] });
+  const me = 'carine@mjc.fr';
+  it('écarte ce qui revient à quelqu’un d’autre ou où elle n’est qu’en copie', () => {
+    const threads = [
+      mkThread('pour-moi', { to: ['Carine <carine@mjc.fr>'], analysis: { category: 'action', forOwner: true } }),
+      mkThread('pas-pour-moi', { to: ['Carine <carine@mjc.fr>'], analysis: { category: 'info', forOwner: false } }),
+      mkThread('en-copie', { to: ['client@z.fr'], cc: ['carine@mjc.fr'], analysis: { category: 'action' } }),
+      mkThread('en-copie-mais-a-faire', { to: ['client@z.fr'], cc: ['carine@mjc.fr'], analysis: { category: 'action', forOwner: true } }),
+    ];
+    const keys = buildWorkList({ threads, now: NOW, ownerAddress: me }).map((i) => i.key);
+    expect(keys.sort()).toEqual(['email:en-copie-mais-a-faire', 'email:pour-moi']);
+  });
+});

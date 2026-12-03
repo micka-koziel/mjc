@@ -56,8 +56,25 @@ Tu produis :
 N'invente jamais d'information absente de l'e-mail. Réponds uniquement via l'outil.`;
 
 /** Consignes d'analyse, complétées par le contexte et les priorités du client. */
-function buildAnalyzeSystem(profile = loadAiProfile()) {
-  return joinBlocks(SYSTEM_ANALYZE, buildContextBlock(profile), buildPriorityBlock(profile));
+/**
+ * Pour qui on lit la boîte (retour de Carine, 03/12) : plusieurs personnes
+ * écrivent dans les mêmes fils (équipe, clients, comptable) ; seule compte
+ * l'action attendue de la titulaire. MAILBOX_OWNER_NAME / MAILBOX_ADDRESS.
+ */
+function buildOwnerBlock(env = process.env) {
+  const name = String(env.MAILBOX_OWNER_NAME || "").trim();
+  const address = String(env.MAILBOX_ADDRESS || "").trim();
+  if (!name && !address) return "";
+  const who = [name, address && `<${address}>`].filter(Boolean).join(" ");
+  return `POUR QUI TU ANALYSES
+Tu analyses pour ${who}, titulaire de cette boîte. Plusieurs personnes peuvent écrire dans le même fil (ses collègues, ses clients, ses fournisseurs).
+- forOwner : true si l'e-mail attend une réponse ou une action de SA part (elle est destinataire principale, on s'adresse à elle, ou elle a une tâche à faire : enregistrer une commande, facturer, valider…) ; false si l'action revient à quelqu'un d'autre (elle n'est qu'en copie d'un échange entre un collègue et un client, un collègue demande quelque chose au client, etc.).
+- expectedAction : l'action qu'ELLE doit faire, à l'infinitif ; null si forOwner est false.
+- category : "info" quand forOwner est false.`;
+}
+
+function buildAnalyzeSystem(profile = loadAiProfile(), env = process.env) {
+  return joinBlocks(SYSTEM_ANALYZE, buildOwnerBlock(env), buildContextBlock(profile), buildPriorityBlock(profile));
 }
 
 const TOOL_ANALYZE = {
@@ -74,8 +91,9 @@ const TOOL_ANALYZE = {
       language: {type: "string", enum: ["fr", "en", "other"]},
       urgent: {type: "boolean"},
       urgentReason: {type: ["string", "null"]},
+      forOwner: {type: "boolean"},
     },
-    required: ["category", "senderName", "senderCompany", "summary1Line", "expectedAction", "language", "urgent", "urgentReason"],
+    required: ["category", "senderName", "senderCompany", "summary1Line", "expectedAction", "language", "urgent", "urgentReason", "forOwner"],
   },
 };
 
@@ -133,6 +151,7 @@ function buildReplySystem(prefs, settings = {}, profile = loadAiProfile()) {
 Règles :
 - Ton : ${st.tone}. Longueur : ${st.length}. Langue : ${st.language}, sauf consigne contraire de l'utilisateur.
 - Réponds aux demandes du dernier message en t'appuyant sur toute la conversation.
+- Écris simplement, comme la personne parlerait à son client : phrases courtes, mots du quotidien, pas de formules ampoulées ni de superlatifs (« ravie de », « n'hésitez surtout pas », « avec le plus grand plaisir »…), une seule formule de politesse à la fin.
 - N'invente AUCUN fait (prix, date, quantité, lien, adresse, engagement) absent de la conversation ou de la consigne. Si une information manque, écris un espace réservé entre crochets, ex. [à compléter : date de livraison] : l’envoi sera bloqué tant qu’il reste.
 - ${profile.assistant?.signatureText ? "Termine par la signature indiquée dans le style d'écriture du client" : `Pas de signature détaillée : termine par une formule de politesse et le prénom si connu${signature ? ` ; signature habituelle : « ${signature} »` : ""}`}.
 ${settings.rules_avoid ? `- À éviter : ${settings.rules_avoid}\n` : ""}- La personne relira et modifiera le texte avant de l'envoyer.
@@ -171,6 +190,7 @@ Termine toujours en appelant l'outil "repondre".`;
 
 module.exports = {
   styleFromPrefs,
+  buildOwnerBlock,
   EMPTY_PROFILE,
   SYSTEM_ANALYZE,
   buildAnalyzeSystem,

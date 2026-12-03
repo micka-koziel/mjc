@@ -109,6 +109,7 @@ export function createDemoService({ initialState } = {}) {
         if (action === 'trash') labels = [...labels.filter((l) => l !== 'INBOX' && l !== 'SPAM'), 'TRASH'];
         else if (action === 'spam') labels = [...labels.filter((l) => l !== 'INBOX'), 'SPAM'];
         else if (action === 'archive') labels = labels.filter((l) => l !== 'INBOX');
+        else if (action.startsWith('folder:')) labels = [...labels.filter((l) => l !== 'INBOX' && l !== 'UNREAD'), action];
         else if (action === 'file_eshop') labels = [...labels.filter((l) => l !== 'INBOX' && l !== 'UNREAD'), '08 Vente/eshop'];
         else if (action === 'mark_read') labels = labels.filter((l) => l !== 'UNREAD');
         else throw new Error(`Action inconnue : ${action}`);
@@ -215,6 +216,23 @@ export function createDemoService({ initialState } = {}) {
     async askAssistant({ question }) {
       await wait(700);
       return { conversationId: 'demo', text: demoAnswer(question, state.messages), simulated: true };
+    },
+
+    // « Classer » (démo) : quelques dossiers d'exemple.
+    async listMailFolders() {
+      await wait(150);
+      return {
+        folders: [
+          { path: 'Clients', label: 'Clients', depth: 0 },
+          { path: 'Clients/CSE', label: 'Clients › CSE', depth: 1 },
+          { path: 'Fournisseurs', label: 'Fournisseurs', depth: 0 },
+          { path: '08 Vente', label: '08 Vente', depth: 0 },
+          { path: '08 Vente/eshop', label: '08 Vente › eshop', depth: 1 },
+        ],
+      };
+    },
+    moveToFolder(messageId, folder) {
+      return this.applyAction(messageId, `folder:${folder}`);
     },
 
     // Commande fournisseur (démo : modèle simple, sans IA, à partir de la dernière commande).

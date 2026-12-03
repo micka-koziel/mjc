@@ -35,7 +35,8 @@ const {isImapMailbox, isReadOnlyMailbox, imapConfig, mailboxSecrets} = require("
 const {imapApplyAction} = require("../lib/imap-mailbox");
 
 // v2 : contexte et priorités du client (questionnaire v2), champ « urgent ».
-const MODEL_VERSION = "khentik-generic-v2";
+// v3 (MJC 03/12) : forOwner, action attendue de la titulaire seulement.
+const MODEL_VERSION = "khentik-generic-v3";
 
 /** Faut-il analyser ce message ? Pur (exporté pour les tests). */
 function analysisDecision(m) {

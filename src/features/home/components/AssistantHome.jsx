@@ -41,7 +41,7 @@ export function AssistantHome() {
   const list = useMemo(
     // Barème réglé par l'utilisatrice (écran Réglages), sinon valeurs de départ ;
     // les demandes de l'équipe commerciale y sont classées comme des actions.
-    () => buildWorkList({ threads, todos, now, rules: assistantSettings.priorities, teamRequests: digest.forYou }),
+    () => buildWorkList({ threads, todos, now, rules: assistantSettings.priorities, teamRequests: digest.forYou, ownerAddress: brandConfig.client.mailboxAddress }),
     [threads, todos, now, assistantSettings.priorities, digest.forYou]
   );
   const openThread = openThreadId ? threads.find((t) => t.threadId === openThreadId) : null;

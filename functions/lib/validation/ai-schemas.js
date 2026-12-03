@@ -21,6 +21,9 @@ const emailAnalysisOutputSchema = z.object({
   // Priorité au regard des règles du client (questionnaire v2) ; absent des anciennes analyses.
   urgent: z.boolean().default(false),
   urgentReason: z.string().max(200).nullable().default(null),
+  // MJC (retour de Carine, 03/12) : l'e-mail attend-il une action de LA
+  // titulaire de la boîte (et pas d'un collègue ou d'un client en copie) ?
+  forOwner: z.boolean().default(true),
 });
 
 // Brouillon de réponse (ai/generateReplyDraft.js) — même forme que Trendl.

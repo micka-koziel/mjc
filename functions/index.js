@@ -28,6 +28,7 @@ exports.supplierOrder = require("./orders/supplierOrder").supplierOrder;
 // Vraie boîte IMAP (OVH) : relève toutes les 2 minutes + à la demande.
 exports.syncMailbox = require("./mailbox/syncMailbox").syncMailbox;
 exports.syncMailboxNow = require("./mailbox/syncMailbox").syncMailboxNow;
+exports.mailboxFolders = require("./mailbox/mailboxFolders").mailboxFolders;
 
 // Connexion Gmail (OAuth) — repris
 exports.initOAuth = require("./oauth/initOAuth").initOAuth;

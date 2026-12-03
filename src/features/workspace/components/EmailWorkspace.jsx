@@ -10,6 +10,7 @@ import { directionOf } from '@/features/mailbox/lib/threads';
 import { formatDateTime, toMs } from '@/shared/utils/format-date';
 import { cn } from '@/shared/utils/cn';
 import { ReplyComposer, formatFileSize } from './ReplyComposer';
+import { ClassifyButton } from './ClassifyButton';
 import { isSellsyNotification } from '@/features/sales-digest/lib/sellsy';
 import { isEshopMail } from '@/features/sales-digest/lib/eshop';
 
@@ -72,6 +73,7 @@ export function EmailWorkspace({ thread, onClose, onSent }) {
             {target.analysis?.senderCompany ? ` · ${target.analysis.senderCompany}` : ''} · {formatDateTime(toMs(target.receivedAt))}
           </p>
         </div>
+        <ClassifyButton thread={thread} onDone={onClose} />
         <CreateTodoButton message={target} />
         {onClose && (
           <button

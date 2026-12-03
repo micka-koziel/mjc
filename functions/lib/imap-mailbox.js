@@ -81,10 +81,15 @@ function resolveFolders(list = [], delimiter = "/") {
     const hit = byUse || byName;
     if (hit) out[role] = hit.path;
   }
-  const eshop = list.find((b) => {
+  // « 08 Vente/eshop », « Vente/eShop »… : dernier niveau « eshop » sous un dossier « vente ».
+  const eshops = list.filter((b) => {
     const seg = segments(b, delimiter).map(norm);
-    return seg.length === 2 && seg[0] === norm(ESHOP_PATH[0]) && seg[1] === norm(ESHOP_PATH[1]);
+    return seg.length >= 1 && seg[seg.length - 1] === "eshop";
   });
+  const eshop = eshops.find((b) => {
+    const seg = segments(b, delimiter).map(norm);
+    return seg.length >= 2 && seg[seg.length - 2].includes("vente");
+  }) || eshops[0];
   if (eshop) out.eshop = eshop.path;
   return out;
 }
@@ -158,6 +163,22 @@ function readableText(text, html) {
   }).replace(/\n{3,}/g, "\n\n").trim();
 }
 
+/**
+ * Dossiers de classement de la titulaire (pour « Classer »), du plus haut au
+ * plus profond, sans les dossiers système. PUR.
+ * @return {{path: string, label: string, depth: number}[]}
+ */
+function classifyFolders(list = [], delimiter = "/") {
+  const system = new Set(Object.values(resolveFolders(list, delimiter)).filter(Boolean));
+  system.delete(resolveFolders(list, delimiter).eshop);
+  return list
+      .filter((b) => b.path && norm(b.path) !== "inbox" && !system.has(b.path) && !(b.flags && [...b.flags].includes("\\Noselect")))
+      .map((b) => ({path: b.path, segs: segments(b, delimiter)}))
+      .filter((f) => f.segs.length)
+      .sort((a, b) => a.segs.join("\u0000").localeCompare(b.segs.join("\u0000"), "fr", {sensitivity: "base"}))
+      .map((f) => ({path: f.path, label: f.segs.join(" › "), depth: f.segs.length - 1}));
+}
+
 /** Dossier de destination d'une action. */
 function targetFolder(action, folders) {
   if (action === "trash") return folders.trash;
@@ -215,7 +236,7 @@ async function ensureFolder(client, info, role) {
  * Applique une action à un e-mail dans la vraie boîte. Retourne les nouveaux
  * libellés et la nouvelle position IMAP.
  */
-async function imapApplyAction(cfg, msg, action) {
+async function imapApplyAction(cfg, msg, action, {folder} = {}) {
   const loc = msg.imap || {};
   if (!loc.folder || !loc.uid) throw new Error("Position IMAP inconnue pour cet e-mail.");
   return withImap(cfg, async (client) => {
@@ -229,14 +250,15 @@ async function imapApplyAction(cfg, msg, action) {
         await client.messageFlagsAdd(String(loc.uid), ["\\Seen"], {uid: true});
         return {labels: simulateLabels(msg.labels || [], "mark_read"), imap: loc};
       }
-      const dest = targetFolder(action, info.folders) ||
+      const dest = (action === "move" ? info.list.map((b) => b.path).find((p) => p === folder) : null) ||
+        targetFolder(action, info.folders) ||
         (action === "archive" || action === "file_eshop" ? await ensureFolder(client, info, action === "archive" ? "archive" : "eshop") : null);
       if (!dest) throw new Error(`Dossier introuvable pour l'action « ${action} ».`);
       if (action !== "trash") await client.messageFlagsAdd(String(loc.uid), ["\\Seen"], {uid: true}).catch(() => {});
       const res = await client.messageMove(String(loc.uid), dest, {uid: true});
       const newUid = res && res.uidMap && res.uidMap.get ? res.uidMap.get(Number(loc.uid)) : null;
       return {
-        labels: simulateLabels(msg.labels || [], action),
+        labels: action === "move" ? moveLabels(msg.labels, dest) : simulateLabels(msg.labels || [], action),
         imap: {folder: dest, uid: newUid || null, uidValidity: res && res.uidValidity ? String(res.uidValidity) : null},
       };
     } finally {
@@ -278,8 +300,15 @@ async function imapSaveDraft(cfg, raw) {
   });
 }
 
+/** Libellés après un classement dans un dossier : hors boîte de réception, lu. */
+function moveLabels(labels = [], folder) {
+  return [...labels.filter((l) => l !== "INBOX" && l !== "UNREAD" && !String(l).startsWith("folder:")), `folder:${folder}`];
+}
+
 module.exports = {
   ESHOP_LABEL,
+  classifyFolders,
+  moveLabels,
   MAX_SOURCE_BYTES,
   docIdFor,
   threadIdFor,

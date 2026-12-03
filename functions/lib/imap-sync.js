@@ -11,7 +11,7 @@
  * L'analyse IA de chaque e-mail entrant part toute seule (analyzeEmail se
  * déclenche à l'écriture), comme avec Gmail.
  */
-const {toMessageDoc, listFolders, withImap, MAX_SOURCE_BYTES} = require("./imap-mailbox");
+const {toMessageDoc, listFolders, withImap, classifyFolders, MAX_SOURCE_BYTES} = require("./imap-mailbox");
 
 const STATE_DOC = "mailbox_state/imap";
 const DEMO_COLLECTIONS = ["message_drafts", "thread_summaries", "assistant_conversations"];
@@ -50,7 +50,7 @@ async function syncImapMailbox({db, admin, cfg, logger, now = Date.now(), maxPer
   }
 
   await withClient(async (client) => {
-    const {folders} = await listFolders(client);
+    const {folders, list, delimiter} = await listFolders(client);
     const plan = [["inbox", folders.inbox], ["sent", folders.sent]].filter(([, p]) => p);
     const cursors = {...(state.folders || {})};
     for (const [role, path] of plan) {
@@ -102,6 +102,8 @@ async function syncImapMailbox({db, admin, cfg, logger, now = Date.now(), maxPer
     await stateRef.set({
       folders: cursors,
       resolved_folders: folders,
+      // Dossiers de classement de Carine, pour « Classer » dans l'application.
+      folder_list: classifyFolders(list, delimiter),
       last_sync_at: admin.firestore.FieldValue.serverTimestamp(),
       last_error: null,
     }, {merge: true});

@@ -46,14 +46,25 @@ export function freshnessPoints(ageDays, rules = PRIORITY_RULES) {
 }
 
 /** Le fil attend-il une réponse de notre part ? */
-export function threadAwaitsReply(thread, rules = PRIORITY_RULES) {
+export function threadAwaitsReply(thread, rules = PRIORITY_RULES, ownerAddress = '') {
   const msgs = thread?.messages || [];
   if (!msgs.length) return false;
   if (computeThreadFolder(msgs) !== 'inbox') return false;
   const last = msgs[msgs.length - 1];
   if (directionOf(last) !== 'inbound') return false;
   if (rules.excludedCategories.includes(last.analysis?.category)) return false;
+  // Retour de Carine (03/12) : seuls comptent les e-mails qui attendent SON action.
+  if (last.analysis?.forOwner === false) return false;
+  if (ownerAddress && ownerOnlyInCc(last, ownerAddress) && last.analysis?.forOwner !== true) return false;
   return true;
+}
+
+/** La titulaire n'est qu'en copie (pas dans « À »). */
+export function ownerOnlyInCc(message, ownerAddress) {
+  const me = String(ownerAddress || '').toLowerCase();
+  if (!me) return false;
+  const has = (list) => (Array.isArray(list) ? list : [list]).some((a) => String(a || '').toLowerCase().includes(me));
+  return !has(message.to) && has(message.cc);
 }
 
 /**
@@ -94,7 +105,7 @@ const LEVEL_LABEL = Object.fromEntries(SENDER_LEVELS.map((l) => [l.key, l.label.
  *   ce que l'équipe commerciale attend de la titulaire (buildSalesDigest().forYou),
  *   classé comme un e-mail qui attend une action — sauf s'il est déjà une tâche.
  */
-export function buildWorkList({ threads = [], todos = [], now = Date.now(), rules = PRIORITY_RULES, importantSenders = [], teamRequests = [] }) {
+export function buildWorkList({ threads = [], todos = [], now = Date.now(), rules = PRIORITY_RULES, importantSenders = [], teamRequests = [], ownerAddress = '' }) {
   const r = importantSenders.length
     ? { ...rules, senders: [...rules.senders, ...importantSenders.map((match) => ({ match, level: 'important' }))] }
     : rules;
@@ -102,7 +113,7 @@ export function buildWorkList({ threads = [], todos = [], now = Date.now(), rule
   const todayISO = new Date(now).toISOString().slice(0, 10);
 
   for (const thread of threads) {
-    if (!threadAwaitsReply(thread, r)) continue;
+    if (!threadAwaitsReply(thread, r, ownerAddress)) continue;
     const last = thread.messages[thread.messages.length - 1];
     // Notifications Sellsy : résumées à part (carte « Équipe commerciale »).
     if (isSellsyNotification(last) || isEshopMail(last)) continue;

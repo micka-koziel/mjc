@@ -29,7 +29,7 @@ export const FONTS = Object.freeze({ ...ALLOWED.font, worksans: 'Work Sans' });
 /** Apparence neutre du produit, quand une valeur manque. */
 export const DEFAULT_UI = Object.freeze({
   instanceVersion: INSTANCE_VERSION,
-  client: { companyName: 'KHentik', productName: 'KHentik Email', website: '', isFictional: false, ownerFirstName: '' },
+  client: { companyName: 'KHentik', productName: 'KHentik Email', website: '', isFictional: false, ownerFirstName: '', mailboxAddress: '' },
   brand: {
     logo: { light: null, dark: null },
     colors: { primary: '#A9883A', accent: '#0C1929', background: null, text: null, link: null, success: null },
@@ -188,6 +188,8 @@ export function buildInstance(answers, overrides = {}) {
       isFictional: a.client.isFictional === true,
       // Prénom de la titulaire de la boîte (arbitrage) : accueil « Bonjour Carine ».
       ownerFirstName: String(a.client.ownerFirstName || '').trim().slice(0, 40),
+      // Adresse de la boîte (arbitrage) : un e-mail où elle n'est qu'en copie n'attend pas sa réponse.
+      mailboxAddress: String(a.client.mailboxAddress || '').trim().toLowerCase(),
     },
     brand: {
       logo: logoPaths,

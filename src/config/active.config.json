@@ -5,7 +5,8 @@
     "productName": "Mon jardin chocolaté",
     "website": "https://www.monjardinchocolate.com",
     "isFictional": false,
-    "ownerFirstName": "Carine"
+    "ownerFirstName": "Carine",
+    "mailboxAddress": "carine@monjardinchocolate.com"
   },
   "brand": {
     "logo": {
