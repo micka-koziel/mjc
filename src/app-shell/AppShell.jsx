@@ -257,7 +257,7 @@ function ImapStatus({ service, canSync }) {
   return (
     <div className="rounded-lg border border-border px-2.5 py-2">
       <p className="font-semibold text-foreground">Boîte e-mail branchée</p>
-      <p>Nouveaux e-mails relevés toutes les 2 minutes.</p>
+      <p>Nouveaux e-mails relevés toutes les 5 minutes.</p>
       {canSync && (
         <button type="button" disabled={busy} onClick={sync} className="mt-1 font-semibold text-link hover:underline disabled:opacity-60">
           {busy ? 'Relève en cours…' : 'Relever maintenant'}

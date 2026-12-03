@@ -1,5 +1,6 @@
 /**
- * Relève de la vraie boîte IMAP (OVH) — toutes les 2 minutes, et à la
+ * Relève de la vraie boîte IMAP (OVH) — toutes les 5 minutes (2 minutes,
+ * 1 Gio : trop coûteux, alerte budget du 03/12), et à la
  * demande (bouton administrateur « Relever la boîte maintenant »).
  * Sans effet tant que MAILBOX_PROVIDER n'est pas « imap ».
  */
@@ -35,7 +36,7 @@ async function runSync(trigger) {
 }
 
 exports.syncMailbox = onSchedule(
-    {schedule: "every 2 minutes", region: "europe-west1", secrets: mailboxSecrets(), timeoutSeconds: 300, memory: "1GiB", maxInstances: 1},
+    {schedule: "every 5 minutes", region: "europe-west1", secrets: mailboxSecrets(), timeoutSeconds: 120, memory: "512MiB", maxInstances: 1},
     async () => {
       if (!isImapMailbox()) return;
       await runSync("schedule");
@@ -43,7 +44,7 @@ exports.syncMailbox = onSchedule(
 );
 
 exports.syncMailboxNow = onRequest(
-    {region: "europe-west1", cors: ALLOWED_ORIGINS, secrets: mailboxSecrets(), timeoutSeconds: 300, memory: "1GiB", invoker: "public"},
+    {region: "europe-west1", cors: ALLOWED_ORIGINS, secrets: mailboxSecrets(), timeoutSeconds: 120, memory: "512MiB", invoker: "public"},
     async (req, res) => {
       if (req.method !== "POST") return res.status(405).json({error: "Method not allowed"});
       try {
