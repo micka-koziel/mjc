@@ -10,6 +10,7 @@ import { LoginScreen } from './LoginScreen';
 import { VerifyEmailScreen } from './VerifyEmailScreen';
 import { AccessDialog } from './AccessDialog';
 import { IMAP_MAILBOX, SIMULATED_MAILBOX } from '@/services';
+import { AiUsageMeter } from './AiUsageMeter';
 import { cn } from '@/shared/utils/cn';
 import { ConfirmButton } from '@/shared/components/ConfirmButton';
 import { enabledModules, showModuleTitles } from '@/modules/registry';
@@ -124,6 +125,7 @@ export function AppShell({ children }) {
       )}
       {mode === 'firebase' && !SIMULATED_MAILBOX && !IMAP_MAILBOX && <MailboxConnection service={service} />}
       {IMAP_MAILBOX && <ImapStatus service={service} canSync={isAccessAdmin} />}
+      {mode === 'firebase' && <AiUsageMeter service={service} />}
       {!HASH_ROUTING && (
         <Link href="/reglages" onClick={() => setOpen(false)} className="block font-semibold text-link hover:underline">
           Réglages de {brandConfig.assistant.name}

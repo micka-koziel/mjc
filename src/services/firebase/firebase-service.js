@@ -254,6 +254,11 @@ export function createFirebaseService() {
       return call('startWatch', {});
     },
 
+    // Compteur de dépense IA (clé Anthropic en service).
+    getAiUsage() {
+      return call('aiUsage', {});
+    },
+
     // « Classer » : dossiers de la boîte et rangement d'un e-mail.
     listMailFolders() {
       return call('mailboxFolders', {});

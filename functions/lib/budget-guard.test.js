@@ -205,3 +205,14 @@ describe('recordUsageAndSpend — compteur de conso IA (Sprint 81)', () => {
     expect(keys).toEqual(['mailbox_generate_reply']);
   });
 });
+
+describe("empreinte de clé (compteur par clé)", () => {
+  it("stable, courte, jamais la clé", async () => {
+    const {keyFingerprint} = await import("./budget-guard.js");
+    const fp = keyFingerprint("sk-ant-secret-123");
+    expect(fp).toHaveLength(12);
+    expect(fp).toBe(keyFingerprint(" sk-ant-secret-123 "));
+    expect(fp).not.toContain("secret");
+    expect(keyFingerprint("")).toBeNull();
+  });
+});

@@ -30,6 +30,9 @@ exports.syncMailbox = require("./mailbox/syncMailbox").syncMailbox;
 exports.syncMailboxNow = require("./mailbox/syncMailbox").syncMailboxNow;
 exports.mailboxFolders = require("./mailbox/mailboxFolders").mailboxFolders;
 
+// Compteur de dépense IA (clé Anthropic en service, mois, plafond).
+exports.aiUsage = require("./admin/aiUsage").aiUsage;
+
 // Connexion Gmail (OAuth) — repris
 exports.initOAuth = require("./oauth/initOAuth").initOAuth;
 exports.callbackOAuth = require("./oauth/callbackOAuth").callbackOAuth;

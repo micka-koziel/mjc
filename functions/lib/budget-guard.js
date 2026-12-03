@@ -356,6 +356,10 @@ async function recordUsageAndSpend(fn, model, response, deps = {}) {
     });
   }
 
+  // MJC (03/12) — compteur PAR CLÉ API : la dépense sur la clé de la cliente,
+  // depuis sa mise en place (compteur affiché dans l'application).
+  if (detail && detail.priced && !deps.db) await recordKeySpend(fn, detail).catch(() => {});
+
   // Le compteur Firestore du plafond, lui, n'est tenu que lorsque le garde-fou
   // est ARMÉ : feature éteinte = aucune écriture supplémentaire (principe
   // « livré éteint = inerte »). Quand on l'arme, le compteur démarre du mois en
@@ -368,7 +372,44 @@ async function recordUsageAndSpend(fn, model, response, deps = {}) {
   return detail;
 }
 
+/** Empreinte d'une clé API (jamais la clé elle-même) : 12 caractères de son SHA-256. */
+function keyFingerprint(key = process.env.ANTHROPIC_API_KEY) {
+  const k = String(key || "").trim();
+  if (!k) return null;
+  // eslint-disable-next-line global-require
+  return require("crypto").createHash("sha256").update(k).digest("hex").slice(0, 12);
+}
+
+function keyDocPath(fp) {
+  return `system/ai-key-${fp}`;
+}
+
+const knownKeys = new Set();
+
+/** Ajoute le coût d'un appel au compteur de la clé en service. Ne throw jamais. */
+async function recordKeySpend(fn, detail) {
+  const fp = keyFingerprint();
+  if (!fp) return;
+  const {db, admin} = getDefaultDb();
+  const ref = db.doc(keyDocPath(fp));
+  const inc = (n) => admin.firestore.FieldValue.increment(Number(n) || 0);
+  const patch = {
+    fingerprint: fp,
+    calls: inc(1),
+    cost_usd: inc(detail.costUsd),
+    last_updated_at: admin.firestore.FieldValue.serverTimestamp(),
+  };
+  if (!knownKeys.has(fp)) {
+    const snap = await ref.get();
+    if (!snap.exists || !snap.get("since")) patch.since = admin.firestore.FieldValue.serverTimestamp();
+    knownKeys.add(fp);
+  }
+  await ref.set(patch, {merge: true});
+}
+
 module.exports = {
+  keyFingerprint,
+  keyDocPath,
   BUDGET_ENABLED_ENV,
   BUDGET_CAP_ENV,
   BUDGET_SOFT_RATIO_ENV,
