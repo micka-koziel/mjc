@@ -38,13 +38,13 @@ exports.initOAuth = require("./oauth/initOAuth").initOAuth;
 exports.callbackOAuth = require("./oauth/callbackOAuth").callbackOAuth;
 
 // Réception des e-mails (Pub/Sub Gmail) — repris
-exports.ingestEmail = require("./ingest/ingestEmail").ingestEmail;
+// ingestEmail (Pub/Sub Gmail) retiré le 04/12 : boîte OVH, et transport Pub/Sub facturé.
 exports.startWatch = require("./ingest/startWatch").startWatch;
 exports.renewWatch = require("./schedule/renewWatch").renewWatch;
 exports.checkIngestionHealth = require("./schedule/checkIngestionHealth").checkIngestionHealth;
 
-// Analyse IA générique de chaque e-mail — adapté
-exports.analyzeEmail = require("./analyze/analyzeEmail").analyzeEmail;
+// Analyse IA : plus de déclencheur Firestore (incident coût du 04/12) —
+// la relève syncMailbox appelle analyzePending().
 
 // Mailbox — repris / adapté
 exports.applyGmailAction = require("./ai/applyGmailAction").applyGmailAction;

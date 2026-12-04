@@ -13,7 +13,7 @@ const {ALLOWED_ORIGINS} = require("../lib/cors");
 const {isImapMailbox, mailboxSecrets, imapConfig} = require("../lib/mailbox-provider");
 const {syncImapMailbox, STATE_DOC} = require("../lib/imap-sync");
 const {reanalyzeIfNeeded} = require("../lib/reanalyze");
-const {MODEL_VERSION} = require("../analyze/analyzeEmail");
+const {MODEL_VERSION, analyzePending} = require("../analyze/analyzeEmail");
 
 let running = false;
 
@@ -24,6 +24,11 @@ async function runSync(trigger) {
     const report = await syncImapMailbox({db, admin, cfg: imapConfig(), logger});
     // Consignes d'analyse changées : une seule relance pour les e-mails déjà là.
     report.reanalyzed = await reanalyzeIfNeeded({db, admin, version: MODEL_VERSION, logger}).catch(() => 0);
+    // Analyse IA des nouveaux e-mails, ici et nulle part ailleurs (incident 04/12).
+    report.analysis = await analyzePending({max: 40, deadlineMs: Date.now() + 150000}).catch((err) => {
+      logger.error("syncMailbox: analyse impossible", {error: String(err && err.message).slice(0, 300)});
+      return null;
+    });
     return report;
   } catch (err) {
     // Jamais le mot de passe dans les journaux : seulement le message d'erreur.
@@ -36,7 +41,7 @@ async function runSync(trigger) {
 }
 
 exports.syncMailbox = onSchedule(
-    {schedule: "every 5 minutes", region: "europe-west1", secrets: mailboxSecrets(), timeoutSeconds: 120, memory: "512MiB", maxInstances: 1},
+    {schedule: "every 5 minutes", region: "europe-west1", secrets: ["ANTHROPIC_API_KEY", ...mailboxSecrets()], timeoutSeconds: 240, memory: "512MiB", maxInstances: 1},
     async () => {
       if (!isImapMailbox()) return;
       await runSync("schedule");
@@ -44,7 +49,7 @@ exports.syncMailbox = onSchedule(
 );
 
 exports.syncMailboxNow = onRequest(
-    {region: "europe-west1", cors: ALLOWED_ORIGINS, secrets: mailboxSecrets(), timeoutSeconds: 120, memory: "512MiB", invoker: "public"},
+    {region: "europe-west1", cors: ALLOWED_ORIGINS, secrets: ["ANTHROPIC_API_KEY", ...mailboxSecrets()], timeoutSeconds: 240, memory: "512MiB", invoker: "public"},
     async (req, res) => {
       if (req.method !== "POST") return res.status(405).json({error: "Method not allowed"});
       try {

@@ -19,7 +19,6 @@
  * Carine — en boîte simulée ; boîte réelle : marquées auto_discard, la
  * corbeille passera par le connecteur OVH).
  */
-const {onDocumentWritten} = require("firebase-functions/v2/firestore");
 const {logger} = require("firebase-functions");
 const {db, admin} = require("../lib/firebase-admin");
 const {getAnthropicClient, MODEL_HAIKU} = require("../lib/anthropic-client");
@@ -31,7 +30,7 @@ const {loadAiProfile} = require("../lib/ai-profile");
 const {readAssistantSettings, effectiveProfile, autoDeleteRuleFor} = require("../lib/assistant-settings");
 const {isSellsyNotification, isOverdueNotice, sellsySummaryLine, isEshopMail, eshopSummaryLine} = require("../lib/sales-notifications");
 const {isSimulatedMailbox, simulateLabels} = require("../lib/simulated-mailbox");
-const {isImapMailbox, isReadOnlyMailbox, imapConfig, mailboxSecrets} = require("../lib/mailbox-provider");
+const {isImapMailbox, isReadOnlyMailbox, imapConfig} = require("../lib/mailbox-provider");
 const {imapApplyAction} = require("../lib/imap-mailbox");
 
 // v2 : contexte et priorités du client (questionnaire v2), champ « urgent ».
@@ -94,15 +93,19 @@ function analysisDecision(m) {
   return "analyze";
 }
 
-exports.analyzeEmail = onDocumentWritten(
-    {document: "messages/{messageId}", region: "europe-west1", secrets: ["ANTHROPIC_API_KEY", ...mailboxSecrets()], timeoutSeconds: 120, maxInstances: 8},
-    async (event) => {
-      const messageId = event.params.messageId;
-      const after = event.data && event.data.after;
-      const m = after && after.exists ? after.data() : null;
+const DONE = {analysis_pending: false};
+
+/**
+ * Analyse UN e-mail. Renvoie "quota" si le plafond quotidien est atteint
+ * (rien n'est écrit : on réessaiera à la prochaine relève).
+ */
+async function analyzeMessage(ref, m) {
+      const messageId = ref.id;
       const decision = analysisDecision(m);
-      if (decision.startsWith("skip")) return;
-      const ref = db.collection("messages").doc(messageId);
+      if (decision.startsWith("skip")) {
+        await ref.set(DONE, {merge: true});
+        return decision;
+      }
 
       // Suppression sans sommation (règles de Carine, Réglages → Priorités) :
       // à la corbeille, sans analyse IA.
@@ -122,8 +125,8 @@ exports.analyzeEmail = onDocumentWritten(
             },
           };
           await moveToTrash(m, patch, messageId);
-          await ref.set(patch, {merge: true});
-          return;
+          await ref.set({...patch, ...DONE}, {merge: true});
+          return "auto_delete";
         }
       }
       if (decision === "discard" || decision === "sales" || decision === "digest") {
@@ -134,28 +137,26 @@ exports.analyzeEmail = onDocumentWritten(
           senderName: eshop ? "Eshop" : "Sellsy", senderCompany: null,
           completedAt: admin.firestore.FieldValue.serverTimestamp(),
         };
-        const patch = {analysis};
+        const patch = {analysis, ...DONE};
         if (decision === "discard") {
           patch.auto_discard = true;
           await moveToTrash(m, patch, messageId);
         }
         await ref.set(patch, {merge: true});
-        return;
+        return decision;
       }
       if (decision === "spam") {
-        await ref.set({analysis: {
+        await ref.set({...DONE, analysis: {
           status: "completed", modelVersion: MODEL_VERSION, category: "spam",
           summary1Line: "Message classé en spam.", expectedAction: null, senderName: null, senderCompany: null,
           completedAt: admin.firestore.FieldValue.serverTimestamp(),
         }}, {merge: true});
-        return;
+        return decision;
       }
       try {
         if (!(await takeDailySlot())) {
           logger.error("analyzeEmail: plafond quotidien atteint, analyse suspendue", {messageId, cap: MAX_PER_DAY, alert: "analysis_daily_cap"});
-          await ref.set({analysis: {status: "quota", modelVersion: MODEL_VERSION, summary1Line: m.snippet || m.subject || "",
-            error: `Plafond de ${MAX_PER_DAY} analyses par jour atteint.`}}, {merge: true});
-          return;
+          return "quota";
         }
         await ref.set({analysis: {status: "processing", modelVersion: MODEL_VERSION, startedAt: admin.firestore.FieldValue.serverTimestamp()}}, {merge: true});
         const client = await getAnthropicClient();
@@ -168,7 +169,7 @@ exports.analyzeEmail = onDocumentWritten(
           maxTokens: 600,
           label: "analyzeEmail",
         });
-        await ref.set({analysis: {
+        await ref.set({...DONE, analysis: {
           ...out,
           status: "completed",
           modelVersion: MODEL_VERSION,
@@ -179,16 +180,43 @@ exports.analyzeEmail = onDocumentWritten(
         logger.error("analyzeEmail: échec", {messageId, error: err.message});
         const final = FINAL_ERROR.test(`${err.code || ""} ${err.status || ""} ${err.message || ""}`);
         const previous = m.analysis && m.analysis.modelVersion === MODEL_VERSION ? Number(m.analysis.attempts || 0) : 0;
-        await ref.set({analysis: {
+        const attempts = final ? MAX_ATTEMPTS : previous + 1;
+        await ref.set({analysis_pending: attempts < MAX_ATTEMPTS, analysis: {
           status: "failed",
           modelVersion: MODEL_VERSION,
-          attempts: final ? MAX_ATTEMPTS : previous + 1,
+          attempts,
           error: String(err.message || "").slice(0, 300),
         }}, {merge: true}).catch(() => {});
+        return "failed";
       }
-    },
-);
+      return "analyzed";
+}
+
+/**
+ * Analyse les e-mails en attente (analysis_pending), appelée par la relève.
+ * Bornée en nombre et en temps ; s'arrête net au plafond quotidien.
+ */
+async function analyzePending({max = 40, deadlineMs = Date.now() + 90000, concurrency = 4} = {}) {
+  const snap = await db.collection("messages").where("analysis_pending", "==", true).limit(max).get();
+  const queue = [...snap.docs];
+  const report = {pending: queue.length, done: 0, quota: false};
+  async function worker() {
+    while (queue.length && !report.quota && Date.now() < deadlineMs) {
+      const d = queue.shift();
+      const r = await analyzeMessage(d.ref, d.data()).catch((err) => {
+        logger.error("analyzePending: échec", {messageId: d.id, error: err.message});
+        return "failed";
+      });
+      if (r === "quota") report.quota = true;
+      else report.done += 1;
+    }
+  }
+  await Promise.all(Array.from({length: concurrency}, worker));
+  return report;
+}
 
 exports.analysisDecision = analysisDecision;
+exports.analyzeMessage = analyzeMessage;
+exports.analyzePending = analyzePending;
 exports.MAX_ATTEMPTS = MAX_ATTEMPTS;
 exports.MODEL_VERSION = MODEL_VERSION;

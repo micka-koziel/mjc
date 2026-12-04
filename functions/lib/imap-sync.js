@@ -84,7 +84,8 @@ async function syncImapMailbox({db, admin, cfg, logger, now = Date.now(), maxPer
             // Déjà connu (ex. envoyé depuis l'application) : on complète la position IMAP.
             await ref.set({imap: rest.imap, message_id_header: rest.message_id_header}, {merge: true});
           } else {
-            await ref.set({...rest, receivedAt: admin.firestore.Timestamp.fromMillis(receivedAtMs), ingestedAt: admin.firestore.FieldValue.serverTimestamp()});
+            // analysis_pending : la relève le confie à Alice (analyzePending), sans déclencheur.
+            await ref.set({...rest, analysis_pending: true, receivedAt: admin.firestore.Timestamp.fromMillis(receivedAtMs), ingestedAt: admin.firestore.FieldValue.serverTimestamp()});
             report.imported += 1;
           }
           lastUid = Math.max(lastUid, uid);
