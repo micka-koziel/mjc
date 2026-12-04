@@ -20,7 +20,8 @@ export function AiUsageMeter({ service }) {
     let alive = true;
     const load = () => service.getAiUsage().then((r) => alive && setU(r)).catch(() => {});
     load();
-    const t = setInterval(load, 60000);
+    // Coût : pas d'appel quand l'onglet est caché, et toutes les 5 minutes au plus.
+    const t = setInterval(() => document.visibilityState === 'visible' && load(), 300000);
     const onFocus = () => document.visibilityState === 'visible' && load();
     document.addEventListener('visibilitychange', onFocus);
     return () => {

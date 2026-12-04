@@ -40,8 +40,8 @@ exports.callbackOAuth = require("./oauth/callbackOAuth").callbackOAuth;
 // Réception des e-mails (Pub/Sub Gmail) — repris
 // ingestEmail (Pub/Sub Gmail) retiré le 04/12 : boîte OVH, et transport Pub/Sub facturé.
 exports.startWatch = require("./ingest/startWatch").startWatch;
-exports.renewWatch = require("./schedule/renewWatch").renewWatch;
-exports.checkIngestionHealth = require("./schedule/checkIngestionHealth").checkIngestionHealth;
+// renewWatch / checkIngestionHealth (Gmail) retirés le 04/12 : boîte OVH,
+// tâches planifiées facturées pour rien.
 
 // Analyse IA : plus de déclencheur Firestore (incident coût du 04/12) —
 // la relève syncMailbox appelle analyzePending().
