@@ -8,13 +8,15 @@ import { useToast } from '@/shared/hooks/useToast';
 import { brandConfig } from '@/features/brand/brand';
 import { AssistantAvatar } from '@/features/assistant/components/AssistantAvatar';
 import { buildWorkList } from '../lib/work-list';
-import { displayName } from '@/features/mailbox/lib/format-email';
+import { displayName, parseEmailAddress } from '@/features/mailbox/lib/format-email';
 import { todoDoneFields } from '@/features/todos/lib/todo-occurrence';
 import { EmailWorkspace } from '@/features/workspace/components/EmailWorkspace';
 import { AssistantPanel } from '@/features/assistant/components/AssistantPanel';
 import { SalesTeamBand, SalesDigestPanel, TeamRequestRow, useSalesDigest } from '@/features/sales-digest/components/SalesDigest';
 import { EshopBand, EshopPanel, useEshopDigest } from '@/features/sales-digest/components/Eshop';
 import { cn } from '@/shared/utils/cn';
+import { ClassifyButton } from '@/features/workspace/components/ClassifyButton';
+import { normalizePriorities } from '@/features/settings/lib/assistant-settings';
 import { formatDateCompact } from '@/features/mailbox/components/ThreadList';
 
 /**
@@ -159,7 +161,33 @@ function Rank({ n }) {
   return <span className="w-5 shrink-0 text-center text-xs font-bold tabular-nums text-muted">{n}</span>;
 }
 
+/**
+ * « ▲ / ▼ » : Carine apprend à Alice ce qui compte pour elle (retour du 04/12).
+ * L'adresse de l'expéditeur passe en « Stratégique » ou « Bas de liste »
+ * dans Réglages → Priorités ; la liste se recalcule tout de suite.
+ */
+function usePriorityTeach() {
+  const { assistantSettings } = useApp();
+  const { showToast } = useToast();
+  return async (message, level) => {
+    const address = String(parseEmailAddress(message.from).email || message.from || '').toLowerCase();
+    if (address.length < 3) return;
+    try {
+      const p = assistantSettings.priorities;
+      const senders = [...(p.senders || []).filter((s) => s.match !== address), { match: address, level }];
+      await assistantSettings.save('priorities', normalizePriorities({ ...p, senders }));
+      showToast({
+        message: level === 'strategic' ? `Noté : ${address} passera en haut de liste.` : `Noté : ${address} passera en bas de liste.`,
+        variant: 'success',
+      });
+    } catch (err) {
+      showToast({ message: `Préférence non enregistrée : ${err.message}`, variant: 'error' });
+    }
+  };
+}
+
 function EmailRow({ rank, item, onReply }) {
+  const teach = usePriorityTeach();
   const m = item.lastMessage;
   const who = m.analysis?.senderName || displayName(m.from);
   const company = m.analysis?.senderCompany;
@@ -181,9 +209,20 @@ function EmailRow({ rank, item, onReply }) {
           {item.reasons.join(' · ')}
         </p>
       </div>
-      <button type="button" onClick={onReply} className="h-9 shrink-0 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground hover:opacity-90">
-        Voir
-      </button>
+      <div className="flex shrink-0 flex-col items-stretch gap-1">
+        <button type="button" onClick={onReply} className="h-9 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground hover:opacity-90">
+          Voir
+        </button>
+        <ClassifyButton thread={item.thread} />
+        <div className="flex justify-center gap-1">
+          <button type="button" onClick={() => teach(m, 'strategic')} title="Plus important : cet expéditeur remontera" aria-label="Plus important" className="rounded px-1.5 text-xs text-muted hover:bg-elevated hover:text-foreground">
+            ▲
+          </button>
+          <button type="button" onClick={() => teach(m, 'low')} title="Moins important : cet expéditeur descendra" aria-label="Moins important" className="rounded px-1.5 text-xs text-muted hover:bg-elevated hover:text-foreground">
+            ▼
+          </button>
+        </div>
+      </div>
     </li>
   );
 }

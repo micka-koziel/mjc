@@ -117,6 +117,8 @@ export function buildWorkList({ threads = [], todos = [], now = Date.now(), rule
     const last = thread.messages[thread.messages.length - 1];
     // Notifications Sellsy : résumées à part (carte « Équipe commerciale »).
     if (isSellsyNotification(last) || isEshopMail(last)) continue;
+    // Supprimé par une règle « sans sommation » (Réglages → Priorités).
+    if (last.auto_discard) continue;
     const ageDays = calendarDaysSince(toMs(last.receivedAt), now);
     const hasAction = Boolean(last.analysis?.expectedAction);
     const urgent = last.analysis?.urgent === true;

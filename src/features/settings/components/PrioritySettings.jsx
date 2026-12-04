@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Button } from '@/shared/components/Button';
 import {
+  AUTO_DELETE_FIELDS,
   CATEGORY_LABELS,
   FRESH_LABELS,
   SENDER_LEVELS,
@@ -19,6 +20,7 @@ export function PrioritySettings({ settings, onSave }) {
   const [p, setP] = useState(settings.priorities);
   const [newSender, setNewSender] = useState({ match: '', level: 'important' });
   const [newKeyword, setNewKeyword] = useState('');
+  const [newRule, setNewRule] = useState({ field: 'from', match: '' });
   const [busy, setBusy] = useState(false);
   const set = (patch) => setP((prev) => ({ ...prev, ...patch }));
   const setIn = (key, sub, value) => setP((prev) => ({ ...prev, [key]: { ...prev[key], [sub]: value } }));
@@ -36,6 +38,13 @@ export function PrioritySettings({ settings, onSave }) {
     if (k.length < 3 || p.keywords.includes(k)) return;
     set({ keywords: [...p.keywords, k] });
     setNewKeyword('');
+  }
+  function addRule(e) {
+    e.preventDefault();
+    const match = newRule.match.trim().toLowerCase();
+    if (match.length < 3 || p.autoDelete.some((r) => r.field === newRule.field && r.match === match)) return;
+    set({ autoDelete: [...p.autoDelete, { field: newRule.field, match }] });
+    setNewRule({ field: newRule.field, match: '' });
   }
   async function save() {
     setBusy(true);
@@ -133,6 +142,64 @@ export function PrioritySettings({ settings, onSave }) {
           <NumberField label="Points par mot-clé" value={p.keywordBonus} onChange={(v) => set({ keywordBonus: v })} />
         </form>
       </Section>
+
+      <Section
+        title="Suppression sans sommation"
+        hint="Ces e-mails partent directement à la corbeille dès leur arrivée, sans analyse (récupérables dans la corbeille pendant 30 jours)."
+      >
+        <ul className="space-y-1">
+          {p.autoDelete.length === 0 && <li className="text-sm text-muted">Aucune règle.</li>}
+          {p.autoDelete.map((r) => (
+            <li key={`${r.field}:${r.match}`} className="flex items-center gap-2 text-sm text-foreground">
+              <span className="text-muted">{AUTO_DELETE_FIELDS[r.field]}</span>
+              <span className="rounded-full border border-border bg-elevated px-2.5 py-0.5 font-medium">{r.match}</span>
+              <button
+                type="button"
+                aria-label={`Retirer la règle ${r.match}`}
+                onClick={() => set({ autoDelete: p.autoDelete.filter((x) => x !== r) })}
+                className="text-muted hover:text-danger"
+              >
+                ×
+              </button>
+            </li>
+          ))}
+        </ul>
+        <form onSubmit={addRule} className="mt-2 flex flex-wrap items-end gap-2">
+          <select
+            value={newRule.field}
+            onChange={(e) => setNewRule({ ...newRule, field: e.target.value })}
+            aria-label="Où chercher"
+            className="h-9 rounded-lg border border-border bg-background px-2 text-sm text-foreground"
+          >
+            {Object.entries(AUTO_DELETE_FIELDS).map(([k, label]) => (
+              <option key={k} value={k}>
+                {label}
+              </option>
+            ))}
+          </select>
+          <input
+            value={newRule.match}
+            onChange={(e) => setNewRule({ ...newRule, match: e.target.value })}
+            placeholder="Ex. newsletter@marque.fr ou « est passée En retard »"
+            aria-label="Texte à chercher"
+            className="h-9 min-w-[14rem] flex-1 rounded-lg border border-border bg-background px-3 text-sm text-foreground"
+          />
+          <Button type="submit" variant="secondary" size="sm">Ajouter</Button>
+        </form>
+      </Section>
+
+      {p.notWon.length > 0 && (
+        <Section title="Corrections « Commandes gagnées »" hint="Clients qu’Alice ne mettra plus dans « Commandes gagnées ». Retirez un nom si la commande est finalement gagnée.">
+          <div className="flex flex-wrap gap-2">
+            {p.notWon.map((c) => (
+              <span key={c} className="flex items-center gap-1 rounded-full border border-border bg-elevated px-3 py-1 text-sm text-foreground">
+                {c}
+                <button type="button" aria-label={`Retirer ${c}`} onClick={() => set({ notWon: p.notWon.filter((x) => x !== c) })} className="text-muted hover:text-danger">×</button>
+              </span>
+            ))}
+          </div>
+        </Section>
+      )}
 
       <Section title="Barème" hint="Le score de chaque élément est la somme de ces points. Les plus hauts scores passent en tête.">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

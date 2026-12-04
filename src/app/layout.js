@@ -11,7 +11,11 @@ import { brandConfig, brandDataset, brandVariables } from '@/features/brand/bran
 export const metadata = {
   title: brandConfig.client.productName,
   description: `${brandConfig.client.productName} — gestion des e-mails assistée par IA`,
+  // Mode application installable (voir manifest.js).
+  appleWebApp: { capable: true, title: brandConfig.client.productName, statusBarStyle: 'default' },
 };
+
+export const viewport = { themeColor: '#a9883a' };
 
 /**
  * Racine : la configuration de marque est appliquée AVANT le premier rendu

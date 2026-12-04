@@ -19,6 +19,14 @@ describe('work-list (règle provisoire)', () => {
     expect(keys).not.toContain('t-trash');
   });
 
+  it('écarte un mail supprimé par une règle « sans sommation »', () => {
+    const msgs = buildDemoMessages(NOW).map((m) => (m.threadId === 't-dupont' ? { ...m, auto_discard: true } : m));
+    const keys = buildWorkList({ threads: groupByThread(msgs), todos: [], now: NOW })
+      .filter((i) => i.kind === 'email')
+      .map((i) => i.thread.threadId);
+    expect(keys).not.toContain('t-dupont');
+  });
+
   it('classe un mail récent avec action avant un mail ancien', () => {
     const order = list.filter((i) => i.kind === 'email').map((i) => i.thread.threadId);
     expect(order.indexOf('t-dupont')).toBeLessThan(order.indexOf('t-candidat'));

@@ -22,11 +22,30 @@ const chip = 'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2
 const btn = 'h-8 shrink-0 rounded-lg px-3 text-xs font-semibold';
 
 export function useSalesDigest() {
-  const { messages } = useApp();
+  const { messages, assistantSettings } = useApp();
+  const notWon = assistantSettings?.priorities?.notWon;
   return useMemo(() => {
     const inbox = (messages || []).filter((m) => Array.isArray(m.labels) && m.labels.includes('INBOX'));
-    return buildSalesDigest(inbox, { ownerFirstName: brandConfig.client.ownerFirstName || 'Carine' });
-  }, [messages]);
+    const d = buildSalesDigest(inbox, { ownerFirstName: brandConfig.client.ownerFirstName || 'Carine' });
+    // Corrections de Carine : « pas gagnée » (Réglages → Priorités).
+    const no = new Set((notWon || []).map((c) => String(c).toLowerCase()));
+    return { ...d, wins: d.wins.filter((w) => !no.has(String(w.client || '').toLowerCase())) };
+  }, [messages, notWon]);
+}
+
+/** « ✕ pas gagnée » : Alice retient la correction. */
+function useNotWon() {
+  const { assistantSettings } = useApp();
+  const { showToast } = useToast();
+  return async (client) => {
+    try {
+      const p = assistantSettings.priorities;
+      await assistantSettings.save('priorities', { ...p, notWon: [...(p.notWon || []), String(client).toLowerCase()] });
+      showToast({ message: `Noté : ${client} n’est pas une commande gagnée.`, variant: 'success' });
+    } catch (err) {
+      showToast({ message: `Correction non enregistrée : ${err.message}`, variant: 'error' });
+    }
+  };
 }
 
 function useAddTeamTodo() {
@@ -125,6 +144,7 @@ export function SalesDigestPanel({ digest, onClose, onOpenThread }) {
   const { service } = useApp();
   const { showToast } = useToast();
   const add = useAddTeamTodo();
+  const markNotWon = useNotWon();
   const [busy, setBusy] = useState(false);
 
   async function validateAndDelete() {
@@ -189,6 +209,15 @@ export function SalesDigestPanel({ digest, onClose, onOpenThread }) {
               {digest.wins.map((w) => (
                 <span key={w.client} className={cn(chip, 'bg-success/15 px-2.5 py-1 text-xs text-success')}>
                   {w.client} · {String(w.actor).split(' ')[0]}
+                  <button
+                    type="button"
+                    onClick={() => markNotWon(w.client)}
+                    title="Pas gagnée : Alice retiendra la correction"
+                    aria-label={`${w.client} n'est pas une commande gagnée`}
+                    className="ml-1 rounded-full px-1 text-success/70 hover:bg-success/20 hover:text-danger"
+                  >
+                    ✕
+                  </button>
                 </span>
               ))}
             </div>

@@ -32,7 +32,21 @@ const prioritiesSchema = z.object({
   ageMax: z.number().int().min(0).max(200),
   maxItems: z.number().int().min(3).max(30),
   aiRules: text,
+  autoDelete: z.array(z.object({field: z.enum(["from", "subject"]), match: z.string().min(3).max(60)})).max(50).default([]),
+  notWon: z.array(z.string().min(1).max(120)).max(200).default([]),
 }).strict();
+
+const foldText = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/** Règle de suppression automatique qui s'applique (ou null). Parité : src/features/settings/lib/assistant-settings.js. */
+function autoDeleteRuleFor(message, rules = []) {
+  for (const r of rules || []) {
+    const hay = foldText(r.field === "subject" ? message && message.subject : message && message.from);
+    const key = foldText(r.match).trim();
+    if (key.length >= 3 && hay.includes(key)) return r;
+  }
+  return null;
+}
 
 const repliesSchema = z.object({
   tone: z.enum(["cordial", "professional", "direct"]),
@@ -99,4 +113,5 @@ function effectiveProfile(profile, settings = {}) {
   return out;
 }
 
-module.exports = {DOCS, validateSettings, readAssistantSettings, clearAssistantSettingsCache, effectiveProfile};
+module.exports = {
+  autoDeleteRuleFor, DOCS, validateSettings, readAssistantSettings, clearAssistantSettingsCache, effectiveProfile};

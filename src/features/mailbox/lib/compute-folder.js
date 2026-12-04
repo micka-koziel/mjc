@@ -32,7 +32,7 @@ const ESHOP_LABEL = '08 Vente/eshop';
 export const MAILBOX_FOLDERS = [
   { id: FOLDER_INBOX, label: 'Boîte de réception' },
   { id: FOLDER_SPAM, label: 'Spam' },
-  { id: FOLDER_ESHOP, label: '08 Vente / eshop' },
+  { id: FOLDER_ESHOP, label: 'Ventes / eShop' },
   { id: FOLDER_ARCHIVE, label: 'Archive' },
   { id: FOLDER_SENT, label: 'Envoyés' },
   { id: FOLDER_TRASH, label: 'Corbeille' },

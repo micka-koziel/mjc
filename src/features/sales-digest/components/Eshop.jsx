@@ -11,7 +11,7 @@ import { buildEshopDigest, formatEuros } from '../lib/eshop';
  * Commandes de l'eshop (demande de Carine) : même principe que l'équipe
  * commerciale — un bandeau d'une ligne au-dessus de « À traiter », le détail
  * dans le volet de droite, puis validation : la commande est classée dans
- * « 08 Vente / eshop », les 3 e-mails techniques partent à la corbeille.
+ * « Ventes / eShop », les 3 e-mails techniques partent à la corbeille.
  */
 
 const chip = 'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold';
@@ -129,7 +129,7 @@ export function EshopPanel({ digest, onClose, onOpenThread }) {
     setBusy(false);
     if (failed) showToast({ message: `${jobs.length - failed} e-mails traités, ${failed} en échec.`, variant: 'error' });
     else {
-      showToast({ message: `${n} commande${n > 1 ? 's' : ''} classée${n > 1 ? 's' : ''} dans « 08 Vente / eshop », ${digest.technicalIds.length} e-mails techniques supprimés.`, variant: 'success' });
+      showToast({ message: `${n} commande${n > 1 ? 's' : ''} classée${n > 1 ? 's' : ''} dans « Ventes / eShop », ${digest.technicalIds.length} e-mails techniques supprimés.`, variant: 'success' });
       onClose();
     }
   }
@@ -156,7 +156,7 @@ export function EshopPanel({ digest, onClose, onOpenThread }) {
 
       <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-surface px-5 py-3">
         <p className="max-w-xs text-xs text-muted">
-          Les {n} commandes iront dans « 08 Vente / eshop », les {digest.technicalIds.length} e-mails techniques à la corbeille.
+          Les {n} commandes iront dans « Ventes / eShop », les {digest.technicalIds.length} e-mails techniques à la corbeille.
         </p>
         <ConfirmButton
           className={cn(btn, 'h-9 bg-primary text-primary-foreground hover:opacity-90')}

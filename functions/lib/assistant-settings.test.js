@@ -27,3 +27,21 @@ describe("réglages de l'assistant (serveur)", () => {
     expect(effectiveProfile(profile, {})).toEqual({...profile, assistant: {...profile.assistant}, context: {...profile.context}});
   });
 });
+
+describe("suppression automatique (retour de Carine 04/12)", () => {
+  it("même décision que l'écran", async () => {
+    const {autoDeleteRuleFor} = require("./assistant-settings");
+    const front = await import("../../src/features/settings/lib/assistant-settings.js");
+    const rules = [{field: "from", match: "newsletter@"}, {field: "subject", match: "Opportunité en retard"}];
+    const mails = [
+      {from: "Promo <newsletter@shop.fr>", subject: "Soldes"},
+      {from: "x@y.fr", subject: "[Sellsy] opportunite EN RETARD"},
+      {from: "client@z.fr", subject: "Commande"},
+    ];
+    for (const m of mails) expect(Boolean(autoDeleteRuleFor(m, rules))).toBe(Boolean(front.autoDeleteRuleFor(m, rules)));
+    expect(autoDeleteRuleFor(mails[1], rules)).toEqual(rules[1]);
+    expect(autoDeleteRuleFor(mails[2], rules)).toBeNull();
+    const {validateSettings} = require("./assistant-settings");
+    expect(validateSettings("priorities", front.normalizePriorities({autoDelete: rules, notWon: ["GROUPE VYV"]})).ok).toBe(true);
+  });
+});

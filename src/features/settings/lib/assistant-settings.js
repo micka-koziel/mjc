@@ -39,7 +39,28 @@ export const DEFAULT_PRIORITIES = Object.freeze({
   ageMax: 20,
   maxItems: 12,
   aiRules: '',
+  // Retours de Carine (03-04/12) :
+  autoDelete: [], // e-mails supprimés sans sommation : {field: 'from' | 'subject', match}
+  notWon: [], // « commandes gagnées » corrigées : noms de clients à ne plus y mettre
 });
+
+/** Où chercher le texte d'une règle de suppression automatique. */
+export const AUTO_DELETE_FIELDS = Object.freeze({ from: 'L’expéditeur contient', subject: 'L’objet contient' });
+
+const fold = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/**
+ * Règle de suppression automatique qui s'applique à un e-mail (ou null).
+ * Même logique côté fonctions : functions/lib/assistant-settings.js (parité).
+ */
+export function autoDeleteRuleFor(message, rules = []) {
+  for (const r of rules || []) {
+    const hay = fold(r.field === 'subject' ? message?.subject : message?.from);
+    const key = fold(r.match).trim();
+    if (key.length >= 3 && hay.includes(key)) return r;
+  }
+  return null;
+}
 
 export const FRESH_LABELS = Object.freeze({
   d0: 'Reçu aujourd’hui',
@@ -52,7 +73,7 @@ export const FRESH_LABELS = Object.freeze({
   d22plus: 'Plus de 21 jours',
 });
 
-export const LIMITS = Object.freeze({ points: 200, senders: 100, keywords: 50, text: 4000, word: 60, maxItems: 30 });
+export const LIMITS = Object.freeze({ points: 200, senders: 100, keywords: 50, text: 4000, word: 60, maxItems: 30, autoDelete: 50, notWon: 200 });
 
 const num = (v, d, min = -LIMITS.points, max = LIMITS.points) => {
   const n = Number(v);
@@ -93,6 +114,14 @@ export function normalizePriorities(raw = {}, fallback = {}) {
     ageMax: num(r.ageMax, d.ageMax, 0, LIMITS.points),
     maxItems: num(r.maxItems, d.maxItems, 3, LIMITS.maxItems),
     aiRules: typeof r.aiRules === 'string' ? str(r.aiRules, LIMITS.text) : str(d.aiRules, LIMITS.text),
+    autoDelete: (Array.isArray(r.autoDelete) ? r.autoDelete : d.autoDelete || [])
+      .map((x) => ({ field: x?.field === 'subject' ? 'subject' : 'from', match: str(x?.match, LIMITS.word).toLowerCase() }))
+      .filter((x) => x.match.length >= 3)
+      .slice(0, LIMITS.autoDelete),
+    notWon: [...new Set((Array.isArray(r.notWon) ? r.notWon : d.notWon || []).map((x) => str(x, LIMITS.word * 2).toLowerCase()).filter(Boolean))].slice(
+      0,
+      LIMITS.notWon
+    ),
   };
 }
 

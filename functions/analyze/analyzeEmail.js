@@ -28,7 +28,7 @@ const {emailAnalysisOutputSchema} = require("../lib/validation/ai-schemas");
 const {messageDirection, isDraftMessage} = require("../lib/message-direction");
 const {buildAnalyzeSystem, TOOL_ANALYZE, buildAnalyzeUser} = require("../lib/prompts-generic");
 const {loadAiProfile} = require("../lib/ai-profile");
-const {readAssistantSettings, effectiveProfile} = require("../lib/assistant-settings");
+const {readAssistantSettings, effectiveProfile, autoDeleteRuleFor} = require("../lib/assistant-settings");
 const {isSellsyNotification, isOverdueNotice, sellsySummaryLine, isEshopMail, eshopSummaryLine} = require("../lib/sales-notifications");
 const {isSimulatedMailbox, simulateLabels} = require("../lib/simulated-mailbox");
 const {isImapMailbox, isReadOnlyMailbox, imapConfig, mailboxSecrets} = require("../lib/mailbox-provider");
@@ -55,6 +55,24 @@ async function takeDailySlot() {
 }
 // Erreurs qui ne passeront pas en réessayant (plafond atteint, crédit épuisé, clé refusée).
 const FINAL_ERROR = /budget|plafond|credit|crédit|billing|401|403|invalid.*key|authentication/i;
+
+/**
+ * Met un e-mail à la corbeille : vraiment dans la boîte OVH (hors lecture
+ * seule), sinon dans l'application seulement. Complète `patch`.
+ */
+async function moveToTrash(m, patch, messageId) {
+  if (isSimulatedMailbox()) {
+    patch.labels = simulateLabels(m.labels || [], "trash");
+  } else if (isImapMailbox() && !isReadOnlyMailbox() && m.imap) {
+    try {
+      const r = await imapApplyAction(imapConfig(), m, "trash");
+      patch.labels = r.labels;
+      patch.imap = r.imap;
+    } catch (err) {
+      logger.warn("analyzeEmail: corbeille OVH impossible", {messageId, error: err.message});
+    }
+  }
+}
 
 /** Faut-il analyser ce message ? Pur (exporté pour les tests). */
 function analysisDecision(m) {
@@ -85,6 +103,29 @@ exports.analyzeEmail = onDocumentWritten(
       const decision = analysisDecision(m);
       if (decision.startsWith("skip")) return;
       const ref = db.collection("messages").doc(messageId);
+
+      // Suppression sans sommation (règles de Carine, Réglages → Priorités) :
+      // à la corbeille, sans analyse IA.
+      const labelsNow = Array.isArray(m.labels) ? m.labels : [];
+      if (decision !== "spam" && labelsNow.includes("INBOX")) {
+        const settings = await readAssistantSettings().catch(() => ({}));
+        const rule = autoDeleteRuleFor(m, (settings.priorities && settings.priorities.autoDelete) || []);
+        if (rule) {
+          const patch = {
+            auto_discard: true,
+            auto_delete_rule: rule,
+            analysis: {
+              status: "completed", modelVersion: MODEL_VERSION, category: "info",
+              summary1Line: `Supprimé automatiquement (règle : ${rule.field === "subject" ? "objet" : "expéditeur"} contient « ${rule.match} »).`,
+              expectedAction: null, senderName: null, senderCompany: null, forOwner: false,
+              completedAt: admin.firestore.FieldValue.serverTimestamp(),
+            },
+          };
+          await moveToTrash(m, patch, messageId);
+          await ref.set(patch, {merge: true});
+          return;
+        }
+      }
       if (decision === "discard" || decision === "sales" || decision === "digest") {
         const eshop = decision === "digest";
         const analysis = {
@@ -96,17 +137,7 @@ exports.analyzeEmail = onDocumentWritten(
         const patch = {analysis};
         if (decision === "discard") {
           patch.auto_discard = true;
-          if (isSimulatedMailbox()) patch.labels = simulateLabels(m.labels || [], "trash");
-          else if (isImapMailbox() && !isReadOnlyMailbox() && m.imap) {
-            // Boîte OVH : vraiment à la corbeille (demande de Carine).
-            try {
-              const r = await imapApplyAction(imapConfig(), m, "trash");
-              patch.labels = r.labels;
-              patch.imap = r.imap;
-            } catch (err) {
-              logger.warn("analyzeEmail: corbeille OVH impossible", {messageId, error: err.message});
-            }
-          }
+          await moveToTrash(m, patch, messageId);
         }
         await ref.set(patch, {merge: true});
         return;
