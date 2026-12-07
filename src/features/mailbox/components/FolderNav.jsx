@@ -38,6 +38,7 @@ export function FolderNav({
   onSelect,
   counts = {},
   display = 'both',
+  ownFolders = [],
 }) {
   const showMobile = display === 'both' || display === 'mobile';
   const showDesktop = display === 'both' || display === 'desktop';
@@ -102,7 +103,7 @@ export function FolderNav({
       {showDesktop && (
         <ul
           className={cn(
-            'flex-col gap-0.5 p-2',
+            'max-h-[60vh] flex-col gap-0.5 overflow-y-auto p-2',
             forced ? 'flex' : 'hidden lg:flex',
           )}
           role="tablist"
@@ -138,6 +139,31 @@ export function FolderNav({
                       {count}
                     </span>
                   )}
+                </button>
+              </li>
+            );
+          })}
+          {ownFolders.length > 0 && (
+            <li className="mt-2 px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted">Mes dossiers</li>
+          )}
+          {ownFolders.map((f) => {
+            const isActive = f.id === activeFolder;
+            return (
+              <li key={f.id}>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => onSelect(f.id)}
+                  title={f.label}
+                  style={{ paddingLeft: `${0.625 + f.depth * 0.9}rem` }}
+                  className={cn(
+                    'flex w-full items-center gap-2 rounded-lg py-1 pr-2.5 text-left text-sm transition-colors',
+                    isActive ? 'bg-primary/15 font-medium text-foreground' : 'text-muted hover:bg-elevated/40 hover:text-foreground',
+                  )}
+                >
+                  <span aria-hidden="true">📁</span>
+                  <span className="truncate">{f.name}</span>
                 </button>
               </li>
             );

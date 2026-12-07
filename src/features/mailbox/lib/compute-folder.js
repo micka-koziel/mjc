@@ -29,10 +29,12 @@ const FOLDER_ARCHIVE = 'archive';
 const FOLDER_ESHOP = 'eshop';
 const ESHOP_LABEL = '08 Vente/eshop';
 
+// Les dossiers de la titulaire (« 08 Ventes › eshop »…) s'ajoutent à cette
+// liste depuis sa vraie messagerie : identifiant `folder:<chemin IMAP>`.
+export const FOLDER_PREFIX = 'folder:';
 export const MAILBOX_FOLDERS = [
   { id: FOLDER_INBOX, label: 'Boîte de réception' },
   { id: FOLDER_SPAM, label: 'Spam' },
-  { id: FOLDER_ESHOP, label: 'Ventes / eShop' },
   { id: FOLDER_ARCHIVE, label: 'Archive' },
   { id: FOLDER_SENT, label: 'Envoyés' },
   { id: FOLDER_TRASH, label: 'Corbeille' },
@@ -54,6 +56,10 @@ export function computeFolder(message) {
   if (labels.includes('SPAM')) return FOLDER_SPAM;
   if (labels.includes('SENT')) return FOLDER_SENT;
   if (labels.includes('INBOX')) return FOLDER_INBOX;
+  // Rangé dans un dossier de la titulaire (Classer, eShop, consultation).
+  const own = labels.find((l) => typeof l === 'string' && l.startsWith(FOLDER_PREFIX));
+  if (own) return own;
+  if (message.imap?.folder && message.imap.folder !== 'INBOX') return `${FOLDER_PREFIX}${message.imap.folder}`;
   if (labels.includes(ESHOP_LABEL)) return FOLDER_ESHOP;
   return FOLDER_ARCHIVE;
 }

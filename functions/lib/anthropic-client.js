@@ -64,9 +64,13 @@ async function getAnthropicClient() {
   const apiKey = await resolveSecret("ANTHROPIC_API_KEY");
   if (!clientsByKey.has(apiKey)) {
     // Sprint 102 : nettoyage des moitiés d'emoji orphelines avant tout envoi.
+    // MJC 07/12 : une clé « hors espace de travail » exige l'en-tête
+    // anthropic-workspace-id (identifiant public wrkspc_…, pas un secret).
+    const workspace = String(process.env.ANTHROPIC_WORKSPACE_ID || "").trim();
     clientsByKey.set(apiKey, protectAiClient(new Anthropic({
       apiKey,
       maxRetries: ANTHROPIC_MAX_RETRIES,
+      ...(workspace ? {defaultHeaders: {"anthropic-workspace-id": workspace}} : {}),
     })));
   }
   return clientsByKey.get(apiKey);

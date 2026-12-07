@@ -122,3 +122,20 @@ describe("dossiers de classement de Carine", () => {
     expect(moveLabels(["INBOX", "UNREAD", "folder:old"], "INBOX/Vente")).toEqual(["folder:INBOX/Vente"]);
   });
 });
+
+describe("retours de Carine du 07/12", () => {
+  it("eShop : préfère SON dossier « 08 Ventes/eshop » à l'ancien dossier créé par l'application", () => {
+    const list = [
+      {path: "INBOX", delimiter: "/"},
+      {path: "INBOX/08 Vente", delimiter: "/"},
+      {path: "INBOX/08 Vente/eshop", delimiter: "/"},
+      {path: "INBOX/08 Ventes", delimiter: "/"},
+      {path: "INBOX/08 Ventes/eshop", delimiter: "/"},
+    ];
+    expect(resolveFolders(list, "/").eshop).toBe("INBOX/08 Ventes/eshop");
+  });
+
+  it("un e-mail lu dans un sous-dossier porte le libellé de ce dossier", () => {
+    expect(labelsFor("folder", [], "INBOX/02 RH")).toEqual(["folder:INBOX/02 RH"]);
+  });
+});

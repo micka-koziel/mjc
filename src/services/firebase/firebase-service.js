@@ -260,6 +260,18 @@ export function createFirebaseService() {
     },
 
     // « Classer » : dossiers de la boîte et rangement d'un e-mail.
+    // Sous-dossier de la titulaire ouvert dans la Mailbox : ses 40 derniers
+    // e-mails sont copiés à la demande, puis relus ici par fil.
+    async loadMailFolder(path) {
+      const { db } = getFirebase();
+      const { threadIds = [] } = await call('mailboxFolderMessages', { path });
+      const out = [];
+      for (const t of threadIds.slice(0, 40)) {
+        const snap = await getDocs(query(collection(db, 'messages'), where('threadId', '==', t), limit(THREAD_LIMIT)));
+        out.push(...snap.docs.map(withId));
+      }
+      return { messages: out };
+    },
     listMailFolders() {
       return call('mailboxFolders', {});
     },

@@ -110,7 +110,7 @@ export function createDemoService({ initialState } = {}) {
         else if (action === 'spam') labels = [...labels.filter((l) => l !== 'INBOX'), 'SPAM'];
         else if (action === 'archive') labels = labels.filter((l) => l !== 'INBOX');
         else if (action.startsWith('folder:')) labels = [...labels.filter((l) => l !== 'INBOX' && l !== 'UNREAD'), action];
-        else if (action === 'file_eshop') labels = [...labels.filter((l) => l !== 'INBOX' && l !== 'UNREAD'), '08 Vente/eshop'];
+        else if (action === 'file_eshop') labels = [...labels.filter((l) => l !== 'INBOX' && l !== 'UNREAD'), 'folder:08 Vente/eshop'];
         else if (action === 'mark_read') labels = labels.filter((l) => l !== 'UNREAD');
         else throw new Error(`Action inconnue : ${action}`);
         return {
@@ -233,6 +233,11 @@ export function createDemoService({ initialState } = {}) {
     },
     moveToFolder(messageId, folder) {
       return this.applyAction(messageId, `folder:${folder}`);
+    },
+    // Démo : rien à copier, les e-mails classés sont déjà là.
+    async loadMailFolder() {
+      await wait(150);
+      return { messages: [] };
     },
 
     // Commande fournisseur (démo : modèle simple, sans IA, à partir de la dernière commande).

@@ -12,6 +12,7 @@ import { useMailboxSearch } from '@/features/mailbox/lib/useMailboxSearch';
 import { useMailboxPrefs } from '@/features/mailbox/lib/useMailboxPrefs';
 import { computeThreadFolder, countThreadsByFolder, MAILBOX_FOLDERS } from '@/features/mailbox/lib/compute-folder';
 import { useToast } from '@/shared/hooks/useToast';
+import { useMailFolders, useFolderMessages } from '@/features/mailbox/lib/useMailFolders';
 
 /**
  * MailboxShell — reprise de la Mailbox Trendl (Sprint 20 → 97).
@@ -41,10 +42,13 @@ export function MailboxShell() {
   const [trashingIds, setTrashingIds] = useState(() => new Set());
 
   const extended = useMailboxSearch(prefs.search);
-  const threads = useMemo(
-    () => (extended.messages.length ? groupByThread(mergeMessagesById(liveMessages, extended.messages)) : liveThreads),
-    [extended.messages, liveMessages, liveThreads]
-  );
+  // Dossiers de la titulaire (sa vraie arborescence) et e-mails du dossier ouvert.
+  const ownFolders = useMailFolders();
+  const folderView = useFolderMessages(prefs.folder);
+  const threads = useMemo(() => {
+    const extra = [...extended.messages, ...folderView.messages];
+    return extra.length ? groupByThread(mergeMessagesById(liveMessages, extra)) : liveThreads;
+  }, [extended.messages, folderView.messages, liveMessages, liveThreads]);
   const extendedIds = useMemo(() => new Set(extended.threadIds), [extended.threadIds]);
   const searching = Boolean(String(prefs.search || '').trim());
   const counts = useMemo(() => countThreadsByFolder(liveThreads), [liveThreads]);
@@ -127,7 +131,8 @@ export function MailboxShell() {
   }
 
   const showReaderMobile = Boolean(prefs.threadId);
-  const folderLabel = MAILBOX_FOLDERS.find((f) => f.id === prefs.folder)?.label || prefs.folder;
+  const folderLabel =
+    MAILBOX_FOLDERS.find((f) => f.id === prefs.folder)?.label || ownFolders.find((f) => f.id === prefs.folder)?.label || prefs.folder;
 
   return (
     <div className="flex h-[calc(100vh-3.5rem)] flex-col overflow-hidden lg:h-screen lg:flex-row">
@@ -165,6 +170,7 @@ export function MailboxShell() {
               display="desktop"
               activeFolder={prefs.folder}
               counts={counts}
+              ownFolders={ownFolders}
               onSelect={(id) => {
                 setFolder(id);
                 setShowFolders(false);
@@ -177,7 +183,10 @@ export function MailboxShell() {
             Synchronisation impossible : {error.message}. Les e-mails affichés peuvent ne pas être à jour.
           </div>
         )}
-        {loading ? (
+        {folderView.error && (
+          <div className="border-b border-danger/40 bg-danger/10 p-3 text-xs text-danger">{folderView.error}</div>
+        )}
+        {loading || (folderView.loading && !visibleThreads.length) ? (
           <p className="p-6 text-center text-sm text-muted">Chargement des e-mails…</p>
         ) : (
           <ThreadList

@@ -86,3 +86,12 @@ describe("Sprint 104.1 — erreur « crédit IA épuisé » lisible", () => {
     expect(aiErrorResponse(new Error("boom")).body.error).toBe("boom");
   });
 });
+
+describe("clé IA sans espace de travail (panne du 05/12)", () => {
+  it("dit que la clé est mal configurée, pas que le fil est illisible", () => {
+    const err = Object.assign(new Error("400"), {status: 400, error: {error: {message: "This API key is not scoped to a workspace, so this request must include the anthropic-workspace-id header"}}});
+    const pub = publicAiError(err);
+    expect(pub.code).toBe("ai_key_config");
+    expect(pub.error).toMatch(/clé IA est mal configurée/);
+  });
+});

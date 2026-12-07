@@ -29,6 +29,7 @@ exports.supplierOrder = require("./orders/supplierOrder").supplierOrder;
 exports.syncMailbox = require("./mailbox/syncMailbox").syncMailbox;
 exports.syncMailboxNow = require("./mailbox/syncMailbox").syncMailboxNow;
 exports.mailboxFolders = require("./mailbox/mailboxFolders").mailboxFolders;
+exports.mailboxFolderMessages = require("./mailbox/mailboxFolders").mailboxFolderMessages;
 
 // Compteur de dépense IA (clé Anthropic en service, mois, plafond).
 exports.aiUsage = require("./admin/aiUsage").aiUsage;

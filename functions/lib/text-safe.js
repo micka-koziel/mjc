@@ -86,6 +86,16 @@ const CREDIT_MESSAGE = "Crédit IA épuisé : l'IA est en pause. Rechargez le co
  * @param {Error} err
  * @return {boolean}
  */
+const KEY_CONFIG_MESSAGE = "La clé IA est mal configurée (espace de travail Anthropic manquant ou clé refusée). Prévenez votre administrateur : vous pouvez en attendant répondre à la main.";
+
+/** Clé Anthropic refusée ou sans espace de travail. */
+function isKeyConfigError(err) {
+  if (!err) return false;
+  const inner = err.error && err.error.error && err.error.error.message;
+  const text = `${err.message || ""} ${inner || ""}`;
+  return /anthropic-workspace-id|not scoped to a workspace|invalid x-api-key|authentication_error/i.test(text);
+}
+
 function isCreditExhausted(err) {
   if (!err) return false;
   const inner = err.error && err.error.error && err.error.error.message;
@@ -134,6 +144,10 @@ function publicAiError(err) {
   if (isCreditExhausted(err)) {
     return {status: 503, code: "ai_credit_exhausted", error: CREDIT_MESSAGE};
   }
+  // MJC 07/12 : clé valable mais mal rattachée (espace de travail) ou refusée.
+  if (isKeyConfigError(err)) {
+    return {status: 503, code: "ai_key_config", error: KEY_CONFIG_MESSAGE};
+  }
   if (status === 429) {
     return {status, error: (err && err.message) || "Plafond IA atteint, réessayez plus tard."};
   }
@@ -146,4 +160,4 @@ function publicAiError(err) {
   return {status: 500, error: "La génération a échoué. Réessayez, ou rédigez la réponse à la main."};
 }
 
-module.exports = {wellFormed, safeSlice, wellFormedDeep, protectAiClient, publicAiError, isCreditExhausted, isAiProviderError, aiErrorResponse};
+module.exports = {wellFormed, safeSlice, wellFormedDeep, protectAiClient, publicAiError, isCreditExhausted, isAiProviderError, aiErrorResponse, isKeyConfigError};

@@ -38,8 +38,10 @@ function threadIdFor({messageId, inReplyTo, references} = {}, fallback) {
 }
 
 /** Libellés façon Gmail selon le dossier IMAP et les drapeaux. */
-function labelsFor(role, flags = []) {
+function labelsFor(role, flags = [], folder = "") {
   const set = new Set(flags);
+  // Sous-dossier de la titulaire (consulté depuis la Mailbox, 07/12).
+  if (role === "folder") return [`folder:${folder}`];
   if (role === "sent") return ["SENT"];
   if (role === "junk") return ["SPAM"];
   if (role === "trash") return ["TRASH"];
@@ -86,10 +88,13 @@ function resolveFolders(list = [], delimiter = "/") {
     const seg = segments(b, delimiter).map(norm);
     return seg.length >= 1 && seg[seg.length - 1] === "eshop";
   });
-  const eshop = eshops.find((b) => {
+  const underVente = eshops.filter((b) => {
     const seg = segments(b, delimiter).map(norm);
     return seg.length >= 2 && seg[seg.length - 2].includes("vente");
-  }) || eshops[0];
+  });
+  // Ancien dossier créé par l'application (« 08 Vente/eshop ») : en dernier recours.
+  const appMade = (b) => segments(b, delimiter).map(norm).join("/") === "08 vente/eshop";
+  const eshop = underVente.find((b) => !appMade(b)) || underVente[0] || eshops[0];
   if (eshop) out.eshop = eshop.path;
   return out;
 }
@@ -105,7 +110,7 @@ function toMessageDoc(parsed, {role, flags = [], uid, folder, uidValidity, inter
   const messageId = cleanId(parsed.messageId);
   const fallback = `${folder}:${uidValidity}:${uid}`;
   const references = Array.isArray(parsed.references) ? parsed.references : parsed.references ? [parsed.references] : [];
-  const labels = labelsFor(role, flags);
+  const labels = labelsFor(role, flags, folder);
   const from = addr(parsed.from && parsed.from.value && parsed.from.value[0]) || "";
   const html = typeof parsed.html === "string" ? parsed.html.slice(0, MAX_BODY_HTML) : "";
   const text = readableText(parsed.text, parsed.html).slice(0, MAX_BODY_TEXT);
@@ -250,15 +255,20 @@ async function imapApplyAction(cfg, msg, action, {folder} = {}) {
         await client.messageFlagsAdd(String(loc.uid), ["\\Seen"], {uid: true});
         return {labels: simulateLabels(msg.labels || [], "mark_read"), imap: loc};
       }
+      // eShop (retour de Carine, 07/12) : SON dossier « 08 Ventes › eshop »,
+      // jamais un dossier créé par l'application.
+      if (action === "file_eshop" && !info.folders.eshop) {
+        throw new Error("Dossier eShop introuvable dans votre messagerie (attendu : un dossier « eshop » sous « Ventes »).");
+      }
       const dest = (action === "move" ? info.list.map((b) => b.path).find((p) => p === folder) : null) ||
         targetFolder(action, info.folders) ||
-        (action === "archive" || action === "file_eshop" ? await ensureFolder(client, info, action === "archive" ? "archive" : "eshop") : null);
+        (action === "archive" ? await ensureFolder(client, info, "archive") : null);
       if (!dest) throw new Error(`Dossier introuvable pour l'action « ${action} ».`);
       if (action !== "trash") await client.messageFlagsAdd(String(loc.uid), ["\\Seen"], {uid: true}).catch(() => {});
       const res = await client.messageMove(String(loc.uid), dest, {uid: true});
       const newUid = res && res.uidMap && res.uidMap.get ? res.uidMap.get(Number(loc.uid)) : null;
       return {
-        labels: action === "move" ? moveLabels(msg.labels, dest) : simulateLabels(msg.labels || [], action),
+        labels: action === "move" || action === "file_eshop" ? moveLabels(msg.labels, dest) : simulateLabels(msg.labels || [], action),
         imap: {folder: dest, uid: newUid || null, uidValidity: res && res.uidValidity ? String(res.uidValidity) : null},
       };
     } finally {

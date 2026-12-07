@@ -158,3 +158,12 @@ describe('countThreadsByFolder — Sprint 82.2', () => {
     expect(counts.archive).toBe(0);
   });
 });
+
+describe('dossiers de la titulaire (retour de Carine, 07/12)', () => {
+  it('un e-mail rangé dans « 08 Ventes › eshop » apparaît dans ce dossier', () => {
+    expect(computeFolder({ labels: ['folder:INBOX/08 Ventes/eshop'] })).toBe('folder:INBOX/08 Ventes/eshop');
+  });
+  it('la boîte de réception reste prioritaire', () => {
+    expect(computeFolder({ labels: ['INBOX'], imap: { folder: 'INBOX' } })).toBe('inbox');
+  });
+});

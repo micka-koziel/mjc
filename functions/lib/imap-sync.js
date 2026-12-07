@@ -37,6 +37,60 @@ async function purgeDemo(db) {
   return out;
 }
 
+/**
+ * Consultation d'un sous-dossier de la titulaire depuis la Mailbox (07/12) :
+ * importe ses `max` derniers e-mails (sans analyse IA) et renvoie leurs fils.
+ * Le dossier doit faire partie de la liste relevée (folder_list).
+ */
+async function importFolder({db, admin, cfg, path, max = 40, withClient = (fn) => withImap(cfg, fn)}) {
+  // eslint-disable-next-line global-require
+  const {simpleParser} = require("mailparser");
+  const state = (await db.doc(STATE_DOC).get()).data() || {};
+  if (!(state.folder_list || []).some((f) => f.path === path)) throw Object.assign(new Error("Dossier inconnu."), {status: 404});
+  const threadIds = new Set();
+  let imported = 0;
+  await withClient(async (client) => {
+    const lock = await client.getMailboxLock(path);
+    try {
+      const uidValidity = String(client.mailbox.uidValidity);
+      const all = (await client.search({all: true}, {uid: true})) || [];
+      const uids = all.sort((a, b) => b - a).slice(0, max);
+      for (const uid of uids) {
+        const msg = await client.fetchOne(String(uid), {uid: true, flags: true, internalDate: true, size: true, source: true}, {uid: true});
+        if (!msg) continue;
+        let parsed;
+        if (msg.size > MAX_SOURCE_BYTES) {
+          const head = await client.fetchOne(String(uid), {uid: true, headers: true}, {uid: true});
+          parsed = await simpleParser(head.headers);
+          parsed.text = "(E-mail volumineux : ouvrez-le dans votre messagerie habituelle pour voir les pièces jointes.)";
+        } else {
+          parsed = await simpleParser(msg.source);
+        }
+        const {id, doc} = toMessageDoc(parsed, {role: "folder", flags: [...(msg.flags || [])], uid, folder: path, uidValidity, internalDate: msg.internalDate});
+        const {receivedAtMs, ...rest} = doc;
+        const ref = db.collection("messages").doc(id);
+        const existing = await ref.get();
+        if (existing.exists) {
+          const cur = existing.data() || {};
+          threadIds.add(cur.threadId || rest.threadId);
+          // Déjà connu ailleurs (réception, envoyés) : on ne touche pas ; s'il est d'ici, on remet sa position.
+          const labels = Array.isArray(cur.labels) ? cur.labels : [];
+          if (!labels.some((l) => ["INBOX", "SENT", "TRASH", "SPAM"].includes(l))) {
+            await ref.set({imap: rest.imap, labels: rest.labels}, {merge: true});
+          }
+        } else {
+          await ref.set({...rest, analysis_pending: false, receivedAt: admin.firestore.Timestamp.fromMillis(receivedAtMs), ingestedAt: admin.firestore.FieldValue.serverTimestamp()});
+          threadIds.add(rest.threadId);
+          imported += 1;
+        }
+      }
+    } finally {
+      lock.release();
+    }
+  });
+  return {threadIds: [...threadIds], imported};
+}
+
 async function syncImapMailbox({db, admin, cfg, logger, now = Date.now(), maxPerRun = 150, withClient = (fn) => withImap(cfg, fn)}) {
   // eslint-disable-next-line global-require
   const {simpleParser} = require("mailparser");
@@ -113,4 +167,4 @@ async function syncImapMailbox({db, admin, cfg, logger, now = Date.now(), maxPer
   return report;
 }
 
-module.exports = {syncImapMailbox, purgeDemo, STATE_DOC};
+module.exports = {syncImapMailbox, purgeDemo, STATE_DOC, importFolder};

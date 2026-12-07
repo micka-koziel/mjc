@@ -53,7 +53,7 @@ async function takeDailySlot() {
   });
 }
 // Erreurs qui ne passeront pas en réessayant (plafond atteint, crédit épuisé, clé refusée).
-const FINAL_ERROR = /budget|plafond|credit|crédit|billing|401|403|invalid.*key|authentication/i;
+const FINAL_ERROR = /budget|plafond|credit|crédit|billing|401|403|invalid.*key|authentication|workspace/i;
 
 /**
  * Met un e-mail à la corbeille : vraiment dans la boîte OVH (hors lecture

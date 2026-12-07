@@ -11,7 +11,8 @@ const {isDigestedMail} = require("./sales-notifications");
 async function reanalyzeIfNeeded({db, admin, version, logger, max = 300}) {
   const stateRef = db.doc("mailbox_state/analysis");
   const state = (await stateRef.get()).data() || {};
-  const SWEEP = 1;
+  // 2 (07/12) : relance des e-mails en échec à cause de la clé (espace de travail).
+  const SWEEP = 2;
   if (state.version === version && state.sweep === SWEEP) return 0;
   const snap = await db.collection("messages").orderBy("receivedAt", "desc").limit(max).get();
   let n = 0;
@@ -22,7 +23,7 @@ async function reanalyzeIfNeeded({db, admin, version, logger, max = 300}) {
     if (!labels.includes("INBOX") || isDigestedMail(m)) continue;
     if (m.analysis && m.analysis.modelVersion === version && m.analysis.status === "completed") continue;
     if (m.analysis_pending) continue;
-    batch.update(d.ref, {analysis_pending: true});
+    batch.update(d.ref, {"analysis_pending": true, "analysis.attempts": 0});
     n += 1;
     if (n % 200 === 0) {
       await batch.commit();
