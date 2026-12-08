@@ -16,7 +16,16 @@
 const SUBJECT_RE = /^\s*\[notification sellsy\]/i;
 const OVERDUE_RE = /a pass[ée] l'opportunit[ée] de .+? [àa] en retard/i;
 
+// « Nouvelle alerte Sellsy » : pense-bêtes de la titulaire, jamais mêlés aux
+// notifications d'équipe (incident du 07/12). Parité : functions/lib/sales-notifications.js.
+const ALERT_RE = /^\s*nouvelle alerte sellsy\b/i;
+
+export function isSellsyAlert(m) {
+  return ALERT_RE.test(String(m?.subject || ''));
+}
+
 export function isSellsyNotification(m) {
+  if (isSellsyAlert(m)) return false;
   return SUBJECT_RE.test(String(m?.subject || '')) || /@sellsy\.com/i.test(String(m?.from || ''));
 }
 

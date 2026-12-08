@@ -28,7 +28,7 @@ const {messageDirection, isDraftMessage} = require("../lib/message-direction");
 const {buildAnalyzeSystem, TOOL_ANALYZE, buildAnalyzeUser} = require("../lib/prompts-generic");
 const {loadAiProfile} = require("../lib/ai-profile");
 const {readAssistantSettings, effectiveProfile, autoDeleteRuleFor} = require("../lib/assistant-settings");
-const {isSellsyNotification, isOverdueNotice, sellsySummaryLine, isEshopMail, eshopSummaryLine} = require("../lib/sales-notifications");
+const {isSellsyNotification, isOverdueNotice, sellsySummaryLine, isEshopMail, eshopSummaryLine, isSellsyAlert, readSellsyAlert, sellsyAlertLine} = require("../lib/sales-notifications");
 const {isSimulatedMailbox, simulateLabels} = require("../lib/simulated-mailbox");
 const {isImapMailbox, isReadOnlyMailbox, imapConfig} = require("../lib/mailbox-provider");
 const {imapApplyAction} = require("../lib/imap-mailbox");
@@ -87,6 +87,7 @@ function analysisDecision(m) {
   if (m.analysis && m.analysis.modelVersion === MODEL_VERSION && m.analysis.status === "failed" &&
     Number(m.analysis.attempts || 1) >= MAX_ATTEMPTS) return "skip:failed";
   if (m.spam_filtered || labels.includes("SPAM")) return "spam";
+  if (isSellsyAlert(m)) return "alert";
   if (isOverdueNotice(m)) return labels.includes("TRASH") || m.auto_discard ? "skip:discarded" : "discard";
   if (isSellsyNotification(m)) return "sales";
   if (isEshopMail(m)) return "digest";
@@ -110,7 +111,7 @@ async function analyzeMessage(ref, m) {
       // Suppression sans sommation (règles de Carine, Réglages → Priorités) :
       // à la corbeille, sans analyse IA.
       const labelsNow = Array.isArray(m.labels) ? m.labels : [];
-      if (decision !== "spam" && labelsNow.includes("INBOX")) {
+      if (decision !== "spam" && decision !== "alert" && labelsNow.includes("INBOX")) {
         const settings = await readAssistantSettings().catch(() => ({}));
         const rule = autoDeleteRuleFor(m, (settings.priorities && settings.priorities.autoDelete) || []);
         if (rule) {
@@ -143,6 +144,17 @@ async function analyzeMessage(ref, m) {
           await moveToTrash(m, patch, messageId);
         }
         await ref.set(patch, {merge: true});
+        return decision;
+      }
+      if (decision === "alert") {
+        // Pense-bête Sellsy de la titulaire : « À traiter », sans IA.
+        const a = readSellsyAlert(m);
+        await ref.set({...DONE, analysis: {
+          status: "completed", modelVersion: MODEL_VERSION, category: "action",
+          summary1Line: sellsyAlertLine(m), expectedAction: a.action || "Vérifier l'alerte Sellsy",
+          senderName: "Vos alertes Sellsy", senderCompany: null, forOwner: true, urgent: false,
+          completedAt: admin.firestore.FieldValue.serverTimestamp(),
+        }}, {merge: true});
         return decision;
       }
       if (decision === "spam") {

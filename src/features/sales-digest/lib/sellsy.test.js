@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { isSellsyNotification, isOverdueNotice, parseSellsy, buildSalesDigest, describeCounts } from './sellsy';
+import { isSellsyNotification, isSellsyAlert, isOverdueNotice, parseSellsy, buildSalesDigest, describeCounts } from './sellsy';
 
 const mk = (id, subject, bodyText, receivedAt = 1) => ({ id, threadId: id, subject, bodyText, receivedAt });
 
@@ -77,5 +77,14 @@ describe('vraies notifications relevées par IMAP (texte collé)', () => {
     expect(n).toMatchObject({ event: 'commentaire', actor: 'Laura Passa', client: 'GROUPE VYV' });
     expect(n.forYou).toMatch(/^Dans l'équipe, je vais passer la main à ma collègue Carine/);
     expect(n.comment).not.toMatch(/bravo/);
+  });
+});
+
+describe('alertes Sellsy de Carine (incident du 07/12)', () => {
+  it('ne font pas partie du Point équipe, donc jamais supprimées avec lui', () => {
+    const alert = { id: 'a1', from: 'Alerte Sellsy <no-reply@sellsy.com>', subject: 'Nouvelle alerte Sellsy - Livraison EKLO - BDL-2612-01132', bodyText: 'Voici votre alerte', receivedAt: '2026-12-07T00:00:05Z', labels: ['INBOX'] };
+    expect(isSellsyAlert(alert)).toBe(true);
+    expect(isSellsyNotification(alert)).toBe(false);
+    expect(buildSalesDigest([alert]).ids).toEqual([]);
   });
 });

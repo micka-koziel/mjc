@@ -10,8 +10,9 @@ const {logger} = require("firebase-functions");
 const {db, admin} = require("../lib/firebase-admin");
 const {requireAdmin} = require("../lib/admin-auth");
 const {ALLOWED_ORIGINS} = require("../lib/cors");
-const {isImapMailbox, mailboxSecrets, imapConfig} = require("../lib/mailbox-provider");
+const {isImapMailbox, isReadOnlyMailbox, mailboxSecrets, imapConfig} = require("../lib/mailbox-provider");
 const {syncImapMailbox, STATE_DOC} = require("../lib/imap-sync");
+const {restoreSellsyAlertsOnce} = require("../lib/sellsy-alerts");
 const {reanalyzeIfNeeded} = require("../lib/reanalyze");
 const {MODEL_VERSION, analyzePending} = require("../analyze/analyzeEmail");
 
@@ -23,6 +24,11 @@ async function runSync(trigger) {
   try {
     const report = await syncImapMailbox({db, admin, cfg: imapConfig(), logger});
     // Consignes d'analyse changées : une seule relance pour les e-mails déjà là.
+    // Incident du 07/12 : alertes Sellsy de Carine remises en place (une fois).
+    report.alerts = await restoreSellsyAlertsOnce({db, admin, cfg: imapConfig(), logger, readOnly: isReadOnlyMailbox()}).catch((err) => {
+      logger.error("syncMailbox: rattrapage des alertes impossible", {error: String(err && err.message).slice(0, 300)});
+      return null;
+    });
     report.reanalyzed = await reanalyzeIfNeeded({db, admin, version: MODEL_VERSION, logger}).catch(() => 0);
     // Analyse IA des nouveaux e-mails, ici et nulle part ailleurs (incident 04/12).
     report.analysis = await analyzePending({max: 40, deadlineMs: Date.now() + 150000}).catch((err) => {

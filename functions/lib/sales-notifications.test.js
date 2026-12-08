@@ -83,3 +83,30 @@ describe("analyzeEmail : plafond quotidien", () => {
     expect(analysisDecision({subject: "x", labels: ["INBOX"], analysis: {status: "quota", modelVersion: MODEL_VERSION}})).toBe("skip:done");
   });
 });
+
+describe("alertes Sellsy de Carine (incident du 07/12)", () => {
+  const {isSellsyAlert, readSellsyAlert, sellsyAlertLine} = require("./sales-notifications");
+  const {analysisDecision} = require("../analyze/analyzeEmail");
+  const alert = {
+    from: "Alerte Sellsy <no-reply@sellsy.com>",
+    subject: "Nouvelle alerte Sellsy - Livraison EKLO -  BDL-2612-01132 - Remise pour toute commande de plus de 700€HT<br />Livraison par coursier vélo offerte",
+    bodyText: "Nouvelle alerte Sellsy\nVoici votre alerte pour l’événement du 08/12/2026\nJ-1 : confirmer livraison et vérif infos facturation\nObjet lié : BDL-2612-01132 - Remise pour toute commande de plus de 700€HT",
+    labels: ["INBOX", "UNREAD"],
+  };
+
+  it("n'est pas une notification d'équipe : jamais supprimée avec elles", () => {
+    expect(isSellsyAlert(alert)).toBe(true);
+    expect(isSellsyNotification(alert)).toBe(false);
+    expect(isOverdueNotice(alert)).toBe(false);
+  });
+
+  it("est lue sans IA : date, action, sujet", () => {
+    expect(readSellsyAlert(alert)).toEqual({date: "08/12/2026", action: "J-1 : confirmer livraison et vérif infos facturation", topic: "Livraison EKLO"});
+    expect(sellsyAlertLine(alert)).toBe("Alerte Sellsy du 08/12/2026 (Livraison EKLO) : J-1 : confirmer livraison et vérif infos facturation");
+    expect(analysisDecision(alert)).toBe("alert");
+  });
+
+  it("les notifications d'équipe restent reconnues", () => {
+    expect(isSellsyNotification({from: "no-reply@sellsy.com", subject: "[Notification Sellsy] Devis D-1"})).toBe(true);
+  });
+});

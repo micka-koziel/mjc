@@ -11,7 +11,7 @@ import { formatDateTime, toMs } from '@/shared/utils/format-date';
 import { cn } from '@/shared/utils/cn';
 import { ReplyComposer, formatFileSize } from './ReplyComposer';
 import { ClassifyButton } from './ClassifyButton';
-import { isSellsyNotification } from '@/features/sales-digest/lib/sellsy';
+import { isSellsyNotification, isSellsyAlert } from '@/features/sales-digest/lib/sellsy';
 import { isEshopMail } from '@/features/sales-digest/lib/eshop';
 
 /**
@@ -44,7 +44,7 @@ export function EmailWorkspace({ thread, onClose, onSent }) {
     for (let i = messages.length - 1; i >= 0; i--) if (directionOf(messages[i]) === 'inbound') return messages[i];
     return messages[messages.length - 1] || null;
   }, [messages]);
-  const readOnly = Boolean(target && (isSellsyNotification(target) || isEshopMail(target)));
+  const readOnly = Boolean(target && (isSellsyNotification(target) || isSellsyAlert(target) || isEshopMail(target)));
   const [tab, setTab] = useState('mail');
   // Le brouillon n'est demandé à l'IA qu'à la première ouverture de l'onglet.
   const [wantReply, setWantReply] = useState(false);
